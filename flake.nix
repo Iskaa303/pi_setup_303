@@ -880,7 +880,10 @@
               package = cfg.pi;
               agentFiles.settings.value = cfg.settings // {
                 packages = cfg.extensions;
-                subagents = subagentsSettings;
+                # `settings.subagents` used to be dropped here without a word:
+                # the module's wiring replaced the whole key. Merge instead, so
+                # a user value wins over the module default but cannot vanish.
+                subagents = subagentsSettings // (cfg.settings.subagents or { });
               };
               extraEnv = {
                 KETCH_BIN = "${cfg.ketch}/bin/ketch";

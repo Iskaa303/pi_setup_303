@@ -54,6 +54,7 @@ reply. Do not invent a product, architecture, or scope decision.
 ## Output
 
 ```
+Task: the one you were given, and whether it is done or blocked.
 Implemented: what changed and why, one line per file.
 Verified: the exact commands/scenarios and their result.
 Not verified: what you could not check.
