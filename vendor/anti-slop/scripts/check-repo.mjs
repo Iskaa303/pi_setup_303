@@ -9,6 +9,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildIndex, START, END } from './skill-index.mjs'
+import { PLUGIN_DOORS } from '../cli/lib/install.mjs'
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8')
@@ -28,6 +29,7 @@ const MANIFESTS = [
   '.codex-plugin/plugin.json',
   '.cursor-plugin/plugin.json',
   '.cursor-plugin/marketplace.json',
+  '.qoder-plugin/plugin.json',
   '.kimi-plugin/plugin.json',
   '.agents/plugins/marketplace.json',
   '.omp-plugin/marketplace.json',
@@ -136,6 +138,7 @@ function versions() {
     ['.claude-plugin/marketplace.json', json('.claude-plugin/marketplace.json')?.plugins?.[0]?.version],
     ['.codex-plugin/plugin.json', json('.codex-plugin/plugin.json')?.version],
     ['.cursor-plugin/plugin.json', json('.cursor-plugin/plugin.json')?.version],
+    ['.qoder-plugin/plugin.json', json('.qoder-plugin/plugin.json')?.version],
     ['.omp-plugin/marketplace.json', json('.omp-plugin/marketplace.json')?.plugins?.[0]?.version],
     ['.kimi-plugin/plugin.json', json('.kimi-plugin/plugin.json')?.version],
     // Stamped into every install, so a stale one makes the installer misreport what is on disk.
@@ -198,6 +201,37 @@ function registration() {
   return bad
 }
 
+/** The single file names every door by hand, so a new door can ship unnamed there. */
+function doorList() {
+  const core = read('antislop.md')
+  const intro = core.match(/without it, these are the (\w+):/)
+  if (!intro) return ['antislop.md has no "without it, these are the ..." door list']
+
+  // slice(1) drops the empty remainder of the intro line itself.
+  const list = core.slice(intro.index + intro[0].length).split(/\r?\n/).slice(1)
+  const named = []
+  for (const line of list) {
+    const m = line.match(/^  - \*\*(.+?)\*\*/)
+    if (!m) break
+    named.push(m[1])
+  }
+
+  const bad = []
+  const want = PLUGIN_DOORS.map((d) => d.label)
+  for (const label of want) {
+    if (!named.includes(label)) bad.push(`the ${label} door is missing from the antislop.md door list`)
+  }
+  for (const label of named) {
+    if (!want.includes(label)) bad.push(`antislop.md names ${label}, which is not a plugin door`)
+  }
+  // The count is prose, so it drifts silently when a door is added to the list alone.
+  const words = { seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 }
+  if (words[intro[1]] !== want.length) {
+    bad.push(`antislop.md says "these are the ${intro[1]}" but ${want.length} doors exist`)
+  }
+  return bad
+}
+
 /** A rule's tier decides its gate block: Hard Gate 1, Purpose-Gate 2, Quality Locks 4. */
 function tiers() {
   const core = read('antislop.md')
@@ -242,9 +276,13 @@ function manifestPaths() {
     } catch {
       continue
     }
+    // cli/package.json describes its own package; the plugin manifests describe the repo root.
+    const base = file === 'cli/package.json' ? 'cli' : ''
     for (const m of text.matchAll(/"(\.\/[^"]+)"/g)) {
       const target = m[1].replace(/^\.\//, '')
-      if (!existsExactly(target)) bad.push(`${file} points at ${m[1]}, which does not exist`)
+      // An exports key may name a glob, which has no single file to check.
+      if (target.includes('*')) continue
+      if (!existsExactly(path.join(base, target))) bad.push(`${file} points at ${m[1]}, which does not exist`)
     }
     // A plugin-root path is absolute only once the agent expands it, so check the tail.
     for (const m of text.matchAll(/"\$\{CLAUDE_PLUGIN_ROOT\}\/([^"]+)"/g)) {
@@ -318,7 +356,7 @@ function repoUrls() {
   return bad
 }
 
-/** The WCAG formula is duplicated, and only contrast-check.py has a selftest. */
+/** The WCAG formula and the hex check are duplicated, and only contrast-check.py has a selftest. */
 function contrastTwins() {
   const check = read('skills/antislop-human/contrast-check.py')
   const mcp = read('skills/antislop-human/contrast-mcp.py')
@@ -328,6 +366,42 @@ function contrastTwins() {
   for (const c of constants) {
     if (check.includes(c) !== mcp.includes(c)) {
       bad.push(`the WCAG constant ${c} appears in only one of contrast-check.py and contrast-mcp.py`)
+    }
+  }
+
+  if (check.includes('[0-9A-Fa-f]{6}') !== mcp.includes('[0-9A-Fa-f]{6}')) {
+    bad.push('the hex check appears in only one of contrast-check.py and contrast-mcp.py')
+  }
+
+  return bad
+}
+
+/** The DSH bundle loads from the installed package, so its patch and exports must survive npm pack. */
+function dshBundle() {
+  const pkg = JSON.parse(read('cli/package.json'))
+  const bad = []
+  const patch = pkg.dsh?.bundle?.patch
+  if (!patch) return ['cli/package.json declares no dsh.bundle.patch']
+  if (!(pkg.files ?? []).includes('dsh/')) bad.push('cli/package.json files does not ship dsh/')
+
+  const patchFile = path.join('cli', patch.replace(/^\.\//, ''))
+  if (!existsExactly(patchFile)) return [...bad, `${patchFile} does not exist`]
+
+  const rows = [...read(patchFile).matchAll(/name:\s*'([^']+)'/g)]
+  if (rows.length === 0) bad.push(`${patchFile} declares no plugin row`)
+  for (const m of rows) {
+    const subpath = m[1].startsWith(pkg.name + '/') ? './' + m[1].slice(pkg.name.length + 1) : null
+    if (!subpath) {
+      bad.push(`${patchFile} names ${m[1]}, which is not a subpath of ${pkg.name}`)
+      continue
+    }
+    const target = pkg.exports?.[subpath]
+    if (!target) {
+      bad.push(`${patchFile} names ${m[1]}, but ${pkg.name} exports no ${subpath}`)
+      continue
+    }
+    if (!existsExactly(path.join('cli', target.replace(/^\.\//, '')))) {
+      bad.push(`${pkg.name} exports ${subpath} to ${target}, which does not exist`)
     }
   }
   return bad
@@ -362,11 +436,13 @@ const CHECKS = [
   ['the version agrees everywhere', versions],
   ['every skill has usable frontmatter', frontmatter],
   ['every skill is registered everywhere', registration],
+  ['every plugin door is named in the single file', doorList],
   ['each rule sits in the gate block its tier implies', tiers],
   ['every manifest path resolves', manifestPaths],
   ['every doc link resolves', docLinks],
   ['every URL in a community file resolves', repoUrls],
   ['both contrast implementations use the same formula', contrastTwins],
+  ['the DeepSeek Harness bundle resolves', dshBundle],
   ['the skill index in the guide is current', skillIndex],
 ]
 

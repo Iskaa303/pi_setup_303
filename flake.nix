@@ -21,23 +21,23 @@
 
       # pi, pinned. Upstream publishes one prebuilt tarball per system; these
       # hashes are from those releases and never move on their own.
-      piVersion = "1.1.0";
+      piVersion = "1.6.0";
       piAssets = {
         "x86_64-linux" = {
           platform = "linux-x64";
-          hash = "sha256-P6qUZmzThJ03rzIP90lAfQJxsHqblPQgyH4whm4Q4ok=";
+          hash = "sha256-73fb5DebO960JaHhuGL6PJFcJVAA3+SWXJju6WpXZdE=";
         };
         "aarch64-linux" = {
           platform = "linux-arm64";
-          hash = "sha256-87DKxFn531Qg5OSLSOldgb+rV7cB3T/ksI/afRHSfas=";
+          hash = "sha256-VARUe5c5vlltUK5xQsUlNYmejn3Tenus6b5ZPgNVtGg=";
         };
         "x86_64-darwin" = {
           platform = "darwin-x64";
-          hash = "sha256-j92RSa4n50cKahDtinwO2Ac41VreyAqNd2T2OG0eZYs=";
+          hash = "sha256-W2nNh8OwDnTM4tFJnfO3oexzYy8Rq/ZGltEQ8PTcQZI=";
         };
         "aarch64-darwin" = {
           platform = "darwin-arm64";
-          hash = "sha256-NFWxPeNcFaWJPN68kiZ4GZ6Qp86ZsGy8I/N4YOkNY8c=";
+          hash = "sha256-ZCkoe3rpjXJuxXeBXRT9aA58WH6J7MUVO0oUXcStujM=";
         };
       };
 
@@ -148,36 +148,37 @@
         };
         ponytail = {
           src = ./vendor/ponytail;
-          version = "5.2.0";
+          version = "5.3.3";
         };
         anti-slop = {
           src = ./vendor/anti-slop;
-          version = "3.2.20";
+          version = "3.2.32";
         };
         pi-subagents = {
           src = ./vendor/pi-subagents;
-          version = "0.78.0";
+          version = "0.89.2";
           lock = ./nix/locks/pi-subagents.json;
-          depsHash = "sha256-zK+9RByph8U3HqjQvFvGDb7rur0HXwX9+jhjf3alDiE=";
+          depsHash = "sha256-p4hVZELTZKbNxoyVj3t9pCUUmIDfJeigy1rt/niES34=";
         };
-        pi-blackhole = {
-          src = ./vendor/pi-blackhole;
-          version = "0.5.12";
-          lock = ./nix/locks/pi-blackhole.json;
-          depsHash = "sha256-TxQY6fKcoxZjYPgtdlWubAuppy2PiI6cuEFWqS8Z9HA=";
-          build = "build";
+        # Replaces pi-blackhole: billion-context compresses through a local proxy
+        # it boots itself, so it is a drop-in only while that proxy is healthy.
+        billion-context = {
+          src = ./vendor/billion-context;
+          version = "0.1.216";
+          lock = ./nix/locks/billion-context.json;
+          depsHash = "sha256-41e6SOMu3lz2ZlFsN/lSNhTYN5aw4xj2TorT5JEglQs=";
         };
         rpiv-ask-user-question = {
           src = ./vendor/rpiv-mono/packages/rpiv-ask-user-question;
-          version = "2.13.8";
+          version = "2.15.0";
           lock = ./nix/locks/rpiv-ask-user-question.json;
-          depsHash = "sha256-A6JKcC+upsm4kismFYrzvXQYMYYQfGM6VMzfihFgfZE=";
+          depsHash = "sha256-EIYVFfvTg9Ya368AEqgG/GainAULdSBRaYfGlKz/AcE=";
         };
         rpiv-todo = {
           src = ./vendor/rpiv-mono/packages/rpiv-todo;
-          version = "2.13.8";
+          version = "2.15.0";
           lock = ./nix/locks/rpiv-todo.json;
-          depsHash = "sha256-l12WX9G8jCcwSFR5yxkn032aBKVEApZzArRnYcQ+uOI=";
+          depsHash = "sha256-x4vR/244tA9lpMvwjDirv3C07btIfOZqnuNSHjafhwU=";
         };
         pi-notify = {
           src = ./vendor/pi-notify;
@@ -188,9 +189,9 @@
         };
         pi-statusline = {
           src = ./vendor/pi-statusline;
-          version = "0.50.2";
+          version = "0.51.1";
           lock = ./nix/locks/pi-statusline.json;
-          depsHash = "sha256-50LPdwXkFuiatXMP8nxF7j4dd8Yue0hizK7ojAOnwwg=";
+          depsHash = "sha256-ljavHrIVTSykCVG/JaRj54abWq2nOlr6c2R/vQDsHAo=";
           prune = false;
         };
         decider = {
@@ -218,6 +219,41 @@
           version = "0.11.0";
           lock = ./nix/locks/pi-fff.json;
           depsHash = "sha256-OJqIO+m6QMA4eHpAtvgJPXDpcRa6M8nTC4N7HO+Xq1g=";
+        };
+        pi-simplify = {
+          src = ./vendor/pi-simplify;
+          version = "0.2.3";
+          lock = ./nix/locks/pi-simplify.json;
+          depsHash = "sha256-SK20HkoG2YZj5mwgA8JV/YopZgWyFUqPo5l/Ce0pGFU=";
+        };
+        plannotator-pi-extension = {
+          src = ./vendor/plannotator-pi-extension;
+          version = "0.29.1";
+          lock = ./nix/locks/plannotator-pi-extension.json;
+          depsHash = "sha256-0Z4kEQBNBXeomFDGOkXNUv1vq8x+gbblYNpaUvqZflo=";
+        };
+        # Not loaded in the main session on purpose: their tools would sit in
+        # every system prompt. The doc-writer and code-checker agents load them
+        # through subagentOnlyExtensions (see nix/agents/*.md).
+        openwiki = {
+          src = ./vendor/openwiki;
+          version = "0.9.0";
+          lock = ./nix/locks/openwiki.json;
+          depsHash = "sha256-9ly/G9QNULq8bSr2sNCxZXBACupqoWNXRs8PB8tEsHY=";
+        };
+        pi-lens = {
+          src = ./vendor/pi-lens;
+          version = "4.5.1";
+          lock = ./nix/locks/pi-lens.json;
+          depsHash = "sha256-KsxkbottAW+N/3Fyvrc2kncgGONRjrEK9k2qY1ygWis=";
+        };
+        virtual-display = {
+          src = ./extensions/virtual-display;
+          version = "0.1.0";
+        };
+        session-cost = {
+          src = ./extensions/session-cost;
+          version = "0.1.0";
         };
       };
 
@@ -379,17 +415,22 @@
       extensionNames = builtins.attrNames extensionSpecs;
       mkExtensionPkgs = pkgs: lib.mapAttrs (name: spec: mkPiExtension pkgs (spec // { inherit name; })) extensionSpecs;
 
-      # Camoufox's Firefox fork needs the ordinary Firefox shared libraries.
-      # NixOS ships none of them, so the dev shell puts them on LD_LIBRARY_PATH.
-      camoufoxLibs = pkgs: with pkgs; [
+      # Browser shared libraries. Both renderers need them and NixOS ships none
+      # of them on a default path: Camoufox's Firefox fork (glib, gtk, nss, ...)
+      # and Ketch's bundled Chromium, which fails to launch without libdrm,
+      # libgbm and expat even though `ketch doctor` reports the binary as ok.
+      browserLibs = pkgs: with pkgs; [
         alsa-lib
         at-spi2-atk
         at-spi2-core
         cairo
         cups
         dbus
+        expat
         glib
         gtk3
+        libdrm
+        libgbm
         libgcrypt
         libglvnd
         libx11
@@ -479,6 +520,52 @@
             };
           } // cfg.subagents;
 
+          # Store paths substituted into the agent definitions, so the doc-writer
+          # and code-checker children load their extension without it being
+          # installed for the main session.
+          renderAgent = text:
+            lib.replaceStrings [ "@OPENWIKI@" "@PI_LENS@" "@KETCH_WEB_ACCESS@" ] [
+              "${own.openwiki}"
+              "${own.pi-lens}"
+              "${own.ketch-web-access}"
+            ] text;
+
+          builtinAgents = {
+            researcher = builtins.readFile ./nix/agents/researcher.md;
+            planner = builtins.readFile ./nix/agents/planner.md;
+            coder = builtins.readFile ./nix/agents/coder.md;
+            doc-writer = builtins.readFile ./nix/agents/doc-writer.md;
+            code-checker = builtins.readFile ./nix/agents/code-checker.md;
+          };
+
+          agents = lib.mapAttrs (_: renderAgent) (builtinAgents // cfg.agents);
+
+          # Extensions whose tools belong to a subagent only. Symlinking them into
+          # ~/.pi/agent/extensions would load them in every session, and pi
+          # appends every registered tool to the system prompt.
+          agentOnlyExtensions = [ "openwiki" "pi-lens" ];
+          sessionExtensions = lib.subtractLists agentOnlyExtensions extensionNames;
+
+          # The X tooling the virtual-display extension shells out to.
+          displayPackages = with pkgs; [
+            xvfb
+            openbox
+            xdotool
+            wmctrl
+            imagemagick
+            x11vnc
+            tigervnc
+          ];
+          displayEnv = lib.optionalAttrs cfg.virtualDisplay {
+            XVFB_BIN = "${pkgs.xvfb}/bin/Xvfb";
+            WM_BIN = "${pkgs.openbox}/bin/openbox";
+            XDOTOOL_BIN = "${pkgs.xdotool}/bin/xdotool";
+            WMCTRL_BIN = "${pkgs.wmctrl}/bin/wmctrl";
+            MAGICK_IMPORT_BIN = "${pkgs.imagemagick}/bin/import";
+            X11VNC_BIN = "${pkgs.x11vnc}/bin/x11vnc";
+            VNCVIEWER_BIN = "${pkgs.tigervnc}/bin/vncviewer";
+          };
+
           # REA provider/tool paths. REA rejects relative tool configuration, so
           # every value is an absolute store path. The binary-layout/crash and
           # firmware analyzers are Linux-only, and pwntools is Linux x64.
@@ -551,7 +638,7 @@
                 # pi-subagents see agents that ship inside a package. pi
                 # resolves both routes to the same real path and loads the
                 # extension once.
-                map (name: "${config.home.homeDirectory}/.pi/agent/extensions/${name}") extensionNames
+                map (name: "${config.home.homeDirectory}/.pi/agent/extensions/${name}") sessionExtensions
               );
               defaultText = lib.literalExpression ''"the symlinked extension paths"'';
               description = ''
@@ -559,6 +646,44 @@
                 symlinked paths under ~/.pi/agent/extensions, which is what
                 makes pi-subagents aware of agents that ship inside a package.
                 Add npm:/git: sources here for anything else.
+              '';
+            };
+
+            agents = lib.mkOption {
+              type = lib.types.attrsOf lib.types.lines;
+              default = { };
+              example = lib.literalExpression ''
+                {
+                  "planner" = "---\nname: planner\n...";
+                }
+              '';
+              description = ''
+                Agent definitions written to ~/.pi/agent/agents/<name>.md,
+                merged over the loop agents this module ships (planner, coder,
+                doc-writer, code-checker, researcher). A user agent outranks a
+                package agent, so these win.
+              '';
+            };
+
+            agentsMd = lib.mkOption {
+              type = lib.types.bool;
+              default = true;
+              description = ''
+                Write the always-on rules to ~/.pi/agent/AGENTS.md: the work
+                loop, the git ban, devenv, the virtual display, and the size
+                discipline. Set to false if you maintain that file yourself.
+              '';
+            };
+
+            virtualDisplay = lib.mkOption {
+              type = lib.types.bool;
+              default = true;
+              description = ''
+                Put Xvfb, openbox, xdotool, wmctrl, ImageMagick, x11vnc and
+                tigervnc on PATH and point the virtual-display extension at
+                them. Gives the agent a private X screen it can run GUI apps on,
+                click, screenshot, and share to your monitor over VNC when you
+                need to log in yourself.
               '';
             };
 
@@ -576,17 +701,6 @@
                 foreground children do not inherit extensions, so
                 ketch-web-access is passed explicitly to every subagent, and to
                 the researcher/evidence-auditor builtins that require its tools.
-              '';
-            };
-
-            researcher = lib.mkOption {
-              type = lib.types.nullOr lib.types.lines;
-              default = builtins.readFile ./nix/agents/researcher.md;
-              description = ''
-                Agent definition written to ~/.pi/agent/agents/researcher.md.
-                User agents outrank package agents and builtins, so this is the
-                researcher pi-subagents resolves. Set to null to keep whichever
-                one the installed packages ship.
               '';
             };
 
@@ -733,6 +847,7 @@
             home.packages = [ cfg.ketch pkgs.libnotify cfg.agentTui ]
               ++ lib.optionals cfg.rea [ own.rea-agents ]
               ++ lib.optionals cfg.playwright [ own.playwright-mcp-server ]
+              ++ lib.optionals cfg.virtualDisplay displayPackages
               ++ lib.optionals cfg.videoTools [ pkgs.ffmpeg pkgs.yt-dlp ];
 
             # Absolute store paths for the MCP servers, so the CLIs also work
@@ -747,13 +862,13 @@
                   map (name: {
                     name = ".pi/agent/extensions/${name}";
                     value = { source = "${own.${name}}"; };
-                  }) extensionNames
+                  }) sessionExtensions
                 )
               )
-              // lib.optionalAttrs (cfg.researcher != null) {
-                # user agents outrank package agents and builtins
-                ".pi/agent/agents/researcher.md".text = cfg.researcher;
+              // lib.optionalAttrs cfg.agentsMd {
+                ".pi/agent/AGENTS.md".source = ./nix/agents/AGENTS.md;
               }
+              // lib.mapAttrs' (name: value: lib.nameValuePair ".pi/agent/agents/${name}.md" { text = value; }) agents
               // lib.optionalAttrs cfg.rea {
                 # pi discovers ~/.agents/skills; this is REA's own skill root.
                 ".agents/skills/reverse-engineer-anything".source = "${own.rea-agents}/share/reverse-engineer-anything";
@@ -779,11 +894,12 @@
                 CAMOUFOX_JS = "${own.camoufox-js}/lib/node_modules/camoufox-js-nix/node_modules";
               }
               // toolEnv
+              // displayEnv
               // lib.optionalAttrs (pkgs.stdenv.hostPlatform.isLinux) {
                 # Camoufox's Firefox binary links against libraries NixOS does not
                 # put on any default path. cc.lib is included because pi's own
                 # wrapper prefixes it, and extraEnv replaces (not appends) to it.
-                LD_LIBRARY_PATH = lib.makeLibraryPath (camoufoxLibs pkgs ++ [ pkgs.stdenv.cc.cc.lib ]);
+                LD_LIBRARY_PATH = lib.makeLibraryPath (browserLibs pkgs ++ [ pkgs.stdenv.cc.cc.lib ]);
               };
             };
           };
@@ -808,6 +924,8 @@
           tui = runTests "tui";
           rea-mcp = runTests "rea-mcp";
           playwright-mcp = runTests "playwright-mcp";
+          virtual-display = runTests "virtual-display";
+          session-cost = runTests "session-cost";
         }
       );
 
@@ -832,12 +950,12 @@
               own.agent-tui
               own.ketch-web-access
             ];
-            LD_LIBRARY_PATH = lib.makeLibraryPath (camoufoxLibs pkgs);
+            LD_LIBRARY_PATH = lib.makeLibraryPath (browserLibs pkgs);
           };
         }
       );
 
-      # Shared with devenv.nix so the camoufox library list lives in one place.
-      lib.camoufoxLibs = camoufoxLibs;
+      # Shared with devenv.nix so the browser library list lives in one place.
+      lib.browserLibs = browserLibs;
     };
 }

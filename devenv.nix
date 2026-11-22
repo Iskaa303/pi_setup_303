@@ -14,7 +14,7 @@ let
   setup = builtins.getFlake "path:${./.}";
   own = setup.packages.${system};
 
-  camoufoxLibs = setup.lib.camoufoxLibs pkgs;
+  browserLibs = setup.lib.browserLibs pkgs;
 in
 {
   packages = [
@@ -33,9 +33,9 @@ in
     KETCH_BIN = "${own.ketch}/bin/ketch";
     AGENT_TUI_BIN = "${own.agent-tui}/bin/agent-tui";
     CAMOUFOX_JS = "${own.camoufox-js}/lib/node_modules/camoufox-js-nix/node_modules";
-    # NixOS has none of the Firefox shared libraries on any default path, and
-    # camoufox-bin needs them.
-    LD_LIBRARY_PATH = lib.makeLibraryPath camoufoxLibs;
+    # NixOS has none of the browser shared libraries on any default path, and
+    # both ketch's Chromium and camoufox-bin need them.
+    LD_LIBRARY_PATH = lib.makeLibraryPath browserLibs;
   };
 
   enterShell = ''

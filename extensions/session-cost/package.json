@@ -1,0 +1,17 @@
+{
+  "name": "pi-extension-session-cost",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Session time plus parent and subagent spend in one footer line, from pi-subagents cost RPC",
+  "type": "module",
+  "license": "MIT",
+  "pi": {
+    "extensions": ["./index.ts"]
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test test/*.test.ts"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  }
+}

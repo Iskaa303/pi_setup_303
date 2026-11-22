@@ -1,43 +1,41 @@
 # The antislop guide
 
-antislop is a filter you give to the AI assistant you already use. It stops that assistant producing slop: pages, text, and code comments that look generic and obviously made by AI.
+antislop is a set of rules and optional skills for the AI assistant you already use. It helps prevent generic UI, copy, and code comments.
 
-This guide goes from zero to installed. Every route below carries its own update and removal in the same place, so you pick one route once and never have to look anywhere else for it. New to antislop? Read [What is antislop?](#what-is-antislop) and [What is slop?](#what-is-slop) first.
+Use this guide to choose an installation route and follow its install, update, or removal steps. If you are new to antislop, start with [What is antislop?](#what-is-antislop). If you already know what you need, jump to [Choose an installation route](#choose-an-installation-route).
 
 ## Table of Contents
 
-- [What is antislop?](#what-is-antislop)
-- [What is slop?](#what-is-slop)
-- [What you can use it for](#what-you-can-use-it-for)
+- [About antislop](#what-is-antislop)
+  - [What is slop?](#what-is-slop)
+  - [What you can use it for](#what-you-can-use-it-for)
 - [Install, update, and remove](#install-update-and-remove)
-  - [Which route should I pick?](#which-route-should-i-pick)
+  - [Choose an installation route](#choose-an-installation-route)
   - [Before you start](#before-you-start)
   - [The installer](#the-installer)
   - [The skills directory](#the-skills-directory)
-  - [Claude Code plugin](#claude-code-plugin)
-  - [Antigravity plugin](#antigravity-plugin)
-  - [Codex plugin](#codex-plugin)
-  - [Cursor plugin](#cursor-plugin)
-  - [Kimi Code plugin](#kimi-code-plugin)
-  - [Cline plugin](#cline-plugin)
-  - [Oh My Pi plugin](#oh-my-pi-plugin)
+  - [Agent plugins](#agent-plugins)
+    - [Claude Code plugin](#claude-code-plugin)
+    - [Antigravity plugin](#antigravity-plugin)
+    - [Codex plugin](#codex-plugin)
+    - [Cursor plugin](#cursor-plugin)
+    - [Kimi Code plugin](#kimi-code-plugin)
+    - [Cline plugin](#cline-plugin)
+    - [Oh My Pi plugin](#oh-my-pi-plugin)
+    - [DeepSeek Harness plugin](#deepseek-harness-plugin)
+    - [Muse Code plugin](#muse-code-plugin)
+    - [Qoder plugin](#qoder-plugin)
   - [The Pi package](#the-pi-package)
   - [The single file](#the-single-file)
   - [On a phone](#on-a-phone)
 - [Skills](#skills)
-  - [antislop](#antislop)
-  - [antislop-ui](#antislop-ui)
-  - [antislop-copywriting](#antislop-copywriting)
-  - [antislop-human](#antislop-human)
-  - [antislop-layoutmobile](#antislop-layoutmobile)
-  - [antislop-code](#antislop-code)
 - [Reference](#reference)
   - [Which version do I have?](#which-version-do-i-have)
   - [Usage modes](#usage-modes)
   - [Where each agent reads antislop from](#where-each-agent-reads-antislop-from)
   - [What is a skill?](#what-is-a-skill)
   - [What antislop does not do](#what-antislop-does-not-do)
-- [Something is wrong](#something-is-wrong)
+- [Troubleshooting](#something-is-wrong)
 - [Where is this going?](#where-is-this-going)
 - [Contributing](#contributing)
 
@@ -45,7 +43,7 @@ This guide goes from zero to installed. Every route below carries its own update
 
 A rulebook the assistant reads every session, plus optional skills that go deeper into one kind of work.
 
-- **38 rules in three tiers.** Hard Gate rules are absolute. The other two ask whether a choice has a purpose, and reject technique that has none.
+- **40 rules in three tiers.** Hard Gate rules are absolute. The other two ask whether a choice has a purpose, and reject technique that has none.
 - **A Delivery Gate.** Before anything ships, the assistant runs a mandatory PASS/FAIL report you can check.
 - **A Liveliness Toolkit.** Three dials and a Design Read, so the result comes out alive rather than merely clean.
 - **Six skills.** One core that always loads, plus five that load only when a task needs them.
@@ -77,35 +75,35 @@ The core file covers all of it. Skills (see [What is a skill?](#what-is-a-skill)
 
 ## Install, update, and remove
 
-There are eleven routes in, and the difference between them matters more than it looks:
+Choose one route below. Each section explains how to install, update, and remove antislop with that route. The installer and skills directory copy files; plugins and the Pi package use their own managers; the single-file route works with any AI that can read text.
 
 | Route | What it does | Works on |
 |-------|--------------|----------|
-| The installer | Copies the skill folders into your project or your home folder | Twelve agents, no setup beyond a terminal |
+| The installer | Copies the skill folders into your project or your home folder | Seventeen agents, no setup beyond a terminal |
 | The skills directory | Copies the same folders using the skills.sh tool | The agents that directory supports |
-| Seven plugin doors | Loads antislop straight from this repository, nothing copied | Claude Code, Antigravity, Codex, Cursor, Kimi Code, Cline, Oh My Pi |
+| Ten plugin doors | Loads antislop straight from this repository, nothing copied | Claude Code, Antigravity, Codex, Cursor, Qoder, Kimi Code, Cline, Oh My Pi, DeepSeek Harness, Muse Code |
 | The Pi package | Loads antislop through Pi's own package manager, nothing copied | Pi |
 | The single file | One Markdown file you hand to any AI | Anything that reads text, including a phone |
 
-Those five rows are eleven routes: one installer, one directory, seven plugin doors, one package, and one file.
+The ten plugin routes are listed individually below. Pick one route to avoid maintaining duplicate installations. Unless a route says otherwise, updates are manual.
 
-Pick one. They load the same rules, so adding a second only gives you a second thing to keep updated.
+After installing or updating, start a new agent session. Skills load when a session starts, so an open session continues using the version it already loaded.
 
-Every route below is built the same way: a one-line summary, then three headings in the same order, **Install**, **Update**, and **Remove**. Nothing updates by itself unless the route says so.
+### Choose an installation route
 
-One thing is true of all of them: an agent loads skills when a session starts, so after installing or updating, close the session you are in and open a new one. Until you do, the old rules are the ones still loaded.
+| If you want to... | Choose |
+|-------------------|--------|
+| Install for one project or across projects, with agent detection | [The installer](#the-installer) |
+| Copy skill folders using the skills.sh tool | [The skills directory](#the-skills-directory) |
+| Install through your agent's plugin manager | One of the [agent plugins](#agent-plugins) |
+| Let Pi manage the package | [The Pi package](#the-pi-package) |
+| Use antislop in a chat app or on a phone | [The single file](#the-single-file) |
 
-### Which route should I pick?
-
-- The installer, if you want antislop in one project or everywhere, and you use any of the twelve agents. It is the only route that covers OpenCode, Amp, Gemini CLI, Hermes, and GitHub Copilot, and the only one that detects your agents for you.
-- The skills directory, if you already use that directory's tool and want the folders without the installer's questions. It writes no pointer, so antislop reloads by description alone.
-- A plugin door, if you use one of the seven agents that has one. A plugin is a feature of the agent, not of antislop: you point the agent at this repository once and it loads antislop from there. Nothing is copied into your project, so there is no snapshot that can quietly go stale, and a new version arrives by running the agent's own plugin update command rather than an installer.
-- The Pi package, if you use Pi and would rather have it installed and updated by Pi itself, from the same repository.
-- The single file, if you have no terminal, or you want antislop in a chat window or on a phone.
+The installer supports seventeen agents, including OpenCode, Amp, Gemini CLI, Hermes, GitHub Copilot, Kilo Code, Qoder, and Qwen Code. It is the only route here that detects installed agents. The skills directory copies the same folders without writing a session pointer. Plugin routes use the agent's own manager and load from this repository.
 
 ### Before you start
 
-Ten of the eleven routes need a terminal, the window where you type commands instead of clicking. If you do not have one, or you cannot install software on this machine, go straight to [The single file](#the-single-file).
+Most routes need a terminal, the window where you type commands instead of clicking. If you do not have one, or you cannot install software on this machine, go straight to [The single file](#the-single-file).
 
 Here is how to open a terminal:
 
@@ -113,19 +111,19 @@ Here is how to open a terminal:
 - macOS: press Cmd and Space together, type `terminal`, and press Enter.
 - Linux: open your terminal.
 
-You also need Node.js 18 or newer. Check it by typing this and pressing Enter:
+The installer and skills directory routes need Node.js 20.12 or newer. Check it by typing this and pressing Enter:
 
 ```bash
 node -v
 ```
 
-If you see something like `v22.11.0`, you are ready. If you see an error instead, install Node from [nodejs.org](https://nodejs.org) first, then close the terminal and open it again so it picks up the new command.
+If you see `v20.12.0` or a higher number, such as `v22.11.0`, you are ready. An older version stops the installer before it starts, so update Node first. If you see an error instead, install Node from [nodejs.org](https://nodejs.org), then close and reopen the terminal.
 
 ### The installer
 
 *Copies the skill folders into the folder you choose, and writes the pointer that reloads antislop every session.*
 
-It covers twelve agents and detects which ones you have.
+It covers seventeen agents and detects which ones you have.
 
 #### Install
 
@@ -185,7 +183,7 @@ npx antislop-ai
 Answer the questions exactly as you did the first time. When it reaches folders you already have, it prints what it found before asking anything:
 
 ```
-▲ Already here: antislop 3.2.19. This installer carries 3.2.20.
+▲ Already here: antislop 3.2.29. This installer carries 3.2.32.
 ```
 
 Then it asks one extra question:
@@ -248,7 +246,11 @@ With no skill names it shows a selection menu, `--all` takes every skill it inst
 
 This route writes the same folders the installer writes and no pointer, so removing them by hand works too: that is the first of the two steps listed under [The installer](#the-installer). There is no pointer block to remove.
 
-### Claude Code plugin
+### Agent plugins
+
+Use the plugin route for the agent you run. Each plugin has its own install, update, and removal commands. These routes do not copy antislop into your project.
+
+#### Claude Code plugin
 
 *Loads antislop through Claude Code's own plugin system. Nothing is copied into your project.*
 
@@ -279,7 +281,7 @@ If you would rather it updated itself, open `/plugin`, go to Marketplaces, selec
 
 Adding the marketplace and installing the plugin are two separate steps, so removing the plugin leaves the marketplace behind. `/plugin marketplace remove anti-slop` removes that too, and it also uninstalls any plugin that came from it.
 
-### Antigravity plugin
+#### Antigravity plugin
 
 *Loads antislop through Antigravity's own plugin system. Nothing is copied into your project.*
 
@@ -307,7 +309,7 @@ agy plugin uninstall antislop
 
 `agy plugin disable antislop` switches it off without deleting it. The plugin lives in `~/.gemini/config/plugins/antislop/`.
 
-### Codex plugin
+#### Codex plugin
 
 *Loads antislop through Codex's own plugin system. Nothing is copied into your project.*
 
@@ -332,7 +334,7 @@ That one command is both the marketplace refresh and the plugin update, because 
 codex plugin remove antislop@anti-slop
 ```
 
-### Cursor plugin
+#### Cursor plugin
 
 *Loads antislop through Cursor's own plugin marketplace. Nothing is copied into your project.*
 
@@ -364,7 +366,7 @@ Cursor documents no plugin uninstall command, so remove the plugin from the Cust
 agent plugin marketplace remove anti-slop
 ```
 
-### Kimi Code plugin
+#### Kimi Code plugin
 
 *Loads antislop through Kimi Code's own plugin system. Nothing is copied into your project.*
 
@@ -396,7 +398,7 @@ Kimi Code has no plugin update command, so run the same install command again:
 
 It asks for confirmation. `/plugins disable antislop` switches it off without removing it. Removing only deletes the installation record, so the copy under `$KIMI_CODE_HOME/plugins/managed/antislop/` (default `~/.kimi-code/plugins/managed/antislop/`) stays on disk until you delete it.
 
-### Cline plugin
+#### Cline plugin
 
 *Loads antislop through the Cline CLI's own plugin system. Nothing is copied into your project.*
 
@@ -422,9 +424,15 @@ Without it, Cline keeps what is installed and tells you so.
 
 #### Remove
 
-Cline documents no plugin uninstall command, only `cline plugin install`, so delete the plugin's folder under `~/.cline/plugins/_installed/` instead. Nothing was copied into your project, so that is the whole removal.
+Cline's documentation page covers only `cline plugin install`, but the CLI ships the other half:
 
-### Oh My Pi plugin
+```bash
+cline plugin uninstall antislop
+```
+
+`remove` and `rm` are aliases, and `--cwd .` makes Cline search the project's `.cline/plugins/` before the global one. If your CLI does not have the command yet, delete the folder that holds antislop's `skills/` under `~/.cline/plugins/_installed/` instead; the folder name carries a source hash, so open it and check before deleting. Nothing was copied into your project, so either way that is the whole removal.
+
+#### Oh My Pi plugin
 
 *Loads antislop through Oh My Pi's own plugin system. Nothing is copied into your project.*
 
@@ -462,6 +470,134 @@ To drop the marketplace as well:
 ```bash
 omp plugin marketplace remove anti-slop
 ```
+
+#### DeepSeek Harness plugin
+
+*Loads antislop through DeepSeek Harness's own plugin manager. Nothing is copied into your project.*
+
+##### Install
+
+Open **Plugins**, choose **Add plugin**, paste this package name, and select **Install**:
+
+```text
+antislop-ai
+```
+
+That is the desktop route, and the desktop app carries its own package manager, so there is nothing to install first.
+
+From a terminal instead, name the profile you use. A CLI install needs pnpm on your PATH:
+
+```bash
+dsh plugin --profile desktop add antislop-ai
+```
+
+pnpm holds back a package published in the last 24 hours, so an install made on release day can land on the previous version. Name the version to take the newest one, for example `antislop-ai@3.2.32`.
+
+The plugin registers all six skills as bundled skills. A folder install of the same skill outranks it, so pick one route per agent.
+
+##### Update
+
+DeepSeek Harness lists an update when a newer `antislop-ai` is on npm, and the same 24-hour hold applies. If the button is not there, remove the plugin and add it again, naming the version:
+
+```bash
+dsh plugin --profile desktop remove antislop-ai
+dsh plugin --profile desktop add antislop-ai@3.2.32
+```
+
+##### Remove
+
+```bash
+dsh plugin --profile desktop remove antislop-ai
+```
+
+In the desktop app, use the plugin menu on the Plugins page. Removing the bundle leaves a folder-based install alone.
+
+#### Muse Code plugin
+
+*Loads antislop through Muse Code's own plugin manager. Nothing is copied into your project.*
+
+##### Install
+
+Muse Code keeps its plugin system behind an opt-in flag, so set it first in the shell you use. Every command below needs that same shell. On macOS, Linux, or Git Bash:
+
+```bash
+export MUSE_EXPERIMENTAL_PLUGINS=1
+```
+
+On Windows, in PowerShell:
+
+```powershell
+$env:MUSE_EXPERIMENTAL_PLUGINS = "1"
+```
+
+Then add the marketplace and install the plugin:
+
+```bash
+muse plugins marketplace add anti-slop miqdadbadjuber/anti-slop
+muse plugins install antislop@anti-slop
+```
+
+Skills load without another step. The contrast MCP server does not, so approve the plugin to enable it:
+
+```bash
+muse plugins approve antislop
+```
+
+The repository becomes a marketplace named `anti-slop`, and the plugin inside it is `antislop`. Muse Code labels this plugin system experimental, so a later release may change the flag or the commands.
+
+##### Update
+
+```bash
+muse plugins marketplace update anti-slop
+muse plugins update antislop
+muse plugins approve antislop
+```
+
+A changed package resets the approval, so the last line is needed again after every update.
+
+##### Remove
+
+```bash
+muse plugins remove antislop
+```
+
+To drop the marketplace as well:
+
+```bash
+muse plugins marketplace remove anti-slop
+```
+
+#### Qoder plugin
+
+*Loads antislop through Qoder's own plugin system. Nothing is copied into your project.*
+
+##### Install
+
+Qoder imports a plugin from a local folder, so clone this repository first:
+
+```bash
+git clone https://github.com/miqdadbadjuber/anti-slop.git
+```
+
+Then open **Settings > Plugins** in Qoder, click **+ Create Plugin**, and choose the import-from-local-folder option. Point it at the folder you cloned. Qoder reads `.qoder-plugin/plugin.json`, which declares `skills/`, so all six skills load from the plugin.
+
+The plugin keeps its own copy under `~/.qoder/plugins/cache/`, so nothing is added to your project and there is no pointer to write.
+
+Qoder's documentation also names the skills.sh tool as an install route for it:
+
+```bash
+npx skills add miqdadbadjuber/anti-slop -a qoder
+```
+
+Pick one route per agent. If you want the folders in your project or home directory instead, [The installer](#the-installer) writes `.qoder/skills/` and `~/.qoder/skills/`.
+
+##### Update
+
+Import the newer release over the installed plugin: pull the clone, then import the same folder again in **Settings > Plugins**. `npx antislop-ai --update` names the plugin copy it finds and prints this route's update line, but the plugin store is Qoder's to replace. Start a new session afterwards.
+
+##### Remove
+
+Open **Settings > Plugins**, find antislop, and remove it. That deletes the store copy. A folder install made with [The installer](#the-installer) is separate and stays until you delete `.qoder/skills/` or `~/.qoder/skills/`.
 
 ### The Pi package
 
@@ -553,11 +689,11 @@ The core is always loaded. The five skills load only when your task needs them. 
 <!-- antislop:skills:start -->
 ### antislop
 
-The core, and it is always loaded. All 38 rules and the Delivery Gate live here, so every task gets them whether or not you pick anything else. The five skills below add depth to it.
+The core, and it is always loaded. All 40 rules and the Delivery Gate live here, so every task gets them whether or not you pick anything else. The five skills below add depth to it.
 
 ### antislop-ui
 
-Load it when the AI builds or restyles anything you can see: color, layout, cards, buttons, motion.
+Load it when the AI builds or restyles anything you can see: color, layout, cards, buttons, motion. Sized media and load priority are built in.
 
 | What it covers | The patterns it names |
 |----------------|-----------------------|
@@ -565,8 +701,10 @@ Load it when the AI builds or restyles anything you can see: color, layout, card
 | Layout & Components | Monotonous Template Layout, Copy-Paste Feature Cards, Bento Grid, Uniform Spacing, "How It Works" Always 3 Steps, "Trusted By" Logo Bar, "Most Popular" Pricing Card, Demo Without a Product, 4-Column Template Footer, Uniform Section Rhythm |
 | Decorative Elements | Generic AI Icons, Lucide Icons, Emoji as Decoration, Small Arrows on Every Button, Colored Left Stripe, AI Capsule Badges, Eyebrow Badge Above the Headline, Decorative Status Dot, Generic AI Typography, Fake Terminal Window, Illustrations With No Connection |
 | Structural & Flow | Dead Navigation, Non-Functional Controls, Sections That Fill a Template |
-| App & Dashboard | Default Dashboard Shell, Stat Cards With Invented Numbers, Filler Activity Feed, Charts Without a Question, Generic Table Columns, Filler Data in Fields and Columns, Placeholder Empty and Loading States |
+| App & Dashboard | Default Dashboard Shell, Scaffold Sidebar, Stat Cards With Invented Numbers, Filler Activity Feed, Charts Without a Question, Generic Table Columns, Filler Data in Fields and Columns, Placeholder Empty and Loading States |
 | Motion | Endless Pulses and Loops, Template Animations Stacked |
+| Performance | Unsized Media That Shifts the Layout, Hero Image Loaded Like Any Other Image, Render-Blocking Third-Party Script |
+| Page Basics | Web Baseline Checklist |
 
 ### antislop-copywriting
 
@@ -574,14 +712,14 @@ Load it when the AI writes or edits text: headlines, buttons, emails, or a page 
 
 | What it covers | The patterns it names |
 |----------------|-----------------------|
-| Tone & Voice | Empty AI Vocabulary, Significance Inflation, Empty Claims and Social Proof with No Evidence, Weasel Attributions, Persuasive Authority Tropes, Chatbot Closers, Fake-Candid Openers, Signposting Announcements, All-Caps Emphasis, Actorless Passive, Inanimate Subject, Human Verb |
-| Rhythm & Structure | Rule of Three Overuse, Negative Parallelism and Tailing Negations, Aphorism Formulas, Staccato Drama, Synonym Cycling, False Ranges |
+| Tone & Voice | Empty AI Vocabulary, Significance Inflation, Empty Claims and Social Proof with No Evidence, Weasel Attributions, Persuasive Authority Tropes, Chatbot Closers, Fake-Candid Openers, Signposting Announcements, Temporal Runway Clichés, All-Caps Emphasis, Actorless Passive, Inanimate Subject, Human Verb |
+| Rhythm & Structure | Rule of Three Overuse, Negative Parallelism and Tailing Negations, Aphorism Formulas, Staccato Drama, Theatrical Takeaways, Synonym Cycling, False Ranges |
 | Honesty & Evidence | Fabricated Specifics, Speculative Gap-Filling, Generic Positive Conclusion |
-| Hygiene & Markdown | Em Dashes, Boldface Overuse, Excessive Quotation Marks, Inline-Header Lists, Emojis in Headings, Filler Phrases, Excessive Hedging |
+| Hygiene & Markdown | Em Dashes, Boldface Overuse, Excessive Quotation Marks, Inline-Header Lists, Title Case in List Elements, Emojis in Headings, Filler Phrases, Excessive Hedging |
 
 ### antislop-human
 
-Load it when real people have to use the result. Readable colors, keyboard use, visible focus, button states, and the contrast checker.
+Load it when real people have to use the result. Readable colors, keyboard use, visible focus, button states, the pointer cursor and other interaction affordances, WCAG 2.2 references, and the contrast checker.
 
 | What it covers | The patterns it names |
 |----------------|-----------------------|
@@ -589,6 +727,7 @@ Load it when real people have to use the result. Readable colors, keyboard use, 
 | Keyboard | Removed Focus Outline, Mouse-Only Patterns, Broken Tab Order |
 | Focus & States | Weak or Invisible Focus Indicator, Color-Only Feedback, Missing UI States |
 | Zoom & Mobile Use | Text That Cannot Zoom, Mobile Keyboard Covers the Form |
+| Interaction Affordances | Clickable Without a Pointer Cursor, Div or Span Pretending to Be a Control, Icon-Only Control With No Name, No Hover, Active, or Disabled State, Motion That Ignores the User Setting, Form Field Without a Real Label, Missing Page-Level Semantics (whole documents only) |
 
 ### antislop-layoutmobile
 
@@ -652,37 +791,47 @@ The installer writes into the folder your agent reads. This is what it writes an
 | Hermes | `.hermes/skills/` |
 | GitHub Copilot | `.agents/skills/` |
 | Kimi Code | `.agents/skills/` |
+| DeepSeek Harness | `.agents/skills/` |
+| Muse Code | `.agents/skills/` |
+| Kilo Code | `.agents/skills/` |
+| Qoder | `.qoder/skills/` |
 | Pi | `.pi/skills/` |
+| Qwen Code | `.qwen/skills/` |
 
-#### Global installs differ for five agents
+#### Global installs differ for six agents
 
-A global install writes the same folder under your home directory, with five exceptions.
+A global install writes the same folder under your home directory, with six exceptions.
 
 - OpenCode documents its global skills folder as `~/.config/opencode/skills/`, so the installer writes there rather than to `~/.opencode/skills/`, which OpenCode still reads but does not document.
 - Antigravity reads a project's `.agents/skills/`, but under your home directory it reads `~/.gemini/config/skills/` and not `~/.agents/skills/`, so the installer writes there on a global install.
 - Codex goes the other way: it marks its own `~/.codex/skills/` as the deprecated user location and documents `~/.agents/skills/` in its place, so a global Codex install writes the shared folder.
 - Amp documents `~/.config/agents/skills/` as its user-level folder, so a global install writes there and not to `~/.agents/skills/`, which Amp still reads at a lower rank.
 - Pi is the fifth: a project install writes `.pi/skills/`, and `~/.pi/agent/skills/` at user level, which is not the shared folder either.
+- Qwen Code is the sixth: a project install writes `.qwen/skills/`, and a global install writes the shared `~/.agents/skills/`, which Qwen reads at both scopes without configuration.
 
-Copilot, OpenCode, Kimi Code, and Pi read that home-level folder too, so a global install reaches them through the folder name a project install uses.
+Copilot, OpenCode, Kimi Code, Pi, DeepSeek Harness, Muse Code, Kilo Code, and Qwen Code read that home-level folder too, so a global install reaches them through the folder name a project install uses.
 
-#### Four agents share one folder
+#### Eight agents share one folder
 
-Antigravity, Copilot, Kimi Code, and Amp all read `.agents/skills/`. Copilot also reads `.github/skills/` and `.claude/skills/`, and Kimi Code also reads `.kimi-code/skills/`, but there is no reason to write a second copy, so picking them together installs once.
+Antigravity, Copilot, Kimi Code, Amp, DeepSeek Harness, Muse Code, Kilo Code, and Qwen Code all read `.agents/skills/`. Copilot also reads `.github/skills/` and `.claude/skills/`, and Kimi Code also reads `.kimi-code/skills/`, but there is no reason to write a second copy, so picking them together installs once.
 
-Cline is the exception to the pattern: its own folder is `.cline/skills/`, and it reads `.claude/skills/` beside it, so there is a real second copy to worry about. Amp sits in both groups, because it shares the folder above and also reads `.claude/skills/`. Pi belongs to the second group only: its own folder is `.pi/skills/`, and it reads `.agents/skills/` beside it.
+Kilo Code also documents a `.kilo/skills/` folder of its own, and it loads `.claude/skills/` when Claude Code Compatibility is enabled, which is off by default. The installer writes only the shared folder, which Kilo loads by default. If you already keep skills in `.kilo/skills/`, do not copy antislop there as well: Kilo does not document which copy wins.
 
-#### Seven agents read more than one folder, and that is a problem
+Cline is the exception to the pattern: its own folder is `.cline/skills/`, and it reads `.claude/skills/` beside it, so there is a real second copy to worry about. Amp sits in both groups, because it shares the folder above and also reads `.claude/skills/`. Pi belongs to the second group only: its own folder is `.pi/skills/`, and it reads `.agents/skills/` beside it. Qwen Code sits in both groups as well: its own folder is `.qwen/skills/`, and it reads `.agents/skills/` beside it.
 
-OpenCode loads skills from `.opencode/skills/`, `.claude/skills/`, and `.agents/skills/`, and its documentation asks that skill names be unique across every location while never saying which copy wins if they are not. Codex walks `.agents/skills/` up from the working directory, Hermes reads both `.hermes/skills/` and `.agents/skills/`, Cline and Amp each load `.claude/skills/` beside their own folder, Copilot loads `.claude/skills/` beside the shared `.agents/skills/`, and Pi loads `.agents/skills/` beside its own.
+#### Nine agents read more than one folder, and that is a problem
 
-So a collision takes two selections: OpenCode, Cline, Amp, or Copilot beside Claude Code, or Codex, Hermes, or Pi beside any of Antigravity, Copilot, Kimi Code, or Amp, or OpenCode beside any of those. The same skill names then land in two folders that one agent reads. The installer names that when it happens, and the fix is to remove the copy you do not need, usually the `.opencode/skills/` one, since OpenCode reads the other folder by its own documentation.
+OpenCode loads skills from `.opencode/skills/`, `.claude/skills/`, and `.agents/skills/`, and its documentation asks that skill names be unique across every location while never saying which copy wins if they are not. Codex walks `.agents/skills/` up from the working directory, Hermes reads both `.hermes/skills/` and `.agents/skills/`, Cline and Amp each load `.claude/skills/` beside their own folder, Copilot loads `.claude/skills/` beside the shared `.agents/skills/`, Muse Code loads both that folder and `.codex/skills/` beside the shared one, Pi loads `.agents/skills/` beside its own, and Qwen Code loads `.agents/skills/` beside `.qwen/skills/`.
 
-Two of the seven also resolve a collision that comes from scope rather than from two folders, and they resolve it the unusual way round: Cline and Amp both let a global skill outrank a project skill of the same name, so a stale global install silently wins over a fresh project one. Their own documentation is the source for that. Pi settles a collision of its own, in the opposite direction: project `.pi/skills/` outranks both the shared `.agents/skills/` and the user-level `~/.pi/agent/skills/`, which its own loader was read for. The other agents here do not settle it.
+So a collision takes two selections: OpenCode, Cline, Amp, Copilot, or Muse Code beside Claude Code; Muse Code beside Codex; or Codex, Hermes, Pi, or Qwen Code beside any of Antigravity, Copilot, Kimi Code, Amp, DeepSeek Harness, Muse Code, or Kilo Code; or OpenCode beside any of those. The same skill names then land in two folders that one agent reads. The installer names that when it happens, and the fix is to remove the copy you do not need, usually the `.opencode/skills/` one, since OpenCode reads the other folder by its own documentation.
+
+Two of the nine also resolve a collision that comes from scope rather than from two folders, and they resolve it the unusual way round: Cline and Amp both let a global skill outrank a project skill of the same name, so a stale global install silently wins over a fresh project one. Their own documentation is the source for that. Pi settles a collision of its own, in the opposite direction: project `.pi/skills/` outranks both the shared `.agents/skills/` and the user-level `~/.pi/agent/skills/`, which its own loader was read for. Muse Code settles one the same way round: it reads `.agents/skills/` first, then `.codex/skills/`, then `.claude/skills/`, so the shared copy wins. The other agents here do not settle it.
 
 #### The pointer file each agent reads
 
-On a project install the installer also writes the pointer that reloads antislop every session: into the project's `AGENTS.md` for Codex, Antigravity, OpenCode, Cursor, Cline, Amp, Hermes, Copilot, Kimi Code, and Pi, into `CLAUDE.md` for Claude Code, and into `GEMINI.md` for Gemini CLI.
+On a project install the installer also writes the pointer that reloads antislop every session: into the project's `AGENTS.md` for Codex, Antigravity, OpenCode, Cursor, Cline, Amp, Hermes, Copilot, Kimi Code, Pi, DeepSeek Harness, Muse Code, Kilo Code, and Qoder, into `CLAUDE.md` for Claude Code, into `GEMINI.md` for Gemini CLI, and into `QWEN.md` for Qwen Code.
+
+Qwen Code loads `QWEN.md` and `AGENTS.md` together, so its pointer goes into `QWEN.md`: one block per file, even when another agent's install also writes `AGENTS.md` in the same project.
 
 For OpenCode that is the whole mechanism: it loads the skill folders from `.opencode/skills/` and reads the pointer from `AGENTS.md`, which was verified against the opencode CLI.
 
@@ -707,6 +856,12 @@ It prints the folder it trusted and how many skills will now load. Hermes tells 
 Pi gates everything it loads out of a project, including `.pi/skills/` and the shared `.agents/skills/`, behind a trust decision. Unlike Hermes, Pi has no command for granting it: Pi asks on the first run and remembers the answer once you give it, `/trust` saves that answer for later sessions, and `--approve` answers it once for a single automated run. The setting `defaultProjectTrust` decides what happens when Pi cannot ask, in print, JSON, or RPC mode.
 
 Context files are not gated, so the `AGENTS.md` pointer loads either way. That is the part worth knowing: the skills stay dark until you answer, while the pointer is already there telling you antislop is installed.
+
+#### Muse Code asks before it loads project skills
+
+Muse Code gates project skills behind a trust decision, `.agents/skills/` included. The first time `muse` runs in a project it asks whether to trust the workspace and remembers the answer. Until then the skills stay dark, and `muse skills list` reports `project-skills-untrusted`. The `--trust-workspace` flag trusts the folder for a single run without saving the answer.
+
+A global install and the plugin door are not gated, because neither reads the project.
 
 #### Gemini CLI is legacy support
 
@@ -739,14 +894,14 @@ If your `DESIGN.md` happens to ask for something antislop counts as slop, it doe
 Most first-run problems are one of three things:
 
 - The skills are not loading. They load when a session starts, so start a new one after installing.
-- Your agent needed an extra step. Hermes wants `hermes skills trust` in the project, and Pi asks a trust question the first time it runs.
+- Your agent needed an extra step. Hermes wants `hermes skills trust` in the project, and Pi and Muse Code ask a trust question the first time they run.
 - The folder is not where your agent looks. [Where each agent reads antislop from](#where-each-agent-reads-antislop-from) has the table for that.
 
 If none of those is it, open a [bug report](https://github.com/miqdadbadjuber/anti-slop/issues/new?template=bug_report.yml). Name your agent and its version, and say what you expected instead. The template asks for those, the route you installed by, your operating system, and the output you saw, so a report that uses it can be acted on in one round instead of two.
 
 ## Where is this going?
 
-antislop is packaged four ways at once: standard skill folders, native plugins for Claude Code, Antigravity, Codex, Cursor, Kimi Code, Cline, and Oh My Pi, a Pi package read from the root `package.json`, and the single-file core that works anywhere. Agent support grows over time. For the current release and what comes next, see the [roadmap](ROADMAP.md). For what each skill does, see [Skills](#skills). For the product at a glance, see the [README](README.md).
+antislop is packaged four ways at once: standard skill folders, native plugins for Claude Code, Antigravity, Codex, Cursor, Kimi Code, Cline, Oh My Pi, DeepSeek Harness, and Muse Code, a Pi package read from the root `package.json`, and the single-file core that works anywhere. Agent support grows over time. For the current release and what comes next, see the [roadmap](ROADMAP.md). For what each skill does, see [Skills](#skills). For the product at a glance, see the [README](README.md).
 
 ## Contributing
 

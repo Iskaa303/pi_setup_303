@@ -12,6 +12,7 @@ import {
   detectAgents,
   detectConflicts,
   detectDuplicateReads,
+  detectPluginDoors,
   installSkills,
   installedVersion,
   updateAll,
@@ -83,8 +84,9 @@ const fresh = detectAgents('project')
 check('A detected (fresh project)', fresh, [])
 const defaultTargets = resolveTargets('project')
 console.log('A default targets:', defaultTargets.map((t) => `${t.agents.map((a) => a.id).join('+')}@${t.path} exists=${t.exists}`).join(' | '))
-// Copilot, Kimi Code, and Amp share Antigravity's folder, so twelve resolve to nine.
-check('A twelve agents over nine folders', [AGENTS.length, defaultTargets.length], [12, 9])
+// Copilot, Kimi Code, Amp, DeepSeek Harness, Muse Code, and Kilo Code share Antigravity's
+// folder, and Qwen Code adds a project folder of its own, so seventeen resolve to eleven.
+check('A seventeen agents over eleven folders', [AGENTS.length, defaultTargets.length], [17, 11])
 check('A copilot and kimi share the antigravity folder', resolveTargets('project', ['antigravity', 'copilot', 'kimi']).length, 1)
 
 // Claude Code only, via explicit selection (old behavior preserved).
@@ -158,6 +160,17 @@ check('D10 pi folder exists', fs.existsSync(path.join(process.cwd(), '.pi', 'ski
 // Pi loads the shared folder too, so Pi plus Antigravity holds the same names twice.
 check('D10 pi duplicate read named', detectDuplicateReads({ targets: resolveTargets('project', ['antigravity', 'pi']), location: 'project' }).map((d) => [d.agent.id, d.paths.length]), [['pi', 2]])
 
+// Qwen Code keeps a project folder of its own, reads the shared .agents/skills at
+// both scopes, and loads QWEN.md beside AGENTS.md, so its pointer entry is QWEN.md.
+const qwenProject = resolveTargets('project', ['qwen'])
+check('D13 qwen project target', qwenProject[0]?.path, path.join(process.cwd(), '.qwen', 'skills'))
+check('D13 qwen global target', resolveTargets('global', ['qwen'])[0]?.path, path.join(os.homedir(), '.agents', 'skills'))
+check('D13 qwen shares the global agents folder', resolveTargets('global', ['kimi', 'qwen']).length, 1)
+check('D13 qwen written', installSkills({ skills, targets: qwenProject, overwrite: false }).length, 2)
+check('D13 qwen pointer', updatePointers({ targets: qwenProject, skills }).map((p) => path.basename(p)), ['QWEN.md'])
+check('D13 qwen folder exists', fs.existsSync(path.join(process.cwd(), '.qwen', 'skills', 'antislop', 'SKILL.md')), true)
+check('D13 qwen duplicate read named', detectDuplicateReads({ targets: resolveTargets('project', ['kimi', 'qwen']), location: 'project' }).map((d) => [d.agent.id, d.paths.length]), [['qwen', 2]])
+
 // Hermes reads a project's .hermes/skills, and ~/.hermes/skills for a global install.
 const hermesProject = resolveTargets('project', ['hermes'])
 const hermesGlobal = resolveTargets('global', ['hermes'])
@@ -181,6 +194,24 @@ check('D5 antigravity global target', agGlobal[0].path, path.join(os.homedir(), 
 // Kimi Code has no folder of its own here: both scopes are the shared .agents/skills.
 check('D7 kimi project target', resolveTargets('project', ['kimi'])[0].path, path.join(process.cwd(), '.agents', 'skills'))
 
+// Muse Code writes the shared folder at both scopes, and reads the Claude and Codex ones too.
+check('D11 muse project target', resolveTargets('project', ['muse'])[0].path, path.join(process.cwd(), '.agents', 'skills'))
+check('D11 muse global target', resolveTargets('global', ['muse'])[0].path, path.join(os.homedir(), '.agents', 'skills'))
+check('D11 muse duplicate read named', detectDuplicateReads({ targets: resolveTargets('project', ['claude', 'muse']), location: 'project' }).map((d) => [d.agent.id, d.paths.length]), [['muse', 2]])
+
+// Kilo Code writes the shared folder at both scopes and reads AGENTS.md in a project.
+check('D12 kilo project target', resolveTargets('project', ['kilo'])[0].path, path.join(process.cwd(), '.agents', 'skills'))
+check('D12 kilo global target', resolveTargets('global', ['kilo'])[0].path, path.join(os.homedir(), '.agents', 'skills'))
+check('D12 kilo pointer', updatePointers({ targets: resolveTargets('project', ['kilo']), skills }).map((p) => path.basename(p)), ['AGENTS.md'])
+
+// Qoder keeps a folder of its own at both scopes and reads AGENTS.md in a project.
+const qoderProject = resolveTargets('project', ['qoder'])
+check('D13 qoder project target', qoderProject[0].path, path.join(process.cwd(), '.qoder', 'skills'))
+check('D13 qoder global target', resolveTargets('global', ['qoder'])[0].path, path.join(os.homedir(), '.qoder', 'skills'))
+check('D13 qoder written', installSkills({ skills, targets: qoderProject, overwrite: false }).length, 2)
+check('D13 qoder pointer', updatePointers({ targets: qoderProject, skills }).map((p) => path.basename(p)), ['AGENTS.md'])
+check('D13 qoder folder exists', fs.existsSync(path.join(process.cwd(), '.qoder', 'skills', 'antislop', 'SKILL.md')), true)
+
 // updatePointers has no other source for the entry file, so no row may omit it.
 check('D6 every agent names an entry file', AGENTS.filter((a) => !a.entry).map((a) => a.id), [])
 
@@ -189,7 +220,7 @@ check('D6 hermes writes a project pointer', updatePointers({ targets: hermesProj
 
 // Detection now sees the agents that were installed.
 const after = detectAgents('project')
-check('E detected after installs', [...after].sort(), ['amp', 'antigravity', 'claude', 'cline', 'copilot', 'cursor', 'gemini', 'hermes', 'kimi', 'opencode', 'pi'])
+check('E detected after installs', [...after].sort(), ['amp', 'antigravity', 'claude', 'cline', 'copilot', 'cursor', 'deepseek', 'gemini', 'hermes', 'kilo', 'kimi', 'muse', 'opencode', 'pi', 'qoder', 'qwen'])
 
 // OpenCode reads .claude/skills and .agents/skills too, so a project that installs into
 // two of them holds the same names twice and OpenCode picks between them unpredictably.
@@ -356,8 +387,91 @@ try {
   fs.rmSync(mixed, { recursive: true, force: true })
 }
 
+// A door dropped from the list stops being named after an install, and nothing else notices.
+check(
+  'K all eight plugin doors are probed',
+  PLUGIN_DOORS.map((d) => d.id).sort(),
+  ['antigravity', 'claude', 'cline', 'codex', 'cursor', 'kimi', 'omp', 'qoder']
+)
+
 // A door row without a command would print a blank line where the answer belongs.
 check('K every plugin door names itself and its command', PLUGIN_DOORS.filter((d) => !d.id || !d.label || !d.update).map((d) => d.id), [])
+
+// A store holding an old copy beside the new one used to report whichever folder listed
+// first. The old copy is named to list first, so only a version sort reports 3.2.22.
+// The home is the throwaway one smoke-test.mjs launched this worker with. Writing here
+// outside that run would touch a real install, so refuse instead.
+const fakeHome = os.homedir()
+const inTmp = path.relative(fs.realpathSync(os.tmpdir()), fs.realpathSync(fakeHome))
+if (inTmp.startsWith('..') || path.isAbsolute(inTmp)) {
+  console.error(`refusing to write into ${fakeHome}: run this worker through smoke-test.mjs`)
+  process.exit(1)
+}
+try {
+  const copy = (dir, version) => {
+    fs.mkdirSync(path.join(fakeHome, dir, 'skills', CORE), { recursive: true })
+    fs.writeFileSync(path.join(fakeHome, dir, 'skills', CORE, 'VERSION'), version + '\n')
+  }
+  for (const [name, version] of [['aa-old', '3.2.9'], ['zz-new', '3.2.22']]) {
+    copy(path.join('.kimi-code', 'plugins', 'managed', name), version)
+    copy(path.join('.cline', 'plugins', '_installed', name, 'hash'), version)
+    copy(path.join('.omp', 'plugins', name), version)
+    fs.mkdirSync(path.join(fakeHome, '.codex', 'plugins', 'cache', 'anti-slop', CORE, version), { recursive: true })
+  }
+  // Qoder names a copy through its registry, so the door reads the registry, not the folder.
+  const qoderCopy = path.join(fakeHome, '.qoder', 'plugins', 'cache', 'local', CORE, '3.2.22')
+  copy(path.join('.qoder', 'plugins', 'cache', 'local', CORE, '3.2.22'), '3.2.22')
+  fs.writeFileSync(
+    path.join(fakeHome, '.qoder', 'plugins', 'installed_plugins_v2.json'),
+    JSON.stringify({ version: 2, plugins: { [`${CORE}@local`]: [{ scope: 'user', installPath: qoderCopy, version: '3.2.22' }] } })
+  )
+  check(
+    'L plugin doors report the newest copy in a store',
+    detectPluginDoors().map((d) => `${d.door.id} ${d.version}`).sort(),
+    ['cline 3.2.22', 'codex 3.2.22', 'kimi 3.2.22', 'omp 3.2.22', 'qoder 3.2.22']
+  )
+
+  // Qoder's registry can list an older copy first and an entry that predates the
+  // version field, so the VERSION file is the fallback and the newest known wins.
+  const qoderRegistry = path.join(fakeHome, '.qoder', 'plugins', 'installed_plugins_v2.json')
+  const qoderOld = path.join(fakeHome, '.qoder', 'plugins', 'cache', 'local', CORE, '3.2.9')
+  copy(path.join('.qoder', 'plugins', 'cache', 'local', CORE, '3.2.9'), '3.2.9')
+  fs.writeFileSync(
+    qoderRegistry,
+    JSON.stringify({ version: 2, plugins: { [`${CORE}@local`]: [
+      { scope: 'user', installPath: qoderOld, version: '3.2.9' },
+      { scope: 'user', installPath: qoderCopy },
+    ] } })
+  )
+  check('L qoder door falls back to the VERSION file and names the newest', detectPluginDoors().find((d) => d.door.id === 'qoder')?.version, '3.2.22')
+
+  // A marketplace install lands under another registry key, and another plugin's
+  // entry must not be read as ours however new it is.
+  const qoderMarket = path.join(fakeHome, '.qoder', 'plugins', 'cache', 'qoder-marketplace', CORE, '3.2.23')
+  copy(path.join('.qoder', 'plugins', 'cache', 'qoder-marketplace', CORE, '3.2.23'), '3.2.23')
+  fs.writeFileSync(
+    qoderRegistry,
+    JSON.stringify({ version: 2, plugins: {
+      [`${CORE}@local`]: [{ scope: 'user', installPath: qoderCopy, version: '3.2.22' }],
+      [`${CORE}@qoder-marketplace`]: [{ scope: 'user', installPath: qoderMarket, version: '3.2.23' }],
+      'unrelated@local': [{ scope: 'user', installPath: qoderMarket, version: '9.9.9' }],
+    } })
+  )
+  check('L qoder door reads marketplace installs and ignores other plugins', detectPluginDoors().find((d) => d.door.id === 'qoder')?.version, '3.2.23')
+
+  // A corrupt registry is a silent miss, not a crash that takes the other doors down.
+  fs.writeFileSync(qoderRegistry, '{not json')
+  check('L qoder door stays silent on a corrupt registry', detectPluginDoors().some((d) => d.door.id === 'qoder'), false)
+
+  // Run from home, --update must treat it as the global scope only.
+  installSkills({ skills: [CORE], targets: resolveTargets('global', ['claude']), overwrite: false })
+  process.chdir(fakeHome)
+  check('L update from home touches each folder once', updateAll().results.map((r) => r.location), ['global'])
+  check('L update from home writes no pointer', fs.existsSync(path.join(fakeHome, 'CLAUDE.md')), false)
+  check('L install from home writes no pointer', updatePointers({ targets: resolveTargets('project', ['claude']), skills: [CORE] }), [])
+} finally {
+  process.chdir(here)
+}
 
 if (failures.length > 0) {
   console.error(`\n${failures.length} check(s) failed: ${failures.join(', ')}`)

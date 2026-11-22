@@ -15,7 +15,7 @@ export function banner() {
     ...LOGO,
     '',
     '  ' + pc.dim('Anti Slop: Rules for AI Coding Agents'),
-    '  ' + pc.dim('installer v3.2.20'),
+    '  ' + pc.dim('installer v3.2.32'),
     '',
   ].join('\n')
 }

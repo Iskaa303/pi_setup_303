@@ -52,6 +52,9 @@ hm = {
 | `programs.pi-setup.reaFoundationTools` | `true` | Linux: pwntools, Binwalk, Unblob, mitmdump, prlimit paths |
 | `programs.pi-setup.playwright` | `true` | package + register the Playwright MCP server |
 | `programs.pi-setup.playwrightHeadless` | `true` | run the Playwright browser headless |
+| `programs.pi-setup.virtualDisplay` | `true` | Xvfb + openbox + xdotool + wmctrl + ImageMagick + x11vnc + tigervnc on PATH, wired to the `display` extension |
+| `programs.pi-setup.agentsMd` | `true` | write the always-on rules to `~/.pi/agent/AGENTS.md` |
+| `programs.pi-setup.agents` | `{}` | extra agent definitions merged over the loop agents |
 
 `~/.pi/agent/settings.json` becomes a symlink into the store:
 
@@ -272,6 +275,68 @@ build it); override with `programs.pi-setup.ketch` to pin something else.
 `agent-tui` is built here (`packages.agent-tui`) from upstream's prebuilt
 release binary; override with `programs.pi-setup.agentTui` to pin something
 else.
+
+## Virtual display
+
+`programs.pi-setup.virtualDisplay` installs the X tooling and points the
+`extensions/virtual-display` extension at it. The agent gets a private screen it
+can do anything in:
+
+```
+display { action: "start", width: 1600, height: 900 }   # Xvfb + openbox, random free display from :99
+display { action: "run", command: "java", args: ["-jar", "client.jar"], background: true }
+display { action: "windows" }                            # id, pid, geometry, title
+display { action: "screenshot", window: "0x400007" }     # comes back as an image
+display_input { action: "click", x: 320, y: 240 }
+display_input { action: "drag", x: 10, y: 10, toX: 400, toY: 300 }
+display_input { action: "type", text: "hello" } / { action: "key", keys: "Return" }
+display { action: "share" }    # only after the user agreed: x11vnc + viewer on their monitor
+display { action: "stop" }
+```
+
+Two details that make it usable for games and Electron apps: clients run with
+`LIBGL_ALWAYS_SOFTWARE=1` on llvmpipe with `MESA_GL_VERSION_OVERRIDE=4.5`, and
+`WAYLAND_DISPLAY` is *deleted* from their environment so a GTK/Qt/SDL client
+cannot escape to your real compositor (an empty value is not enough: x11vnc
+treats it as Wayland and refuses to serve). Input goes to the virtual screen only
+— `xdotool` runs with `DISPLAY` set to it, so your own pointer and focus never
+move.
+
+`share` is the "move it to my monitor" path: x11vnc serves the virtual screen on
+`localhost:5900` and a viewer opens on your display, so you can log in, complete a
+captcha, or take over with a real mouse. The agent is told to ask you first.
+
+## Windows that a Wayland session hides
+
+Ketch's bundled Chromium is launched from the store and links `libdrm`, `libgbm`
+and `expat`, which NixOS does not put on any default path. Without them
+`fetch_content { mode: "browser" }` fails with
+`error while loading shared libraries: libdrm.so.2` while `ketch doctor` still
+reports the browser as `ok`, because it only checks that the binary exists. The
+Home Manager module puts the full browser library set (see `lib.browserLibs`) on
+`LD_LIBRARY_PATH`, which fixes it for both Ketch's Chromium and Camoufox.
+
+## Models
+
+All of them come from **OpenCode Go** (`opencode-go`), not OpenRouter: same
+models, one account, unprefixed ids. Cheapest models that still hold up for
+agentic work, at OpenCode Go's per-million-token prices:
+
+| Use | Model | In / out |
+|---|---|---|
+| default, coder, code-checker, researcher, doc-writer | `deepseek-v4.1-flash` | $0.15 / $0.60 |
+| planner (pinned in its frontmatter) | `deepseek-v4-pro` | $0.66 / $1.98 |
+
+Both have a 1M context, 384k max output, tool calling and reasoning. The planner
+gets the pro model because a plan is short and mistakes there are expensive; the
+implementers and reviewers stay on flash, where the output volume actually is.
+Set `defaultProvider`/`defaultModel` in `programs.pi-setup.settings` and
+`subagents.defaultProvider`/`defaultModel` under `settings.subagents` to move the
+whole stack.
+
+Note: pi asks the provider for the model's maximum output (384k here). A key with
+a small credit limit answers `402 ... more credits, or fewer max_tokens` before
+the prompt is even read, which is a provider limit, not a model problem.
 
 ## Bumping pi
 

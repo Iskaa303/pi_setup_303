@@ -1,0 +1,18 @@
+{
+  "name": "pi-extension-virtual-display",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A private X screen for pi: Xvfb + a window manager, with real mouse/keyboard input, screenshots, and VNC sharing to the user's own monitor",
+  "type": "module",
+  "license": "MIT",
+  "pi": {
+    "extensions": ["./index.ts"]
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test test/*.test.ts"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  }
+}

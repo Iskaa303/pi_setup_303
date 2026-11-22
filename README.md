@@ -48,7 +48,7 @@ devenv shell                   # dev environment
 ## pi version
 
 Pinned in `flake.nix` (`piVersion` / `piAssets`) to upstream's prebuilt release
-tarball, currently **1.1.0**. Updating your lock cannot move it; bumping is a
+tarball, currently **1.6.0**. Updating your lock cannot move it; bumping is a
 deliberate edit of those two attributes plus `nix build .#pi --refresh`.
 
 ## Currently vendored
@@ -58,14 +58,21 @@ deliberate edit of those two attributes plus `nix build .#pi --refresh`.
 | [ponytail](https://github.com/DietrichGebert/ponytail) | lazy senior dev mode, forces the smallest solution that works | MIT |
 | [anti-slop](https://github.com/miqdadbadjuber/anti-slop) | six skills that filter generic UI, filler copy and AI-shaped code | MIT |
 | [pi-subagents](https://github.com/nicobailon/pi-subagents) | delegate work to focused child agents | MIT |
-| [pi-blackhole](https://github.com/k0valik/pi-blackhole) | algorithmic `/compact` replacement + observational memory | MIT |
+| [billion-context](https://github.com/ranxianglei/billion-context) | context compression through a local proxy it boots itself | MIT |
+| [pi-simplify](https://github.com/MattDevy/pi-extensions) | reviews recently changed code for clarity and simplicity | MIT |
+| [@plannotator/pi-extension](https://github.com/backnotprop/plannotator) | plan review and annotation before code is written | MIT OR Apache-2.0 |
 | [@juicesharp/rpiv-ask-user-question](https://github.com/juicesharp/rpiv-mono) | lets the model ask you structured questions instead of guessing | MIT |
 | [@juicesharp/rpiv-todo](https://github.com/juicesharp/rpiv-mono) | todo list for the model, as a live overlay | MIT |
 | [@leo-alvarenga/pi-notify](https://pi.dev/packages/@leo-alvarenga/pi-notify) | desktop notifications when the agent needs you | MIT |
 | [@narumitw/pi-statusline](https://pi.dev/packages/@narumitw/pi-statusline) | the status line | MIT |
 | [@ff-labs/pi-fff](https://pi.dev/packages/@ff-labs/pi-fff) | fuzzy file and content search (`fffind`) | MIT |
 
-Not vendored, written here, five extensions of my own:
+Two packages are packaged but deliberately **not** loaded in the main session,
+because their tools would sit in every system prompt: [openwiki](https://github.com/langchain-ai/openwiki)
+(MIT) and [pi-lens](https://github.com/apmantza/pi-lens) (MIT). The `doc-writer`
+and `code-checker` agents load them through `subagentOnlyExtensions` instead.
+
+Not vendored, written here, seven extensions of my own:
 
 - [`extensions/ketch-web-access`](./extensions/ketch-web-access)
 replaces pi-web-access with Ketch as the only web provider, registering the
@@ -104,6 +111,35 @@ README and `licenses/`.
   a real browser (navigate, click, type, snapshot, run JS) instead of only
   fetching pages. It is the npm release pointed at nixpkgs Chromium; Playwright's
   own browser download is skipped, so nothing extra is shipped.
+- [`extensions/virtual-display`](./extensions/virtual-display) — a private X
+  screen: Xvfb + openbox with software GL, `display` to start it, run a program
+  on it, screenshot it (images come back to the model) and list its windows, and
+  `display_input` for real mouse and keyboard events (click, double click, drag,
+  scroll, type, key combos). It can share the screen to your own monitor over
+  VNC so you can log in yourself, after you agree to it. Nothing here touches
+  your desktop or your pointer.
+- [`extensions/session-cost`](./extensions/session-cost) — one footer line with
+  the session duration, what the subagents cost, and the combined total, read
+  from pi-subagents' `cost` RPC. Replaces the wall-clock `time` segment.
+
+## The agent loop
+
+`programs.pi-setup` writes the rules and the loop agents:
+
+- `~/.pi/agent/AGENTS.md` — always-on rules: read the project first, plan, ask
+  instead of guessing, todo breakdown, delegate, ponytail/antislop code, test on
+  the virtual display, check, document, explain simply. Git is forbidden unless
+  you ask for a specific operation, devenv is mandatory, timeouts stay short,
+  and no throwaway scripts are left in a project.
+- `~/.pi/agent/agents/{planner,coder,code-checker,doc-writer,researcher}.md` —
+  the loop: `planner` (GLM-5.3, plans and lists the questions for you), `coder`
+  (flash, smallest correct change), `code-checker` (GLM-5.3, audits the whole
+  change with pi-lens), `doc-writer` (openwiki pages, grounded in source),
+  `researcher` (web evidence, replaces the builtin).
+
+Override or add agents with `programs.pi-setup.agents`; a project `AGENTS.md`
+written from [`nix/project-agents.md`](./nix/project-agents.md) holds project
+facts only.
 
 See [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md) for versions, commits,
 and upstream links, [licenses/](./licenses) for every license text, and

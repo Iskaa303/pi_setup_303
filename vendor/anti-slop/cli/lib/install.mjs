@@ -48,9 +48,22 @@ export const AGENTS = [
   // Kimi Code reads the shared folder at both scopes. Its own .kimi-code/skills is never
   // written here, and $KIMI_CODE_HOME/skills moves with an env var the installer cannot see.
   { id: 'kimi', label: 'Kimi Code', dir: '.agents/skills', entry: 'AGENTS.md' },
+  // DeepSeek Harness reads the shared folder at both scopes, like Copilot and Kimi.
+  { id: 'deepseek', label: 'DeepSeek Harness', dir: '.agents/skills', entry: 'AGENTS.md' },
+  // Muse Code reads the shared folder at both scopes, and a project's .claude/skills and
+  // .codex/skills too, with the shared folder outranking the other two.
+  { id: 'muse', label: 'Muse Code', dir: '.agents/skills', readsAlso: ['.claude/skills', '.codex/skills'], entry: 'AGENTS.md' },
+  // Kilo Code reads the shared folder at both scopes. Its .claude/skills is opt-in
+  // compatibility, so it is not counted as a second read here.
+  { id: 'kilo', label: 'Kilo Code', dir: '.agents/skills', entry: 'AGENTS.md' },
+  // Qoder reads .qoder/skills at both scopes, and it loads AGENTS.md as project rules.
+  { id: 'qoder', label: 'Qoder', dir: '.qoder/skills', entry: 'AGENTS.md' },
   // Pi keeps a folder of its own at both scopes and also walks the shared .agents/skills,
-  // so choosing it beside Antigravity, Copilot, Kimi, or Amp fills two folders it reads.
+  // so choosing it beside any .agents/skills agent fills two folders it reads.
   { id: 'pi', label: 'Pi', dir: '.pi/skills', globalDir: '.pi/agent/skills', readsAlso: ['.agents/skills'], entry: 'AGENTS.md' },
+  // Qwen Code reads .qwen/skills in a project and the shared .agents/skills at both
+  // scopes, and loads QWEN.md beside AGENTS.md, so its pointer entry is QWEN.md.
+  { id: 'qwen', label: 'Qwen Code', dir: '.qwen/skills', globalDir: '.agents/skills', readsAlso: ['.agents/skills'], entry: 'QWEN.md' },
 ]
 
 export function skillSourceDir() {
@@ -84,8 +97,8 @@ export function resolveTargets(location, selected = AGENTS.map((a) => a.id)) {
   return [...byPath.values()]
 }
 
-// Seven rows read more than one project folder, so installing into two of them puts the
-// same names in both. Only Pi settles which copy wins, so name it either way.
+// Eight rows read more than one project folder, so installing into two of them puts the
+// same names in both. Pi and Muse Code settle which copy wins; the rest do not.
 export function detectDuplicateReads({ targets, location }) {
   if (location !== 'project') return []
   const paths = new Set(targets.map((t) => t.path))
@@ -139,6 +152,77 @@ function findClone(dir) {
   return fs.existsSync(dir) ? { path: dir, version: cloneVersion(dir) } : null
 }
 
+// A store can keep an old copy beside the new one, and folder order then decided which
+// version was reported. The highest version wins; an unknown one sorts below any known.
+function newest(copies) {
+  copies.sort((a, b) => (a.version ?? '').localeCompare(b.version ?? '', undefined, { numeric: true }))
+  return copies.length ? copies[copies.length - 1] : null
+}
+
+// Kimi and Oh My Pi name the installed copy after the plugin or the marketplace,
+// so the copy is found by what it contains, not by its folder name.
+function findCopyUnder(dir) {
+  const copies = []
+  for (const name of listDirs(dir)) {
+    const candidate = path.join(dir, name)
+    if (fs.existsSync(path.join(candidate, 'skills', CORE))) {
+      copies.push({ path: candidate, version: cloneVersion(candidate) })
+      continue
+    }
+    // A store can nest an install one level deeper, so check that too.
+    for (const inner of listDirs(candidate)) {
+      const nested = path.join(candidate, inner)
+      if (fs.existsSync(path.join(nested, 'skills', CORE))) {
+        copies.push({ path: nested, version: cloneVersion(nested) })
+      }
+    }
+  }
+  return newest(copies)
+}
+
+// Cline stores each install under a hashed path that varies by source type, so
+// the copy is found by walking the store instead, skipping dependency folders.
+function findNestedCopy(dir, depth, copies = []) {
+  for (const name of listDirs(dir)) {
+    if (name === 'node_modules' || name === '.git' || name.startsWith('.replace-')) continue
+    const candidate = path.join(dir, name)
+    if (fs.existsSync(path.join(candidate, 'skills', CORE))) {
+      copies.push({ path: candidate, version: cloneVersion(candidate) })
+    } else if (depth > 0) {
+      findNestedCopy(candidate, depth - 1, copies)
+    }
+  }
+  return newest(copies)
+}
+
+// Oh My Pi moves plugin state to $XDG_DATA_HOME once that root is initialized,
+// so both places are searched rather than guessing which one is live.
+function ompHomes() {
+  const homes = []
+  if (process.env.XDG_DATA_HOME) homes.push(path.join(process.env.XDG_DATA_HOME, 'omp'))
+  homes.push(path.join(os.homedir(), '.omp'))
+  return [...new Set(homes)]
+}
+
+// The cache folder is <marketplace>___<plugin>___<version>, so the newest
+// install is the highest version rather than whatever the filesystem lists first.
+function findOmp() {
+  for (const home of ompHomes()) {
+    const plugins = path.join(home, 'plugins')
+    const cache = path.join(plugins, 'cache', 'plugins')
+    const cached = newest(
+      listDirs(cache)
+        .map((name) => ({ name, parts: name.split('___') }))
+        .filter((m) => m.parts.length === 3 && m.parts[1] === CORE)
+        .map((m) => ({ path: path.join(cache, m.name), version: m.parts[2] })),
+    )
+    if (cached) return cached
+    const copy = findCopyUnder(plugins)
+    if (copy) return copy
+  }
+  return null
+}
+
 const claudePlugins = () => path.join(os.homedir(), '.claude', 'plugins', 'installed_plugins.json')
 
 export const PLUGIN_DOORS = [
@@ -163,8 +247,7 @@ export const PLUGIN_DOORS = [
     update: 'codex plugin marketplace upgrade anti-slop',
     find() {
       const cache = path.join(os.homedir(), '.codex', 'plugins', 'cache', 'anti-slop', CORE)
-      const versions = listDirs(cache).sort()
-      return versions.length ? { path: cache, version: versions[versions.length - 1] } : null
+      return newest(listDirs(cache).map((version) => ({ path: cache, version })))
     },
   },
   {
@@ -172,6 +255,49 @@ export const PLUGIN_DOORS = [
     label: 'Cursor',
     update: 'agent plugin marketplace update https://github.com/miqdadbadjuber/anti-slop',
     find: () => findClone(path.join(os.homedir(), '.cursor', 'plugins', 'local', 'anti-slop')),
+  },
+  {
+    id: 'kimi',
+    label: 'Kimi Code',
+    update: 'In a Kimi Code session: /plugins install https://github.com/miqdadbadjuber/anti-slop',
+    find: () =>
+      findCopyUnder(
+        path.join(process.env.KIMI_CODE_HOME || path.join(os.homedir(), '.kimi-code'), 'plugins', 'managed'),
+      ),
+  },
+  {
+    id: 'cline',
+    label: 'Cline',
+    update: 'cline plugin install https://github.com/miqdadbadjuber/anti-slop.git --force',
+    find: () => {
+      const home = process.env.CLINE_DIR || path.join(os.homedir(), '.cline')
+      return findNestedCopy(path.join(home, 'plugins', '_installed'), 6)
+    },
+  },
+  {
+    id: 'omp',
+    label: 'Oh My Pi',
+    update: 'omp plugin marketplace update anti-slop\nomp plugin upgrade antislop@anti-slop',
+    find: findOmp,
+  },
+  {
+    id: 'qoder',
+    label: 'Qoder',
+    update: 'In Qoder: Settings > Plugins, import the newer release over antislop',
+    find() {
+      // Qoder keeps its plugin registry beside the cache, so read the registry rather
+      // than guess a folder name: a local import and a marketplace install differ there.
+      const registry = readJSON(path.join(os.homedir(), '.qoder', 'plugins', 'installed_plugins_v2.json'))
+      const copies = []
+      for (const [id, entries] of Object.entries(registry?.plugins ?? {})) {
+        if (id.split('@')[0] !== CORE) continue
+        for (const entry of entries ?? []) {
+          if (!entry?.installPath) continue
+          copies.push({ path: entry.installPath, version: entry.version ?? cloneVersion(entry.installPath) })
+        }
+      }
+      return newest(copies)
+    },
   },
 ]
 
@@ -332,7 +458,18 @@ function writeBlock(entry, block) {
   fs.writeFileSync(entry, body + eol)
 }
 
+// From the home folder the project scope is the global one, and an entry file written
+// there (~/CLAUDE.md, ~/AGENTS.md) is loaded by agents in every project under it.
+export function atHome() {
+  try {
+    return fs.realpathSync(process.cwd()) === fs.realpathSync(os.homedir())
+  } catch {
+    return false // a HOME that does not exist, as in some CI containers
+  }
+}
+
 export function updatePointers({ targets, skills }) {
+  if (atHome()) return []
   const entries = new Map()
   for (const t of targets) {
     if (fs.existsSync(path.join(t.path, CORE))) {
@@ -366,7 +503,11 @@ export function updateAll({ locations = ['project', 'global'] } = {}) {
   const projectTargets = []
   const projectSkills = new Set()
 
+  // From home, each folder would be updated a second time as a project folder.
+  const home = atHome()
+
   for (const location of locations) {
+    if (location === 'project' && home) continue
     for (const target of resolveTargets(location)) {
       if (!fs.existsSync(path.join(target.path, CORE))) continue
       const skills = SKILL_NAMES.filter((s) => fs.existsSync(path.join(target.path, s)))

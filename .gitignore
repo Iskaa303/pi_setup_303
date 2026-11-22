@@ -4,3 +4,7 @@ node_modules/
 .DS_Store
 result
 result-*
+# Tool state, never code: pi and its MCP servers leave these behind.
+.playwright_mcp/
+.pi/
+.devenv/
