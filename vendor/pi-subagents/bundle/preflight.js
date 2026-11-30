@@ -2,23 +2,23 @@ import {
   buildEffectiveSystemPrompt,
   canPreferForkFromSnapshot,
   resolveSubagentLaunchContext
-} from "./chunk-ROJH7KPK.js";
-import "./chunk-Q4VH72JI.js";
+} from "./chunk-PSB3VLMH.js";
+import "./chunk-KNVQTRSY.js";
 import {
   loadConfig
-} from "./chunk-4KQW5R6U.js";
+} from "./chunk-XYIVVS3A.js";
 import {
   nestedResultsPath,
   processTerminalCandidatePath,
   processTerminalPath,
   resultFilePath,
   unobservedRunnerExitPath
-} from "./chunk-DHY5TY2Y.js";
+} from "./chunk-SIB2GQHL.js";
 import {
   applyIntercomBridgeToAgent,
   resolveIntercomBridge,
   validateIntercomBridgeConfig
-} from "./chunk-YJIU5WF4.js";
+} from "./chunk-CPWZN5KM.js";
 import {
   AGENT_DEFINITION_PROJECTION_VERSION,
   resolveLaunchBinding,
@@ -27,7 +27,7 @@ import {
 import {
   applyThinkingSuffix,
   resolvePiLaunchToolPlan
-} from "./chunk-AHGJSJYY.js";
+} from "./chunk-YVDKGAEO.js";
 import {
   assertRequiredChildExtensionsAdmitted,
   resolveRequiredChildExtensions
@@ -35,7 +35,7 @@ import {
 import {
   getArtifactPaths,
   getArtifactsDir
-} from "./chunk-77VQEATI.js";
+} from "./chunk-5J2RTMKW.js";
 import {
   assertClaudeCodeModelScope,
   assertThinkingWithinCeiling,
@@ -62,12 +62,12 @@ import {
   resolveSkillsWithFallback,
   resolveStepBehavior,
   unknownAgentDiagnosticContext
-} from "./chunk-LWH7IGI3.js";
+} from "./chunk-F4NSLXB2.js";
 import {
   DIRS,
   SUBAGENT_LIFECYCLE_ARTIFACT_VERSION,
   TEMP_ROOT_DIR
-} from "./chunk-JEZOSEWG.js";
+} from "./chunk-SRWJIAIP.js";
 import "./chunk-YFCK7H2S.js";
 import {
   capabilityCeilingAgentRestrictionMessage,

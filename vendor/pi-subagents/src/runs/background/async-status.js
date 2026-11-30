@@ -170,7 +170,7 @@ function deriveAsyncActivityState(asyncDir, status) {
             ?? (status.mode === "workflow" ? undefined : currentStep?.startedAt ?? status.startedAt),
     };
 }
-function statusToSummary(asyncDir, status, nestedWarnings = [], nestedRoute) {
+function statusToSummary(asyncDir, status, nestedWarnings = []) {
     const statusPath = path.join(asyncDir, "status.json");
     validateAsyncStatusLaneMetadata(status, `Invalid async status '${statusPath}'`);
     const workflowChildren = parseWorkflowChildSummary(status.workflowChildren);
@@ -188,7 +188,6 @@ function statusToSummary(asyncDir, status, nestedWarnings = [], nestedRoute) {
     const { activityState, lastActivityAt } = deriveAsyncActivityState(asyncDir, status);
     const processTerminal = readProcessTerminal(asyncDir, { runId: status.runId, runnerProcessInstanceId: status.processTerminal?.runnerProcessInstanceId })
         ?? sanitizeProcessTerminal(status.processTerminal, { runId: status.runId, runnerProcessInstanceId: status.processTerminal?.runnerProcessInstanceId }, path.join(asyncDir, "status.json"));
-    const nestedProjectionAllowed = nestedWarnings.length === 0;
     // Degrade to the status-stored snapshot when the persisted budget is unavailable (e.g. removed
     // by OS temp cleanup) instead of failing the whole run list; admission paths stay strict.
     let runFanoutBudget = status.runFanoutBudget;
@@ -203,17 +202,6 @@ function statusToSummary(asyncDir, status, nestedWarnings = [], nestedRoute) {
     const steps = status.steps ?? [];
     const chainStepCount = status.chainStepCount ?? steps.length;
     const parallelGroups = normalizeParallelGroups(status.parallelGroups, steps.length, chainStepCount);
-    let nestedChildren = [];
-    if (nestedProjectionAllowed && nestedRoute) {
-        try {
-            // The route is resolved by the caller via buildNestedRouteIndex, so this
-            // avoids a fresh scan of the nested-events directory per run.
-            nestedChildren = projectNestedEvents(nestedRoute)?.children ?? [];
-        }
-        catch (error) {
-            nestedWarnings.push(`Nested status unavailable: ${getErrorMessage(error)}`);
-        }
-    }
     const summarizedSteps = steps.map((step, index) => {
         const stepActivityState = step.activityState;
         const stepLastActivityAt = step.lastActivityAt;
@@ -289,7 +277,7 @@ function statusToSummary(asyncDir, status, nestedWarnings = [], nestedRoute) {
             ...(step.children?.length ? { children: step.children } : {}),
         };
     });
-    attachRootChildrenToSteps(status.runId || path.basename(asyncDir), summarizedSteps, nestedChildren);
+    attachRootChildrenToSteps(status.runId || path.basename(asyncDir), summarizedSteps, undefined);
     return {
         id: status.runId || path.basename(asyncDir),
         asyncDir,
@@ -326,7 +314,6 @@ function statusToSummary(asyncDir, status, nestedWarnings = [], nestedRoute) {
         ...(hostSteps.length ? { hostSteps } : {}),
         ...(status.mode === "workflow" && status.workflowGraph ? { workflowGraph: status.workflowGraph } : {}),
         steps: summarizedSteps,
-        ...(nestedChildren.length ? { nestedChildren } : {}),
         ...(nestedWarnings.length ? { nestedWarnings } : {}),
         ...(processTerminal ? { processTerminal } : {}),
         ...(runFanoutBudget ? { runFanoutBudget } : {}),
@@ -351,6 +338,24 @@ function statusToSummary(asyncDir, status, nestedWarnings = [], nestedRoute) {
 }
 export function summarizeAsyncStatus(asyncDir, status) {
     return statusToSummary(asyncDir, status);
+}
+/** Projects nested children onto summaries built without them. It never reconciles descendants. */
+function attachNestedChildren(runs, resolveRoute = (run) => findNestedRouteForRootId(run.id)) {
+    for (const run of runs) {
+        let nestedChildren;
+        try {
+            const route = resolveRoute(run);
+            nestedChildren = route ? projectNestedEvents(route).children : [];
+        }
+        catch (error) {
+            run.nestedWarnings = [...(run.nestedWarnings ?? []), `Nested status unavailable: ${getErrorMessage(error)}`];
+            continue;
+        }
+        if (!nestedChildren.length)
+            continue;
+        run.nestedChildren = nestedChildren;
+        attachRootChildrenToSteps(run.id, run.steps, nestedChildren);
+    }
 }
 function sortRuns(runs) {
     const rank = (state) => {
@@ -433,6 +438,7 @@ export function listAsyncRuns(asyncDirRoot, options = {}, observeStatus) {
     // load-time restoration (which only wants queued/running runs) skips it
     // entirely when no active runs match.
     let nestedRouteIndex;
+    const reconciledRoutes = new Map();
     const resolveNestedRoute = (rootRunId) => {
         if (!includeNested)
             return undefined;
@@ -505,11 +511,13 @@ export function listAsyncRuns(asyncDirRoot, options = {}, observeStatus) {
             catch (error) {
                 observeStatus?.(null);
                 nestedWarnings.push(`Nested status unavailable: ${getErrorMessage(error)}`);
+                // Children that failed to reconcile are not projected.
+                nestedRoute = undefined;
             }
         }
         let summary;
         try {
-            summary = statusToSummary(asyncDir, status, nestedWarnings, nestedRoute);
+            summary = statusToSummary(asyncDir, status, nestedWarnings);
         }
         catch (error) {
             observeStatus?.(null);
@@ -519,9 +527,16 @@ export function listAsyncRuns(asyncDirRoot, options = {}, observeStatus) {
             continue;
         }
         runs.push(summary);
+        if (nestedRoute)
+            reconciledRoutes.set(summary, nestedRoute);
     }
     const sorted = sortRuns(runs);
-    return options.limit !== undefined ? sorted.slice(0, options.limit) : sorted;
+    const listed = options.limit !== undefined ? sorted.slice(0, options.limit) : sorted;
+    // Project nested children only for the runs returned. A non-reconciling read
+    // (FleetView polls one) looks up each run's own route-index directory.
+    if (includeNested)
+        attachNestedChildren(listed, options.reconcile === false ? undefined : (run) => reconciledRoutes.get(run));
+    return listed;
 }
 function formatActivityFacts(input) {
     const facts = [];

@@ -1,10 +1,11 @@
 import { randomUUID } from "node:crypto";
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { discoverAgents, findBlockingAgentDiagnostic, formatAvailableAgentLines, formatUnknownAgentError, resolveAgentName, suggestAgentName, unknownAgentDiagnosticContext } from "../../agents/agents.js";
+import { agentRunDescription, discoverAgents, findBlockingAgentDiagnostic, formatAvailableAgentLines, formatUnknownAgentError, resolveAgentName, suggestAgentName, unknownAgentDiagnosticContext } from "../../agents/agents.js";
 import { getArtifactsDir, getProjectArtifactPackagingWarning, getProjectSubagentsDir, missingForkCopyNote } from "../../shared/artifacts.js";
-import { writeAtomicJson } from "../../shared/atomic-json.js";
+import { createAtomicJsonWriter, writeAtomicJson } from "../../shared/atomic-json.js";
 import { createCapacityResilientJsonWriter } from "../../shared/capacity-resilient-json.js";
+import { isRetryableFileSystemError, isStorageCapacityError } from "../../shared/file-system-retry.js";
 import { reportSessionWarning } from "../../shared/session-warnings.js";
 import { resolveEffectiveThinking, toModelInfo } from "../../shared/model-info.js";
 import { beginForegroundChild, finishForegroundChild, foregroundSchedulingSettled, settleForegroundSchedulingOwner, updateForegroundChild, } from "./foreground-control.js";
@@ -117,7 +118,7 @@ import { agentDefinitionDigest, stableJsonDigest } from "../../shared/launch-con
 import { cleanupWorktrees, createWorktrees, preflightWorktreeSource, withWorktreeTransaction, diffWorktrees, formatWorktreeDiffSummary, } from "../shared/worktree.js";
 import { applyReviewedCleanupPlan, formatCleanupReceipt, loadReviewedCleanupPlan } from "../shared/worktree-cleanup-apply.js";
 import { createWorktreeCleanupPlan, formatWorktreeCleanupPlan } from "../shared/worktree-cleanup-plan.js";
-import { DIRS, DEFAULT_ARTIFACT_CONFIG, DEFAULT_MAX_OUTPUT, DEFAULT_FORK_PREAMBLE, SUBAGENT_ACTIONS, SUBAGENT_ASYNC_STARTED_EVENT, SUBAGENT_CHILD_STATUS_EVENT, SUBAGENT_CONTROL_EVENT, SUBAGENT_CONTROL_INTERCOM_EVENT, SUBAGENT_FOREGROUND_COMPLETE_EVENT, SUBAGENT_LIFECYCLE_ARTIFACT_VERSION, checkSubagentDepth, resolveChildMaxSubagentDepth, resolveCurrentMaxSubagentDepth, resolveMaxSubagentSpawnsPerRun, truncateOutput, wrapForkTask, } from "../../shared/types.js";
+import { DIRS, DEFAULT_ARTIFACT_CONFIG, DEFAULT_MAX_OUTPUT, DEFAULT_FORK_PREAMBLE, SUBAGENT_ACTIONS, SUBAGENT_ASYNC_STARTED_EVENT, SUBAGENT_CHILD_STATUS_EVENT, SUBAGENT_CONTROL_EVENT, SUBAGENT_CONTROL_INTERCOM_EVENT, SUBAGENT_FOREGROUND_COMPLETE_EVENT, TASK_SUBAGENT_LIFECYCLE_EVENT, SUBAGENT_LIFECYCLE_ARTIFACT_VERSION, checkSubagentDepth, resolveChildMaxSubagentDepth, resolveCurrentMaxSubagentDepth, resolveMaxSubagentSpawnsPerRun, truncateOutput, wrapForkTask, } from "../../shared/types.js";
 import { deriveChildSessionName } from "../../shared/child-session-name.js";
 import { editDistance, hasSingleAdjacentTransposition } from "../../shared/edit-distance.js";
 import { waitToolName } from "../../shared/wait-tool-name.js";
@@ -517,6 +518,21 @@ function rememberedForegroundChild(input, result, index, status, updatedAt) {
         ...(result.capabilityAudit ? { capabilityAudit: result.capabilityAudit } : {}),
     };
 }
+function foregroundStatusInput(result) {
+    return omitUndefinedProperties({
+        exitCode: result.exitCode,
+        interrupted: result.interrupted,
+        detached: result.detached,
+        processSignal: result.processSignal,
+        timedOut: result.timedOut,
+        stopped: result.stopped,
+        turnBudgetExceeded: result.turnBudgetExceeded,
+    });
+}
+/** The execution outcome a finished attached run is saved with; a rejected acceptance does not change it. */
+function foregroundExecutionStatus(result) {
+    return resolveSubagentResultStatus(foregroundStatusInput(result));
+}
 function rememberForegroundRun(state, input) {
     state.foregroundRuns ??= new Map();
     const previous = state.foregroundRuns.get(input.runId);
@@ -528,15 +544,7 @@ function rememberForegroundRun(state, input) {
         ...(input.sessionId ? { sessionId: input.sessionId } : {}),
         updatedAt,
         children: input.results.map((result, index) => {
-            const child = rememberedForegroundChild(input, result, index, resolveSubagentResultStatus(omitUndefinedProperties({
-                exitCode: result.exitCode,
-                interrupted: result.interrupted,
-                detached: result.detached,
-                processSignal: result.processSignal,
-                timedOut: result.timedOut,
-                stopped: result.stopped,
-                turnBudgetExceeded: result.turnBudgetExceeded,
-            })), updatedAt);
+            const child = rememberedForegroundChild(input, result, index, foregroundExecutionStatus(result), updatedAt);
             const recovered = previous?.children[index];
             return child.status === "detached" && recovered && recovered.status !== "detached" ? recovered : child;
         }),
@@ -796,6 +804,28 @@ function resolveResumeTarget(params, state, options = {}) {
     if (asyncError)
         throw asyncError;
     throw new Error("Run not found. Provide id or runId.");
+}
+function foregroundLifecycleStatus(status) {
+    if (status === "completed")
+        return "completed";
+    return status === "stopped" || status === "paused" ? "aborted" : "failed";
+}
+/** Never throws: a host listener or a stale extension runtime must not fail a child run. */
+function emitForegroundLifecycle(pi, input) {
+    const payload = { id: input.runId, status: input.status, agent: input.agent, description: input.description, mode: "foreground" };
+    if (input.status !== "started")
+        payload.success = input.status === "completed";
+    if (input.parentWorkflowRunId)
+        payload.parentWorkflowRunId = input.parentWorkflowRunId;
+    if (input.workflowKey)
+        payload.workflowKey = input.workflowKey;
+    try {
+        pi.events.emit(TASK_SUBAGENT_LIFECYCLE_EVENT, payload);
+    }
+    catch (error) {
+        if (!isStaleExtensionContextError(error))
+            console.error("Failed to emit foreground lifecycle event:", error);
+    }
 }
 function isStaleExtensionContextError(error) {
     if (!(error instanceof Error))
@@ -1947,6 +1977,12 @@ async function resumeAsyncRun(input) {
     if (agentConfig.launcher !== undefined && !lookupRunnerLauncher(input.deps.config.runnerLaunchers, agentConfig.launcher)) {
         return { content: [{ type: "text", text: `Cannot resume: run '${target.runId}' uses launcher '${agentConfig.launcher}', which is no longer defined in runnerLaunchers in the user subagent config.` }], isError: true, details: { mode: "management", results: [] } };
     }
+    // A resume restores the launch's saved options, so the request-only disabled-feature check cannot see a
+    // saved `share: true`. Refuse here, before capacity moves, instead of uploading the continued session later.
+    const restoredShareDisabledBy = resolveDisabledFeatureSurface(input.deps.config).params.get("share");
+    if (recoveryDescriptor?.share === true && restoredShareDisabledBy !== undefined) {
+        return { content: [{ type: "text", text: `Cannot resume: run '${target.runId}' was launched with share enabled, which config ${restoredShareDisabledBy} now disables. Re-enable session sharing to resume it.` }], isError: true, details: { mode: "management", results: [] } };
+    }
     const runId = randomUUID();
     const topLevelResume = depth === 0 && !inheritedNestedRoute(input.deps) && !input.params.workflowParentRunId;
     let activeAsyncCapacity;
@@ -2200,16 +2236,10 @@ function createForegroundControlNotifier(data, deps) {
     };
 }
 export function foregroundResultIntercomStatus(result) {
-    return resolveSubagentResultStatus(omitUndefinedProperties({
-        exitCode: result.exitCode,
+    return resolveSubagentResultStatus({
+        ...foregroundStatusInput(result),
         ...(result.acceptance?.status === "rejected" ? { success: false } : {}),
-        interrupted: result.interrupted,
-        detached: result.detached,
-        processSignal: result.processSignal,
-        timedOut: result.timedOut,
-        stopped: result.stopped,
-        turnBudgetExceeded: result.turnBudgetExceeded,
-    }));
+    });
 }
 export function shouldSuppressRoutineResultIntercom(input) {
     return input.suppressRoutineResultIntercom === true
@@ -3139,6 +3169,10 @@ async function waitForWorkflowAsyncSingleResult(params, launchResult, options) {
     })).finally(stopListener.remove);
     return importWorkflowAwaitedChildResult(completed, { runId: options.runId, asyncDir, resultPath, task: options.task, parentWorkflowRunId: params.workflowParentRunId, details: launchResult.details, state: options.state, pi: options.pi });
 }
+/** Callers outside the tool schema can pass any value; only a non-blank string names a run. */
+function launchLabel(label) {
+    return typeof label === "string" && label.trim() ? label.trim() : undefined;
+}
 async function runAsyncPath(data, deps) {
     const { params, effectiveCwd, agents, ctx, shareEnabled, sessionRoot, sessionFileForTask, thinkingOverrideForTask, artifactConfig, artifactsDir, effectiveAsync, controlConfig, intercomBridge, nestedRoute, contextPolicy, unknownAgentDiagnosticContext, } = data;
     const hasChain = (params.chain?.length ?? 0) > 0;
@@ -3283,8 +3317,7 @@ async function runAsyncPath(data, deps) {
             runFanoutBudget: data.runFanoutBudget,
             parentWorkflowRunId: params.workflowParentRunId,
             workflowKey: params.workflowKey,
-            // Top-level calls pass unknown keys through; only a workflow child's label is normalized.
-            label: params.workflowParentRunId !== undefined ? params.label : undefined,
+            label: launchLabel(params.label),
             lane: params.lane,
             workflowAwaitAsync: params.workflowAwaitAsync,
         }));
@@ -3393,6 +3426,10 @@ function appendWorkflowOutputWarning(text, warning) {
     return warning ? `${text}\n\n${warning}` : text;
 }
 const WORKFLOW_TRACE_ERROR_MAX_CHARS = 500;
+// How long an async workflow keeps retrying a status.json write that a file lock blocks.
+const WORKFLOW_STATUS_LOCK_RETRY_WINDOW_MS = 60_000;
+// Deferred retries make one quick attempt per tick instead of blocking the event loop on a lock.
+const writeAtomicJsonWithoutLockWaits = createAtomicJsonWriter({ retryRenameErrors: false });
 // Return, emits, console, and trace errors (which carry child text) have no size limit of their
 // own, so only they are cut; other host sections stay whole. The saved full result is uncut.
 function formatWorkflowResultText(input) {
@@ -3793,7 +3830,7 @@ async function runSinglePath(data, deps) {
             cwd: singleCwd,
             outputPath,
             rerun: { params: { ...params, task: authoredTask, async: params.async ?? false } },
-            description: foregroundControl.description,
+            description: launchLabel(params.label) ?? foregroundControl.description,
             ...(modelOverride ? { model: modelOverride } : {}),
             ...(thinking ? { thinking } : {}),
             interrupt: () => {
@@ -3847,6 +3884,13 @@ async function runSinglePath(data, deps) {
     const detachedWorkflowChild = params.workflowAwaitDetached === true
         ? new Promise((resolve) => { resolveDetachedWorkflowChild = resolve; })
         : undefined;
+    const lifecycleBase = {
+        runId,
+        agent: params.agent,
+        description: agentRunDescription(params.agent, agents.find((candidate) => candidate.name === params.agent), launchLabel(params.label)),
+        parentWorkflowRunId: params.workflowParentRunId ?? foregroundControl?.parentWorkflowRunId,
+        workflowKey: params.workflowKey,
+    };
     try {
         const childSessionFile = sessionFileForTask(params.agent, 0, modelOverride, modelOverrideFromParent, modelOrigin);
         rememberRunningForegroundRun({
@@ -3861,6 +3905,7 @@ async function runSinglePath(data, deps) {
             }),
             parentWorkflowRunId: params.workflowParentRunId ?? foregroundControl?.parentWorkflowRunId,
         });
+        emitForegroundLifecycle(deps.pi, { ...lifecycleBase, status: "started" });
         const launched = await runSync(ctx.cwd, agents, params.agent, task, compactOptional({
             machine: foregroundMachine,
             parentProviderRegistry: ctx.modelRegistry,
@@ -3882,7 +3927,7 @@ async function runSinglePath(data, deps) {
             runFanoutBudget: params.runFanoutAdmitted ? data.runFanoutBudget : { ...data.runFanoutBudget, parentPath: `${data.runFanoutBudget.parentPath ? `${data.runFanoutBudget.parentPath}/` : ""}single` },
             cwd: singleCwd,
             requestedCwd: data.requestedCwd,
-            label: params.workflowParentRunId !== undefined ? params.label : undefined,
+            label: launchLabel(params.label),
             signal,
             abortedAsStopped: params.workflowParentRunId !== undefined,
             interruptSignal: interruptController.signal,
@@ -3939,6 +3984,8 @@ async function runSinglePath(data, deps) {
                     resolveDetachedWorkflowChild(result);
                     return;
                 }
+                // Same status updateRememberedForegroundChild saves and sends with subagent:foreground-complete.
+                emitForegroundLifecycle(deps.pi, { ...lifecycleBase, status: foregroundLifecycleStatus(foregroundResultIntercomStatus(result)) });
                 try {
                     if (worktreeSetup) {
                         try {
@@ -4006,8 +4053,11 @@ async function runSinglePath(data, deps) {
             };
         }
         r = launched.detached && detachedWorkflowChild ? await detachedWorkflowChild : launched;
+        if (!r.detached)
+            emitForegroundLifecycle(deps.pi, { ...lifecycleBase, status: foregroundLifecycleStatus(foregroundExecutionStatus(r)) });
     }
     catch (error) {
+        emitForegroundLifecycle(deps.pi, { ...lifecycleBase, status: "failed" });
         discardRunningRecord();
         await cleanupSingleWorktree();
         throw error;
@@ -5292,10 +5342,44 @@ export function createSubagentExecutor(deps) {
                 };
                 const pendingWorkflowChildAnnouncements = new Map();
                 let announcePersistedWorkflowChildren = () => { };
+                let statusPersistenceDegraded = false;
+                let statusLockedSince;
+                const reportStatusWriteFailure = (error) => {
+                    const message = `Failed to persist async workflow state ${statusPath}: ${error instanceof Error ? error.message : String(error)}`;
+                    console.error(message, error);
+                    if (statusPersistenceDegraded)
+                        return;
+                    statusPersistenceDegraded = true;
+                    try {
+                        appendWorkflowEvent({ type: "subagent.workflow.status_write_failed", error: message });
+                    }
+                    catch (eventError) {
+                        console.error(`Failed to record degraded status persistence for '${statusPath}':`, eventError);
+                    }
+                };
+                // A Windows rename lock can outlast writeAtomicJson's own retries. Keep the newest
+                // status for the writer's 1s retry so a terminal state still lands once the lock
+                // clears, but only for WORKFLOW_STATUS_LOCK_RETRY_WINDOW_MS: a lock that never clears
+                // must not keep the referenced retry timer, and with it the process, alive.
+                const shouldDeferRunWrite = (error, filePath) => {
+                    if (isStorageCapacityError(error))
+                        return true;
+                    if (filePath !== statusPath || !isRetryableFileSystemError(error))
+                        return false;
+                    statusLockedSince ??= Date.now();
+                    if (Date.now() - statusLockedSince >= WORKFLOW_STATUS_LOCK_RETRY_WINDOW_MS)
+                        return false;
+                    if (!statusPersistenceDegraded)
+                        reportStatusWriteFailure(error);
+                    return true;
+                };
                 const runPersistence = createCapacityResilientJsonWriter({
                     keepAlive: true,
+                    shouldDefer: shouldDeferRunWrite,
                     onSuccess: (filePath, payload) => {
                         if (filePath === statusPath) {
+                            statusPersistenceDegraded = false;
+                            statusLockedSince = undefined;
                             announcePersistedWorkflowChildren();
                             queueActiveRunIndex(payload);
                         }
@@ -5311,17 +5395,19 @@ export function createSubagentExecutor(deps) {
                     write: (filePath, payload) => filePath === resultPath
                         ? writeAsyncResultFile(filePath, payload)
                         : writeAtomicJson(filePath, payload),
+                    retryWrite: (filePath, payload) => filePath === resultPath
+                        ? writeAsyncResultFile(filePath, payload)
+                        : writeAtomicJsonWithoutLockWaits(filePath, payload),
                 });
                 let initialPersistenceComplete = false;
                 let persistClosed = false;
-                let statusPersistenceDegraded = false;
                 // Progress journalling runs from admit, launch, the launch and progress observers,
                 // onTrace and onEmit -- all inside the promises a workflowScript awaits. Those
                 // callers pass tolerateStatusWriteFailure so a transient lock on status.json cannot
-                // mark a finished child failed or abort its still-running siblings. Initial and
-                // terminal writes stay fail-fast on purpose: no child work is at risk by then, and
-                // silently dropping a terminal write would leave status.json and the active-run
-                // index pinned at "running" after the result already says complete.
+                // mark a finished child failed or abort its still-running siblings. The initial
+                // write stays fail-fast so a run without storage never starts. Teardown writes
+                // tolerate failure too: they run in a detached promise, so a throw there would
+                // crash the host. A locked status.json is retried by runPersistence instead.
                 const persist = (options = {}) => {
                     if (persistClosed)
                         return;
@@ -5339,21 +5425,9 @@ export function createSubagentExecutor(deps) {
                     else if (options.tolerateStatusWriteFailure) {
                         try {
                             runPersistence.write(statusPath, { ...status });
-                            if (runPersistence.pendingCount() === 0)
-                                statusPersistenceDegraded = false;
                         }
                         catch (error) {
-                            const message = `Failed to persist async workflow state ${statusPath}: ${error instanceof Error ? error.message : String(error)}`;
-                            console.error(message, error);
-                            if (!statusPersistenceDegraded) {
-                                statusPersistenceDegraded = true;
-                                try {
-                                    appendWorkflowEvent({ type: "subagent.workflow.status_write_failed", error: message });
-                                }
-                                catch (eventError) {
-                                    console.error(`Failed to record degraded status persistence for '${statusPath}':`, eventError);
-                                }
-                            }
+                            reportStatusWriteFailure(error);
                         }
                     }
                     else {
@@ -5608,7 +5682,7 @@ export function createSubagentExecutor(deps) {
                     }
                     // Commit receipts while run status is still nonterminal. Result/index publication
                     // can fail next; teardown must not publish the subsequently computed terminal status.
-                    persist();
+                    persist({ tolerateStatusWriteFailure: true });
                 };
                 void Promise.resolve().then(async () => {
                     const workflowDeadlineAt = timeout === undefined ? undefined : Date.now() + timeout;
@@ -6121,7 +6195,7 @@ export function createSubagentExecutor(deps) {
                             return;
                         if (pendingResultPublication && !await pendingResultPublication)
                             return;
-                        persist();
+                        persist({ tolerateStatusWriteFailure: true });
                         deps.refreshResultDelivery?.();
                         persistClosed = true;
                         appendWorkflowEvent({ type: "subagent.workflow.completed", state: status.state, ...(workflowArgsDigest ? { argsDigest: workflowArgsDigest } : {}), ...(status.error ? { error: status.error } : {}) });
@@ -6186,7 +6260,7 @@ export function createSubagentExecutor(deps) {
                             return;
                         if (pendingResultPublication && !await pendingResultPublication)
                             return;
-                        persist();
+                        persist({ tolerateStatusWriteFailure: true });
                         deps.refreshResultDelivery?.();
                         persistClosed = true;
                         appendWorkflowEvent({ type: "subagent.workflow.completed", state: status.state, ...(workflowArgsDigest ? { argsDigest: workflowArgsDigest } : {}), ...(terminalOutcome ? { terminalOutcome } : {}), ...(status.error ? { error: status.error } : {}), ...(status.activityState ? { activityState: status.activityState } : {}) });
@@ -7471,7 +7545,8 @@ export function createSubagentExecutor(deps) {
                 return runFanoutErrorResult(error, foregroundMode);
             return buildRequestedModeError(effectiveParams, error instanceof Error ? error.message : String(error));
         }
-        const nestedRoute = inheritedNestedRouteValue ?? createNestedRoute(runId);
+        // Key the route by the id status.json records, so status lookups find nested children.
+        const nestedRoute = inheritedNestedRouteValue ?? createNestedRoute(effectiveAsync ? asyncRunId : runId);
         const artifactConfig = omitUndefinedProperties({
             ...DEFAULT_ARTIFACT_CONFIG,
             enabled: effectiveParams.artifacts !== false,

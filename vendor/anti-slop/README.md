@@ -8,7 +8,7 @@
 
 <div align="center">
 
-# Anti Slop: Rules for AI Coding Agents
+# Rules for AI Coding Agents
 
 <code>npx antislop-ai</code>
 
@@ -21,13 +21,14 @@
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/VWKggJfHFR)
 
 <a href="https://trendshift.io/repositories/137042?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-137042" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/137042/daily?language=JavaScript" alt="Trendshift Daily Trending" width="250" height="55"/></a>
+<a href="https://trendshift.io/repositories/137042?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-137042" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/137042/weekly?language=JavaScript" alt="miqdadbadjuber%2Fanti-slop | Trendshift" width="250" height="55"/></a>
 <a href="https://trendshift.io/repositories/137042?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-137042" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/137042/monthly?language=JavaScript" alt="Trendshift Monthly Trending" width="250" height="55"/></a>
 
 </div>
 
 ---
 
-**antislop** is a rulebook an AI coding agent reads every session. It stops generic UI, text, and AI-shaped code, and it is a filter, not a style guide: no colors, fonts, or layouts prescribed, direction stays yours. Inside are 40 rules in three tiers, a Liveliness Toolkit, a mandatory PASS/FAIL report, and six skills that load only when a task needs them. It cannot invent direction, so DESIGN.md supplies that, and antislop never beautifies on its own.
+**antislop** is a rulebook an AI coding agent reads every session. It stops generic UI, text, and AI-shaped code, and it is a filter, not a style guide: no colors, fonts, or layouts prescribed, direction stays yours. Inside are 40 rules in three tiers, a Liveliness Toolkit, a mandatory PASS/FAIL report, and seven skills that load only when a task needs them. It cannot invent direction, so DESIGN.md supplies that, and antislop never beautifies on its own.
 
 ## Before and after
 
@@ -48,6 +49,11 @@ The two partial states are worth seeing, because each one shows why the other ha
 |:--|:--|
 | <a href="assets/compare/ui/w-antislop.webp"><img src="assets/compare/ui/w-antislop.webp" alt="Partial result: antislop with no design direction, a plain dark layout with the invented numbers removed" width="100%"></a> | <a href="assets/compare/ui/w-design.webp"><img src="assets/compare/ui/w-design.webp" alt="Partial result: DESIGN.md with no filter, a photographic hero with stat cards still reading 10,000% ROI Synergy Multiplier" width="100%"></a> |
 | The slop is gone, but so is the direction. That is why antislop needs a `DESIGN.md`. | The direction is there, but honestly it is still far from good: the slop still shows. |
+
+<br>
+
+<details>
+<summary>Click here for the other before and after examples</summary>
 
 ### Copywriting
 
@@ -73,7 +79,7 @@ With /antislop-code. One file, run twice.
 
 <a href="assets/compare/code/before-after.png"><img src="assets/compare/code/before-after.png" alt="Side by side: before, Python with box-drawing section banners, emoji, and a comment restating every constant; after, the same code with the banners and emoji gone and one comment left where it says something" width="100%"></a>
 
-Every image here opens full size if you click it.
+</details>
 
 ## Install
 
@@ -194,7 +200,7 @@ pi install git:github.com/miqdadbadjuber/anti-slop
 
 antislop ships no Qwen extension manifest, so Qwen Code uses the installer or the skills directory. The installer writes `.qwen/skills/` in a project and the shared `~/.agents/skills/` for a global install, and its session pointer goes into `QWEN.md`, which Qwen loads beside `AGENTS.md`.
 
-Qwen reads the `allowedTools` frontmatter field and ignores an `allowed-tools` field written for another agent, so the shipped field stays inert there. The skills are plain prose and need no adaptation.
+Qwen reads the `allowedTools` frontmatter field and ignores an `allowed-tools` field written for another agent, so the shipped field stays inert there. The markdown skills need no adaptation, and the local Python helpers in `antislop-human` and `antislop-pixel` run as ordinary scripts.
 
 ### The single file
 
@@ -214,6 +220,7 @@ curl -o antislop.md https://raw.githubusercontent.com/miqdadbadjuber/anti-slop/m
 | antislop-human | Contrast, keyboard, focus, states, interaction affordances | Accessibility |
 | antislop-layoutmobile | Reflow across screen widths, breakpoints, grids, overflow, tap targets | Responsive work |
 | antislop-code | AI-slop comments: which to remove, which to keep | Comment cleanup |
+| antislop-pixel | Reference measurement: screenshot, link, or recording into HTML and CSS, or a measured `design.md` | Pixel clones and design specs |
 
 Install one, several, or the core alone.
 
@@ -255,10 +262,11 @@ A folder that goes deeper into one concern, holding a `SKILL.md` with its rules.
 
 ## Roadmap
 
-**v3.2.32** adds Qwen Code to the installer:
+**v4.0.1** is a security patch for `antislop-pixel`:
 
-- **Shared folder.** Qwen Code reads `.agents/skills` at both scopes, the folder Antigravity, Copilot, Kimi Code, Amp, DeepSeek Harness, Muse Code, and Kilo Code already share.
-- **A folder of its own.** Qwen Code reads `.qwen/skills/` in a project, and its session pointer goes into `QWEN.md`, which it loads beside `AGENTS.md`.
+- **Offline freeze.** Live Link capture caches the page stylesheets locally, and freeze runs from that cache with no outbound requests.
+- **No PowerShell.** Windows OCR runs in-process through WinRT, so no PowerShell script and no execution-policy override is used.
+- **Strict states.** State capture accepts only click, hover, and focus, and validates every state name.
 
 Every earlier release, and what comes next, is in [ROADMAP.md](ROADMAP.md).
 
@@ -268,13 +276,7 @@ Every earlier release, and what comes next, is in [ROADMAP.md](ROADMAP.md).
 
 ## Contributors
 
-Thanks to everyone who helps make antislop better.
-
-<p align="center">
-  <a href="https://github.com/miqdadbadjuber/anti-slop/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=miqdadbadjuber/anti-slop&v=3.2.32" alt="antislop contributors" />
-  </a>
-</p>
+Thanks to everyone who helps make antislop better. The full list is on the [contributors graph](https://github.com/miqdadbadjuber/anti-slop/graphs/contributors).
 
 Found a new slop pattern, a rule that missed something, or a bug in the installer? Open an [issue](https://github.com/miqdadbadjuber/anti-slop/issues). What a pull request has to carry is in [CONTRIBUTING.md](CONTRIBUTING.md), and behavior in issues and pull requests is covered by [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 

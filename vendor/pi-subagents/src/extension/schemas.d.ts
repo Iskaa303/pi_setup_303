@@ -274,6 +274,7 @@ export declare const SubagentParams: Type.TObject<{
     id: Type.TOptional<Type.TString>;
     message: Type.TOptional<Type.TString>;
     options: Type.TOptional<Type.TUnsafe<Record<string, unknown>>>;
+    label: Type.TOptional<Type.TString>;
 }>;
 export declare function createSubagentParamsSchema(disabled?: DisabledFeatureSurface): typeof SubagentParams;
 export declare const SubagentWaitParams: Type.TObject<{

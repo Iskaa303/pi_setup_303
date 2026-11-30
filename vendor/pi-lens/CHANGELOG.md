@@ -16,6 +16,226 @@ All notable changes to pi-lens will be documented in this file.
 
 ### Security
 
+## [4.5.3] - 2026-11-27
+
+### Added
+
+#### Configuration and flags
+
+- **The caps on retained injections are now config keys, and `0` removes a cap.** `contextInjection.retainMaxEntries`, `retainMaxBytes` and `retainMaxSessions` replace the fixed 64 entries, 256 KiB and 32 sessions, so a long session no longer loses cache stability once it passes them. (refs #5770)
+
+- **A tool you know never writes can now skip the per-call tree comparison.** List its name under `opaqueScan.nonWriterTools` in `~/.pi-lens/config.json`, or in a project `.pi-lens.json` that pi trusts, and pi-lens stops running two `git status` checks around each call. No tool is listed by default, shells and pi-lens tools are never exempted, and a refused entry is reported once per session. (refs #5793)
+
+### Changed
+
+#### Configuration and flags
+
+- **Retained context injections are now on by default for `anthropic-messages` models.** Findings that pi-lens injects are repeated unchanged in later requests so the provider's prompt cache keeps hitting; every other API keeps the old default of off. Set `contextInjection.retain` to `false` in `~/.pi-lens/config.json` to opt out, or to `true` to turn it on for every API. (refs #5770)
+
+### Fixed
+
+#### Language servers
+
+- **Language servers now refuse project markers found in ancestors of the home directory.** TypeScript, HTML, Vue, Svelte, and CSS servers previously adopted config or lockfile roots located above the home directory instead of falling back to safer scopes. (refs #5728)
+
+- **A clean markdown or Lua edit beside an auxiliary is now confirmed clean.** Before, the per-edit check waited its full budget and then reported the file as not fully checked, because marksman and lua-language-server publish nothing for a clean file. The edit is now confirmed when the server was already running, answers a liveness probe, and never pushed a finding it has not withdrawn. TypeScript keeps its own check. (refs #5774)
+
+#### Blockers and sessions
+
+- **A commit held by a neighbour file's cascade error now says what clears it.** `--lens-guard` used to tell the agent to "write the affected files again", and no write cleared the hold. The refusal now says to fix the named files, re-check them, and end the turn. A neighbour fixed outside pi and confirmed clean with `lens_diagnostics source=lsp` no longer keeps its old cascade error on every later turn. (refs #5790)
+
+- **A cascade note that reports no error no longer holds a commit refused.** When a language server stayed silent through the turn end, the impact cascade note it left made `--lens-guard` refuse `git commit` after every file was fixed and settled, until the next turn end. The note still reaches the agent. (refs #5790)
+
+- **A second session in one workspace no longer takes the first session's startup guidance.** The guidance record now names the session that wrote it, so a concurrent subagent's first request leaves it in place and the writing session still receives it. (refs #5792)
+
+- **A single-range adapter edit now clears a stale read record.** The edit check judges the range the adapter reported, so a formatter or external rewrite no longer blocks every later edit and a re-read repairs the state. (refs #5762)
+
+- **A blocker carried without a verdict now says so, and is not repeated every write.** When a language server or runner gives no verdict on a write, the withheld and `Still unfixed` lines, the turn-end replay and the session read say the finding was not re-checked and how it settles: a language server's blocker names the `lens_diagnostics source=lsp` probe, a runner's waits for a later write its check answers, and one whose re-check is still running says so. An identical line is shown once per session, counted only once it reaches the agent, until the blocker set changes or a source answers. The session read no longer prints an all-clear while the commit gate still holds a blocker. (refs #5784)
+
+#### Runners and scanners
+
+- **A hung runner process left by a killed host is now reaped.** Linter, formatter, installer, and test-runner processes spawned through `safeSpawnAsync` are now tagged and recorded so the next pi or MCP session can reap them after a host crash or SIGKILL. (refs #5703)
+
+- **Tool availability now follows one trust-aware binary ladder.** Biome re-checks project trust without a client command cache and retains its managed and package-manager global lookup order. Stylua retains ancestor lookup and accepts project shims without a version probe. (refs #5410)
+
+#### Tools and reports
+
+- **A finding in a directory named `..foo` now gets the same id in every checkout.** The id hashed the checkout's absolute path for such files, so a dismissal or a stored warning did not follow the project to another clone; the id of a file in a `..`-prefixed directory changes once. (refs #2556)
+
+#### Configuration and flags
+
+- **Log retention and size limits can now be turned off.** `0`, `off` or `unlimited` in `PI_LENS_LOG_RETENTION_DAYS`, `PI_LENS_MAX_LOG_SIZE_MB`, `PI_LENS_READ_GUARD_MAX_BYTES`, `PI_LENS_AW_LOG_MAX_BYTES`, `PI_LENS_AST_GREP_LOG_MAX_BYTES`, `PI_LENS_DISPOSITION_LOG_MAX_BYTES` and `PI_LENS_DEAD_CODE_LOG_MAX_BYTES` no longer fall back to the default, and an unusable value is named in the session-start report. (refs #5771)
+
+#### Install and updates
+
+- **The Opengrep rule pack now streams to disk, and release metadata is size-capped.** The pack download no longer holds its whole body in memory, a pack download that outlasts 60 seconds is cut off with its partial file removed, and a GitHub release answer past 2 MiB is refused. (refs #5701)
+
+#### Hosts and integrations
+
+- **A timed-out `pilens_analyze mode=fresh` worker is now ended with everything it started.** The worker is forked through `safeSpawnAsync`, so a timeout signals its whole process group and escalates to SIGKILL, and a worker that ignores SIGTERM no longer outlives the call. (refs #4907)
+
+### Security
+
+#### Language servers
+
+- **Global package-manager discovery gates probes by root admission.** Discovery scopes both the manager finder and the manager query, judges the root the caller scanned, refuses a manager or a global tool linked into that root, and keeps cached answers separate across execution contexts. A session started in your home directory without pi trust no longer runs global tools installed under it; trust the project in pi to use them. (refs #5689)
+
+### Internal
+
+<details>
+<summary>14 internal changes: tests, CI, tooling, and refactors</summary>
+
+- The fence-rollup cap case in `tests/index-3873-session-decision-records.test.ts` no longer reads a stray `package-manager-global-bin` write from the previous case's session_start global-bin-dir lookup: the file's `afterEach` now joins every registered background drain, so a loaded CI shard stops reading `guardedTotal: 21` for 20 writes. (refs #4909)
+
+- The Lombok case in `tests/clients/lsp/runtime-install-discovery.test.ts` no longer pays the `java` PATH probe's one-time cold start (a lazy import and a real JVM start) inside its 5 s cap, so it stops timing out on a loaded CI shard. (refs #4909)
+
+- Preserve the no-start reload witness across pi 1.5.2 and 1.6.0 host gates. (refs #5763)
+
+- `tests/index-wiring.test.ts` no longer reads an earlier case's global-bin-dir prime in the #2515 S3 `/lens-perf` case's exact degradation list: its root `afterEach` takes one macrotask turn so the `setImmediate`-scheduled prime starts, then joins the registered background drains, so shuffle seeds 202 and 8888 stay green. (refs #5794)
+
+- `tests/clients/runtime-tool-result.test.ts` warms the first-touch pre-edit capture in a `beforeAll`, so the decorated-bash `structuredContent` case no longer pays its one-time tree-sitter and dispatch load inside its own 5 s budget. The case timed out at 5 s on Windows; on the Windows CI job (run 45935233393) its two variants now take 2.3 s and 1.9 s. (refs #5798)
+
+- A formatter's unavailable PATH-probe row now carries the finder's evidence, as the package-manager row already did. (refs #5410)
+
+- **The nightly idle-eviction writer keeps a settled two-night pair without promoting on a failing night.** A night that could not qualify retains the settled pair in refresh state while requiring a qualifying current night before promotion; only a hard veto, server removal or policy change clears the pair.
+
+- Fold the ast-grep search and replace tools' shared parameters (language, strictness, five relational filters) onto one `astGrepSharedParams` factory; the registered schemas are byte-identical. (refs #4907)
+
+- Fold the stored-path and fence-drop producers of the `lsp_empty_first_publish_held` hold onto one `spendEmptyFirstPublishHold` helper in `clients/lsp/client.ts`; the spend rule and the record are unchanged (384-case old-versus-new probe identical). (refs #4907)
+
+- Route the yamllint, ruff, biome-check and spellcheck runners' spawn cwd through `resolveRunnerCwd` in `clients/tool-cwd.ts`, delete the second copy in `runner-helpers.ts`, and stop `spawn-cwd-scan` admitting a resolver imported from any module but `tool-cwd.js` (refs #4907).
+
+- The commit gate's staged-delta read now makes its scratch directory under `scannerReportParentDir()`, the shared scanner temp root, instead of its own `os.tmpdir()` join, so a harness that owns `PI_LENS_TEST_SCANNER_TMPDIR` sees and sweeps it. (refs #4907)
+
+- The retention sweep's pid-scoped socket gate reads its owner through `realIsPidAlive` instead of its own `process.kill(pid, 0)` copy, so one liveness reading serves every consumer. (refs #4907)
+
+- Six sites that hashed a decoded file text with their own `createHash("sha256")` now call `hashContentBytes` in `clients/content-stamp.ts`, the owner the bytes fold of #4541 left this half out of; every digest is unchanged. (refs #4907)
+
+- Make the symbol-count pin audit red on a pinned file the scan no longer measures, and drop the three stale pins it found in the hook-await helper table (refs #4907).
+
+</details>
+
+## [4.5.2] - 2026-11-22
+
+### Added
+
+#### Configuration and flags
+
+- **The diagnostics widget can now move above the editor or hide when clean.** Set `widget.position` to `"aboveEditor"` or `"belowEditor"` (the default), and set `widget.hideWhenClean` to `true` to hide the widget 5 seconds after it first shows `✓ clean`. With the hide on, the widget also draws nothing until a first check gives it something to show. It returns on any finding, unchecked file, suppressed finding, failed formatter or starting server. Both keys are global-only and have no CLI flag. (refs #5724)
+
+### Changed
+
+#### Install and updates
+
+- **The jscpd installer pins 5.4.3, and pi 1.5.2 is the tested host.** New installs get jscpd 5.4.3 in place of 5.4.2. (refs #5670)
+
+- **pi-lens no longer installs rubocop, rustfmt or rust-clippy without asking.** Their installs (`gem install`, `rustup component add`) change your whole gem root or toolchain. The three still run when present. When they are absent, the rubocop runner reports `not-installed`, the rust-clippy runner reports `probe-rejected`, and the rustfmt and rubocop formatters skip silently. (refs #5410)
+
+### Fixed
+
+#### Language servers
+
+- **Esc now cancels a project-wide diagnostics pull and a TypeScript project probe.** A `lens_diagnostics` full scan and the `projectInfo` request sent when a TypeScript file opens used to keep waiting on the language server after you aborted. Both now send a cancel and return at once. (refs #5097)
+
+- **A language-server edit keeps the line ending of the edited line.** In a file with mixed line endings, new lines inserted by a rename or code action took the file's first line ending, so a CRLF line in an LF-first file got a bare LF (and the reverse). Files with one line-ending style are unchanged. (refs #5670)
+
+- **Python servers reach global fallbacks, and PATH never runs unadmitted project files.** Python servers now reach global fallbacks for adopted projects: absent project candidates are reported as missing before trust is considered, while existing refused candidates no longer end a launch stage when installation is disabled. For an adopted project, or one pi has not trusted, a PATH entry inside the project (relative entries such as `bin` or `.` included) is skipped when a language server is looked up, and a PATH link into the project is refused. When PATH reaches such a project, managed lookups read only the pi-lens tool store, so the TypeScript and Jedi fallbacks and the Go, Ruby and .NET runtime installs no longer probe or run its `tsc`, `python` or `go`. (refs #5674)
+
+- **The cascade now re-asks a push-only server about dependents it answered before your edit.** A server such as jdtls republishes a dependent when its own model changes, not when asked, so importers of an edited Java file stayed unconfirmed every time. For a server declared to re-check unchanged bytes (jdtls, TypeScript, Python) the cascade re-sends the dependent once per run and reads the answer; other servers are left as they were. A server that stays silent still leaves the dependent unconfirmed, never clean. (refs #5675)
+
+- **LSP timeout notices now name the server and cause.** An unconfirmed document no longer reports only the generic unavailable message; the dispatch record carries the same reason for later inspection. (refs #5692)
+
+- **On Windows, more language servers now end when pi ends.** A server whose path held a space, such as PowerShell 7 under `C:\Program Files`, or one installed as an npm 9 or later `.cmd` shim, ran behind `cmd.exe`, so pi's exit ended only the wrapper and the server kept running. pi-lens now starts these servers as its own direct child, so Windows ends them with pi even when pi is killed. A server started through another wrapper, such as a pnpm shim or a shim that passes Node flags, still runs behind `cmd.exe` and can outlive pi; pi-lens records each one as `lsp-server-uncontained`. (refs #5694)
+
+- **Language servers now end with the pi or MCP process that started them.** On Linux and macOS, a server that ignored stdin EOF and SIGTERM outlived a pi quit, an MCP client disconnect, a SIGTERM to the MCP host and every `fresh` analysis worker. pi-lens now sends each held server's process group SIGKILL when its host exits. A host killed before that keeps its `instances.json` row, and the next pi or MCP start reaps the server. A server's child that ignores SIGTERM after the server exits is killed too, and `fresh` analysis now reads `lsp.json`. (refs #5699)
+
+- **Language servers close old files and stop when a session goes idle.** Each client keeps at most 256 documents open (`PI_LENS_LSP_OPEN_DOCUMENT_CAP`) and closes the least recently sent one with `didClose`. A closed file's last findings stay readable, marked `closed: true` in the `lsp_navigation` workspace snapshot, and the next touch opens it again. Every server not declared `resident` is now released after the idle window on the pi host and the MCP host. Before, 32 servers, including every server a project declares, were never released. Only five project indexers (expert, kotlin, powershell, rust, svelte) stay resident. The pi host's session idle reset now restarts after a turn that edited files; before, such a turn cancelled it and nothing armed it again. (refs #5700)
+
+- **Deno projects now use the Deno language server for TypeScript files.** TypeScript no longer claims files governed by `deno.json` or `deno.jsonc`, allowing the configured Deno fallback to start. (refs #5720)
+
+- **An uncaught host error now runs exit cleanup for held language servers.** The LSP crash guard prints the stack and exits non-zero through Node's normal exit path, so pi RPC/print mode and the MCP host no longer leave a server behind. The stack report writes at most 16 KiB and waits at most 1 s for a full stderr pipe, so it cannot hold a crashing host. (refs #5744)
+
+- **A checkout or rebase in a sibling worktree now refreshes the language server.**
+  A bash command that moved HEAD in another linked worktree it named, or
+  discarded edits there, left the server holding the old files with no record,
+  so it reported errors against code that no longer existed. (refs #5718)
+
+#### Blockers and sessions
+
+- **A file reached through a symlink no longer blocks its own export.** The duplicate-export STOP, the cached-export refresh and the deferred runner blocker each compared two spellings of one file as two files, so an edit through the real path left a removed export cached, the next write that declared it was refused, and a deferred blocker lost its line text. All three now compare by path identity. (refs #2556)
+
+- **A fixed ast-grep blocker no longer stays "Still unfixed" while the language server is silent.** When a file's language server did not answer or could not start, pi-lens kept every blocker it had recorded for the file, including ast-grep ones that the ast-grep server had just checked clean. The fix then read as unfixed, stayed in `lens_diagnostics`, was listed again at turn end, and kept the commit gate shut. A recorded blocker is now judged by its own server's answer; blockers of a server that did not answer still stay. (refs #5727)
+
+- **A STOP block now names the file a cross-file blocker belongs to.** The mypy
+  runner reports errors in the modules an edit imports, and those rows used to read as
+  lines of the edited file, with that file's line shown as their snippet. An
+  agent then marked them against the wrong file, where the mark never applied. (refs #5710)
+
+- **A false-positive mark made from a STOP block now hides that finding.** Marking
+  what the block shows (the `[rule]` bracket as the rule, the rest as the message,
+  no tool) used to anchor on an identity the finding never had, so the same
+  finding came back on every edit. (refs #5709)
+
+#### Runners and scanners
+
+- **Prisma and Vite+ project edits no longer start an extra process per save.** The prisma and oxlint runners probed `prisma --version` and `vp --version` on PATH and kept no answer, so a tool that was slow to start or failed its probe cost every edit again. Both now read the shared per-project verdict like every other runner. (refs #5410)
+
+- **A project that ships its own jscpd is no longer reported as missing.** The duplicate-code, circular-dependency, unused-code and secret scans now check their binary the way the linters do, so a managed gitleaks or opengrep that fails its version check falls back to the one on PATH instead of triggering an install. (refs #5410)
+
+#### Tools and reports
+
+- **Suppressing a diagnostic no longer rewrites a CRLF file's line endings.** The inline `pi-lens-ignore` comment takes the ending of the line it is inserted above, every existing line ending is kept, and a whitespace-only CRLF line no longer lends its bare `\r` to the inserted comment's indentation. (refs #5686)
+
+#### Configuration and flags
+
+- **Config readers now agree on `ignorePaths`, `effective_config` tools and legacy files.** A rule's `ignorePaths` match from the folder of the config file that declares them, so `/gen/**` in `repo/.pi-lens.json` skips `repo/gen` wherever you start pi. `effective_config` reports the tool switches your session uses, from the repository's own `.pi-lens.json` and your global config. Once a `.pi-lens.json` sits in the chain from your working directory up to the git root, a legacy `pi-lens.json` is ignored everywhere except the language-server settings. (refs #5738, #5739, #5740)
+
+#### Install and updates
+
+- **Installer downloads are streamed into bounded temporary files.** Release assets no longer collect the full download and decompressed binary in memory before installation. Downloads are capped, timed out, cleaned on failure, and only then moved into the managed install. (refs #5701)
+
+#### Hosts and integrations
+
+- **pi-lens now reaps its leftover logs, state and sockets at session start.** Oversized tool-result spill logs, saved session state, endpoint sockets whose owner process is gone, and project data directories whose project no longer exists used to accumulate forever; a disk audit measured 431 MB of project directories, 16 spill files from September, and 36 stale sockets on one machine. The session-start sweep now reaps each of these past its retention window. A project data directory goes only after 30 days, only when no path on disk can still be the project it was named for, and never on Windows; anything the sweep cannot judge stays. (refs #5702)
+
+#### Security
+
+- **A directory named with a backslash no longer counts as inside the project.** On Linux and macOS, a sibling directory such as `proj\evil` next to the session root `proj` was treated as part of it, so edits there got session treatment. (refs #2556)
+
+- **On Windows, an untrusted project's gopls or rust-analyzer no longer runs through a sibling file.** When `$GOPATH\bin` or `$CARGO_HOME\bin` sat inside the repository and pi did not trust it, pi-lens refused the project's `<tool>.exe` but still offered the extensionless name, which Windows completes to any `.cmd`, `.bat` or `.com` beside it. The extensionless name is now withheld from an untrusted project directory, and refusing a sibling file that exists there is recorded as `trust-refusal`. (refs #5715)
+
+### Internal
+
+<details>
+<summary>10 internal changes: tests, CI, tooling, and refactors</summary>
+
+- A settled `publishes after save only` cell in the LSP capability matrix now changes only after two nights agree, as `clean-behavior` does. One night's silent no-save arm had flipped powershell from `no` to `yes (saved write)` on 2026-11-15. (refs #3405)
+
+- The idle-eviction doc's `result`, `reason`, `respawn` and `coverage` cells now change only after two nights agree, a night that could not spawn a server leaves its row alone, and the nightly seed step restores the doc with the matrix, so one night's reading no longer flips a row (opengrep on 2026-11-14) and a move between `unavailable` and `eligible` (csharp, dart, fsharp, go and ruby on 2026-11-06) waits for its second agreeing night. A census names the hold or the reason for every generated measured column. (refs #5667)
+
+- The `--no-lens` control case in `tests/index-4913-cli-flag-timing.test.ts` and the mark-only turn case in `tests/index-4698-mark-only-turn-gate.test.ts` no longer carry the process's one-time cold start inside their 5 s cap, so both keep their headroom on a slow CI runner, and their stale timeout-headroom baseline rows are gone. (refs #5731)
+
+- The whole-module `vi.mock` export ratchet now reds on a baseline count above the live count, as the flake-shape and LSP-double ratchets do. (refs #4907)
+
+- The PR-gating `host range · newest-in-range` lane now installs the newest stable pi (the npm dist-tag `latest`) with no hand-kept ceiling, so a new pi release is exercised by a gating lane at once; a registry failure resolving `latest` fails the lane closed. The `PI_HOST_SUPPORTED_RANGE` ceiling is gone and the floor stays 0.86.1. (refs #5749)
+
+- The nightly LSP census tracker files its drift issue only when a census output is not success. A job failure outside the census no longer files an issue with an empty census section (refs #5676).
+
+- The `forgetTurnSession` FileTime test now passes on macOS. It looked up FileTime
+  under the temp directory's linked spelling, while the read guard stamps a
+  file's resolved path, so it failed whenever `TMPDIR` was a link. (refs #5716)
+
+- Test workers no longer inherit the shell's active Python environment. An
+  exported `VIRTUAL_ENV`, `CONDA_PREFIX` or `UV_PROJECT_ENVIRONMENT`, and the bin
+  directory activation put on PATH, gave every test that environment's tools.
+  A developer with a global venv active saw tests read its pyright and pytest. (refs #5712)
+
+- The Qodo review bot is retired: its trial ended and its billing notice read as unanswered findings at the land gate. `.pr_agent.toml` is deleted; CodeRabbit and Greptile keep their configs. (refs #4685)
+
+- Four process-wide slots (the spawn-timeout cooldown, the opaque baseline store, the probe-home memo and safe-spawn's lifetime registry) now live behind `getProcessSingleton`, and a new sweep (`tests/config/process-slot-sweep.test.ts`) reds a hand-rolled `globalThis`, `Symbol.for` or `process` slot outside it. (refs #4907)
+
+</details>
+
 ## [4.5.1] - 2026-11-16
 
 ### Added

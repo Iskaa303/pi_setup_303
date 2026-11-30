@@ -7,18 +7,18 @@ import {
   deadCodeIssues,
   formatDeadCodeDelta,
   stableFindingKey
-} from "../chunk-WAK2AXQQ.js";
+} from "../chunk-7V62CDUU.js";
 import {
   clearFormatterCache
-} from "../chunk-VEF3GFOL.js";
+} from "../chunk-Z6ZXIX5E.js";
 import {
   findNearestProjectRoot,
   isStartupScanVerdictFresh,
   resolveStartupScanContext
-} from "../chunk-TQKWR5AZ.js";
+} from "../chunk-RWGMPUFM.js";
 import {
   loadCallGraph
-} from "../chunk-MKW7ZUTT.js";
+} from "../chunk-TKPEDO3W.js";
 import {
   isHardFailureSummary
 } from "../chunk-7U2IDNXN.js";
@@ -28,15 +28,15 @@ import {
   isCompletedPassResult,
   isExcludedTestTarget,
   isRunnerErrorResult
-} from "../chunk-NIZKGBOU.js";
+} from "../chunk-XMH4MMNA.js";
 import {
   GovulncheckClient
-} from "../chunk-DHFJS2I4.js";
+} from "../chunk-W7XPPOWV.js";
 import {
   GitleaksClient,
   classifyAndFilterFindings
-} from "../chunk-PVV27TOX.js";
-import "../chunk-7BWPQZHE.js";
+} from "../chunk-JTMPHZ4F.js";
+import "../chunk-W6PXDGHY.js";
 import {
   resetManagedToolRefreshSession
 } from "../chunk-UXVNL3D7.js";
@@ -56,13 +56,17 @@ import {
   peekTurnEndFindings,
   snapshotAdvisoryProvenance,
   validateAdvisoryProvenance
-} from "../chunk-Q4UQNTLB.js";
+} from "../chunk-VIWQKK5J.js";
 import {
+  BLOCKER_FULL_DELIVERY_CAP,
   CacheManager,
   DEFAULT_MAX_AGE_MS,
   DELTA_UNUSED_PROMOTION_NOTE,
+  DEPENDENCY_DRIFT_MAX_DELIVERIES,
   MCP_TURN_STATE_OWNER_ID,
   acquireWarmWordIndex,
+  admitBlockerReplay,
+  admitSessionAllClear,
   admitsProjectWideFindings,
   analyzeFile,
   applyFindingPolicy,
@@ -101,63 +105,59 @@ import {
   listCascadePendingNeighbors,
   loadProjectRulePolicy,
   loadSg,
-  logCascade,
   markCascadeUnansweredPrimariesDelivered,
   markUnreconciledFindings,
   normalizeRuleId,
   owedByContentOnly,
-  peekOutstandingCascadeTouches,
   pendingRunnerFindingsSize,
   recordDeliveredCascadeNeighbor,
   renderCascadeResult,
   requeueRunnerFindings,
-  resetCascadeTierSessionState,
+  resetBlockerReplayState,
   resetDispatchBaselines,
   resetPendingRunnerFindings,
   resetPsScriptAnalyzerAvailability,
   runProviders,
-  stampLineHashes
-} from "../chunk-ZVQUYCBU.js";
-import {
-  resetLazyInstallAttempts,
-  resetObservedRunnerLatency
-} from "../chunk-BKJ6WZKP.js";
+  stampLineHashes,
+  unconfirmedBlockerNote
+} from "../chunk-HKFYIZ4O.js";
 import {
   isTestRoleCollateral
-} from "../chunk-2RQREVGO.js";
-import "../chunk-T7KHGEJ5.js";
+} from "../chunk-L6WNUDAZ.js";
+import "../chunk-RDAIYEHP.js";
 import {
   resetGoAvailability
-} from "../chunk-7ORBRDFY.js";
+} from "../chunk-UTV6BWYE.js";
 import {
   TrivyClient,
   existingDependencyManifests,
   trivyEvidenceFiles
-} from "../chunk-W2YHHNY3.js";
-import "../chunk-OG3UCAHV.js";
-import "../chunk-FD4LJQ6Y.js";
-import "../chunk-HFIFEH46.js";
-import "../chunk-QQGZY2BR.js";
+} from "../chunk-HETVFG6I.js";
+import "../chunk-EAJWHARK.js";
+import "../chunk-IYNYWVMK.js";
+import "../chunk-E7TTPNRG.js";
+import "../chunk-IJ7FNMFP.js";
 import {
   resetRustAvailability
-} from "../chunk-ALTHJUZO.js";
-import "../chunk-S247BOH2.js";
-import "../chunk-JGCBMCCS.js";
+} from "../chunk-V4C4Q33F.js";
+import "../chunk-344B5DVS.js";
+import "../chunk-RLTTYWQN.js";
 import {
   resetDispatchAvailabilityState,
-  resolveManagedToolClient
-} from "../chunk-NNDZ7DOP.js";
-import "../chunk-Q32RJDYC.js";
-import "../chunk-2YQ5LI7R.js";
-import "../chunk-Y2LIOCA7.js";
-import "../chunk-IO6P3NBP.js";
+  resolveManagedToolClient,
+  shouldAutoInstallTool
+} from "../chunk-O7GSB5TT.js";
+import "../chunk-SRJUGMA6.js";
+import "../chunk-MMR6OKPH.js";
+import "../chunk-2PWZ7TYM.js";
+import "../chunk-PYFNMDMA.js";
 import {
   SYMBOL_KIND_NAMES,
   captureReviewGraphStructuralIr,
   formatReviewGraphRevisionDriftNote,
   publishReviewGraphFileIr,
   reviewGraphIrContentHash
-} from "../chunk-W2JPGW7Q.js";
+} from "../chunk-L2YKUB2B.js";
 import {
   buildSymbolId
 } from "../chunk-3MED75HT.js";
@@ -232,12 +232,14 @@ import {
   isPendingAuxiliaryPastRearmTtl,
   isWarmAttached,
   loadLspService,
+  logCascade,
   markWidgetFileBlockersStale,
   newLspMutationCorrelationId,
   nextOrderTurn,
   noteWorkspaceDependenciesChanged,
   noteWorkspaceFilesChangedOnDisk,
   peekLSPService,
+  peekOutstandingCascadeTouches,
   pendingAuxiliaryCoverageSize,
   primaryUnavailableCause,
   rearmPendingAuxiliaryCoverage,
@@ -249,6 +251,7 @@ import {
   recordRunner,
   refuseOutOfRootWrites,
   registerDeferredLspWork,
+  resetCascadeTierSessionState,
   resetDeferredDispositions,
   resetLSPService,
   resetLspMutationNoBridgeDbgLatch,
@@ -264,6 +267,8 @@ import {
   runPerServerGroups,
   scopeCell,
   sessionCell,
+  sessionStateFileName,
+  sessionsDir,
   setSessionLanguages,
   shouldShortenLspIdleTimeout,
   summarizeWorkspaceEdit,
@@ -274,7 +279,10 @@ import {
   widgetDiagnosticUri,
   writeOrderToken,
   writeSourceFile
-} from "../chunk-EXHSWN3P.js";
+} from "../chunk-EQ5NALIN.js";
+import {
+  resetObservedRunnerLatency
+} from "../chunk-3KE66V2T.js";
 import {
   ANY_POSITION,
   foldedFindingIdentity,
@@ -285,7 +293,7 @@ import {
   retainRecordedFindings,
   sanitizeCorrelationId,
   stableFindingId
-} from "../chunk-35UJUF27.js";
+} from "../chunk-XFZZQLEZ.js";
 import {
   mapWithConcurrency
 } from "../chunk-XIMYZ3JA.js";
@@ -311,8 +319,7 @@ import {
   resetLSPCaseSensitivityState,
   resolveLspCwdForFile,
   shouldInitializeSessionRoot
-} from "../chunk-YIEHUKX2.js";
-import "../chunk-J7VNGHLN.js";
+} from "../chunk-OJIZ64FD.js";
 import {
   PROJECT_VENV_DIR_NAMES,
   PYTHON_DECLARATION_CONCURRENCY,
@@ -323,31 +330,27 @@ import {
   isJediCompileVerdict,
   partitionOutrankedPythonCompileVerdicts,
   recordPythonCompileVerdictDrop,
-  resetBoundedTelemetry
-} from "../chunk-AB26NAHA.js";
-import {
+  resetBoundedTelemetry,
   scannerReportParentDir
-} from "../chunk-5HVDD7IA.js";
+} from "../chunk-GUV42MXY.js";
 import {
   SWEEP_IDLE_SAFETY_MARGIN_MS,
   getFullScanWallClockMs,
   isWorkspaceSweepActive,
   runWhenWorkspaceSweepIdle
-} from "../chunk-B2QO7GHY.js";
+} from "../chunk-5YQNMUHO.js";
 import "../chunk-5W3R6LFT.js";
 import {
-  DEPENDENCY_DRIFT_MAX_DELIVERIES,
   RUNTIME_CONFIG,
-  SELF_DRIFT_MAX_DELIVERIES,
   TreeSitterSymbolExtractor,
   exceedsExplicitQueryLimits,
   exceedsLspSyncLimits,
   resolveImportToFiles,
   sweepInlineBlockerFreshness,
   symbolExtractionGrammar
-} from "../chunk-S7KUDW73.js";
-import "../chunk-KSQJBGRO.js";
-import "../chunk-H6DNTQ4V.js";
+} from "../chunk-I5D3QZCJ.js";
+import "../chunk-BHKPQ2ND.js";
+import "../chunk-4A2SGAXD.js";
 import {
   EXT_TO_LANG,
   classifyTreeSitterWasmError,
@@ -360,15 +363,15 @@ import {
   queryLoader,
   reportBundledResourceDirHealth,
   resolveTreeSitterLanguage
-} from "../chunk-4GLSO2EM.js";
+} from "../chunk-OTLFVD4R.js";
 import "../chunk-Z54ZSOBZ.js";
 import {
   dump,
   getUserRuleRoot,
   resolvePackagePath
-} from "../chunk-2DWNYVUN.js";
+} from "../chunk-JQOW35GN.js";
 import "../chunk-6HWVI6MI.js";
-import "../chunk-HMXWZUQW.js";
+import "../chunk-GLIUVMXI.js";
 import {
   PROJECT_SNAPSHOT_VERSION,
   getProjectSnapshotLegacyPath,
@@ -382,7 +385,7 @@ import {
   loadProjectSnapshotWithoutWordIndex,
   readProjectSnapshotMeta,
   saveRuntimeProjectSnapshot
-} from "../chunk-MET776XM.js";
+} from "../chunk-6JUR6LMP.js";
 import {
   centralityFromReverseDeps,
   getWordIndexBuildStatus,
@@ -391,26 +394,28 @@ import {
   parseWordIndexQuery,
   searchWordIndex,
   triggerBackgroundWordIndexBuild
-} from "../chunk-BQ72NQQM.js";
+} from "../chunk-AWY7VRWZ.js";
 import {
   getProjectDiagnosticsScannerMaxFiles
-} from "../chunk-BYIEU4E4.js";
+} from "../chunk-C35YUZM3.js";
 import {
   SCAN_LANGUAGE_PRIORITY,
   extensionsForLanguage,
   resolveLanguage,
   resolveLanguageScope
-} from "../chunk-NAACKIKT.js";
+} from "../chunk-T4Q2PZN6.js";
 import {
   WARM_TURN_END_SCHEMA_VERSION,
   boundUnixSocketKeepsIdentity,
   boundUnixSocketPath,
+  classifyIpcSocketName,
   createWarmIpcLineReader,
   createWarmIpcRequestQueue,
   ipcPathForCwd,
+  probeIpcSocketListener,
   readTurnEndStatus,
   unlinkStaleUnixSocket
-} from "../chunk-6MDWNZ7E.js";
+} from "../chunk-S52RCR54.js";
 import {
   NO_SERVER_REASON,
   cleanVerdict,
@@ -423,30 +428,34 @@ import {
 import {
   resolveRunnerPath,
   toRunnerDisplayPath
-} from "../chunk-62PIU4TO.js";
+} from "../chunk-JN5MSHJ3.js";
+import {
+  hashContentBytes,
+  hashFileBytes
+} from "../chunk-CIA7X2PZ.js";
 import "../chunk-2BEMIWEW.js";
 import "../chunk-IJYGIDF4.js";
 import {
   commitDurableStore,
   resetResolvedPathCache,
   resetZizmorTokenAvailability
-} from "../chunk-YOMLAKU6.js";
+} from "../chunk-4DQA2IHL.js";
 import {
   readFileContent,
   resolveToolCwd
-} from "../chunk-T2D2WWP6.js";
+} from "../chunk-VOLD4JAH.js";
 import {
   _resetPackageManagerCache,
   findGlobalBinary,
   pmBinary,
   resolveNodePackageManager,
   runScriptArgs
-} from "../chunk-25CAONWT.js";
+} from "../chunk-IORE4LYE.js";
 import {
   getIsolatedNpxSpawnOptions,
   probeToolAsync
-} from "../chunk-WWZLT6AM.js";
-import "../chunk-DKXIUGNA.js";
+} from "../chunk-Z2ENTKOI.js";
+import "../chunk-O7DDJSJ7.js";
 import {
   classifyProbeFailure,
   createAvailabilityLatch,
@@ -454,29 +463,29 @@ import {
   logAvailabilityDecision,
   resetInstallRetryLatches,
   startHostStallSampler
-} from "../chunk-LDPY22FS.js";
+} from "../chunk-2WJRTKUF.js";
 import {
   canRunStartupHeavyScans,
   detectProjectLanguageProfile,
   getDefaultStartupTools
-} from "../chunk-HOWHAKXO.js";
-import "../chunk-WJ7GY5WJ.js";
+} from "../chunk-AZ6PKBA7.js";
+import "../chunk-27ODEKUK.js";
 import {
   DEFAULT_MAX_SCAN_ENTRIES,
   collectSourceFilesWithBudgetAsync,
   getSlowFsVerdict,
   isSlowFs,
   slowFsDegradationNotice
-} from "../chunk-WA6U2URH.js";
+} from "../chunk-X4K37U5L.js";
 import {
   shouldRecurseIntoDir,
   walkTreeStackAsync
-} from "../chunk-TABDCX35.js";
+} from "../chunk-UKK4JQ53.js";
 import {
   readJsonCache
 } from "../chunk-TQWRH25U.js";
-import "../chunk-UYXV5NIS.js";
 import {
+  createProjectDataDirRootProbe,
   displayProjectDataPath,
   drainProjectDataDirMigrations,
   getAmbientAbortSignal,
@@ -493,6 +502,7 @@ import {
   isTestFile,
   isWithinPathForm,
   loadPiLensGlobalConfig,
+  projectDataBase,
   realIsPidAlive,
   resetProjectDataDirSessionState,
   resetSafeSpawnWindowsCommandCache,
@@ -503,12 +513,13 @@ import {
   subagentLightModeNotice,
   sweepAtomicWriteStages,
   sweepDeadEphemeralDataDirs,
+  sweepOrphans,
   updateHeartbeat,
   withGenerationLockSync
-} from "../chunk-M3QGXGY4.js";
+} from "../chunk-ORZ3NNEW.js";
 import {
   createSingleFlight
-} from "../chunk-GIK6VUCY.js";
+} from "../chunk-JSJFQQEO.js";
 import {
   createDeadline,
   yieldIfOverBudget
@@ -519,30 +530,28 @@ import {
   detectFileRole,
   loadPiLensProjectConfig,
   lspSectionOf,
+  peekPiLensProjectConfig,
   provenanceFor,
   provenanceView,
+  resolveOnePiLensConfigDocument,
   resolvePiLensConfig,
   summarizeConfigResolution
-} from "../chunk-N2U644ZW.js";
+} from "../chunk-KIXC64GU.js";
 import {
   detectFileKind,
   isJstsFactFile
-} from "../chunk-SL4G67AP.js";
+} from "../chunk-HZ3ZUZS5.js";
 import {
   LSP_NAMESPACE_KEY,
   getPiLensGlobalConfigPath,
+  holdsCanonicalProjectConfig,
   resetWorkspaceTopology
-} from "../chunk-DLGJYQML.js";
-import {
-  hashContentBytes,
-  hashFileBytes
-} from "../chunk-CIA7X2PZ.js";
+} from "../chunk-ZSIX3SVW.js";
 import {
   DEFAULT_MAX_OUTPUT_BYTES,
   HOOK_WALL_BUDGET_MS,
   bounded,
   combineAbortSignals,
-  createBoundedOutputSink,
   getProjectTrustState,
   isToolInstallAllowedByTrust,
   projectTrustDenialReason,
@@ -552,7 +561,7 @@ import {
   withBudget,
   withDeadline,
   writeFileAtomic
-} from "../chunk-EKQDQPX6.js";
+} from "../chunk-ERFG4EMH.js";
 import {
   LENS_TOOL_NAMES,
   TOOL_REGISTRY,
@@ -571,26 +580,29 @@ import {
   resolveLensToolName,
   toolRegistryEntryForMcp,
   translateGuidanceToolNames
-} from "../chunk-P7EV5ISR.js";
+} from "../chunk-YTQRWSZF.js";
 import {
   freshnessFromMtime
 } from "../chunk-S26LC76R.js";
 import {
+  UNLIMITED,
   beginTurnContext,
   claimPhaseOncePerSession,
   createNdjsonLogger,
   getGlobalPiLensLogDir,
+  getLogLimit,
   getProcessSingleton,
+  getRegisteredLogFiles,
   isTestMode,
   logLatency,
   nonNegativeIntEnv,
-  runLogCleanup,
-  setTurnContextSession
-} from "../chunk-HUWW77QY.js";
+  setTurnContextSession,
+  unusableLogLimitEnv
+} from "../chunk-Y7RZIGUK.js";
 import "../chunk-LJDODBBZ.js";
 import {
   FactStore
-} from "../chunk-NHHS5T52.js";
+} from "../chunk-DZ6JBREH.js";
 import {
   BoundedFifoMap,
   BoundedLruCache,
@@ -615,19 +627,279 @@ import {
   uriToDiskPath,
   uriToPath,
   walkUpDirs
-} from "../chunk-6MWX2J5H.js";
+} from "../chunk-MNZQVSCT.js";
 import "../chunk-NXL4FFQQ.js";
 
 // dist/mcp/server.js
-import * as fs25 from "node:fs";
+import * as fs26 from "node:fs";
 import * as net from "node:net";
-import * as path42 from "node:path";
+import * as path43 from "node:path";
 import { fileURLToPath as fileURLToPath3 } from "node:url";
 
 // dist/tools/render-compact.js
-import * as fs from "node:fs";
-import * as path from "node:path";
+import * as fs2 from "node:fs";
+import * as path2 from "node:path";
+
+// dist/clients/log-cleanup.js
 import { randomUUID } from "node:crypto";
+import * as fs from "node:fs";
+import * as os from "node:os";
+import * as path from "node:path";
+var LOGS_SUBDIR = () => path.join(getGlobalPiLensLogDir(), "logs");
+function getManagedLogFiles(dir = getGlobalPiLensLogDir()) {
+  const names = /* @__PURE__ */ new Set();
+  for (const absPath of getRegisteredLogFiles()) {
+    if (pathsEqual(path.dirname(absPath), dir)) {
+      names.add(path.basename(absPath));
+    }
+  }
+  try {
+    if (fs.existsSync(dir)) {
+      for (const entry of fs.readdirSync(dir)) {
+        if (entry.endsWith(".log") && !ROTATED_BACKUP_RE.test(entry)) {
+          names.add(entry);
+        }
+      }
+    }
+  } catch {
+  }
+  return [...names].sort((a, b) => a.localeCompare(b));
+}
+var ROTATED_BACKUP_RE = /(\.\d{4}-\d{2}-\d{2}T.*\.log|\.log\..+)$/;
+var SPILL_RESULT_LOG_RE = /^tool-result-\d+-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.log$/;
+function spillResultLogName(now = Date.now(), id = randomUUID()) {
+  return `tool-result-${now}-${id}.log`;
+}
+var SESSION_STATE_FILE_RE = /^[A-Za-z0-9._-]{1,200}\.json$/;
+var PROJECT_DATA_ORPHAN_RETENTION_DAYS = 30;
+function getConfig() {
+  return {
+    retentionDays: getLogLimit("retentionDays"),
+    maxSizeMB: getLogLimit("maxSizeMB"),
+    invalid: unusableLogLimitEnv()
+  };
+}
+function describeLimit(value, unit) {
+  return value === UNLIMITED ? "unlimited" : `${value}${unit}`;
+}
+function getFileAgeDays(filePath) {
+  try {
+    const stats = fs.statSync(filePath);
+    const ageMs = Date.now() - stats.mtime.getTime();
+    return ageMs / (1e3 * 60 * 60 * 24);
+  } catch {
+    return 0;
+  }
+}
+function getFileSizeMB(filePath) {
+  try {
+    const stats = fs.statSync(filePath);
+    return stats.size / (1024 * 1024);
+  } catch {
+    return 0;
+  }
+}
+function getRetentionRows(options) {
+  const config = getConfig();
+  return [
+    {
+      label: "daily logs",
+      directory: LOGS_SUBDIR,
+      match: (name) => name.endsWith(".jsonl"),
+      maxAgeDays: () => config.retentionDays,
+      deletion: "file"
+    },
+    {
+      label: "rotated logs",
+      directory: getGlobalPiLensLogDir,
+      match: (name) => ROTATED_BACKUP_RE.test(name),
+      maxAgeDays: () => config.retentionDays,
+      deletion: "file"
+    },
+    {
+      label: "spill logs",
+      directory: getGlobalPiLensLogDir,
+      match: (name) => SPILL_RESULT_LOG_RE.test(name),
+      maxAgeDays: () => config.retentionDays,
+      deletion: "file"
+    },
+    {
+      label: "session state files",
+      // The store owns the location (clients/session-state-store.ts).
+      directory: () => sessionsDir(options.cwd ?? process.cwd()),
+      match: (name) => SESSION_STATE_FILE_RE.test(name),
+      maxAgeDays: () => config.retentionDays,
+      deletion: "file",
+      liveness: (_absPath, name) => sessionStateLiveness(name, options.currentSessionId)
+    },
+    {
+      // The same directory `clients/mcp/ipc.ts` binds every `.sock`
+      // endpoint name into; Windows named pipes have no file to scan.
+      label: "stale sockets",
+      directory: () => os.tmpdir(),
+      match: (name) => name.endsWith(".sock"),
+      maxAgeDays: () => 1,
+      deletion: "socket",
+      liveness: socketLiveness
+    },
+    {
+      label: "orphaned project data dirs",
+      directory: projectDataBase,
+      // The liveness gate classifies every child; a name it cannot
+      // judge is kept, so the row admits all and judges each.
+      match: () => true,
+      maxAgeDays: () => PROJECT_DATA_ORPHAN_RETENTION_DAYS,
+      deletion: "dir",
+      liveness: projectDataDirLiveness
+    }
+  ];
+}
+function rotateLogIfNeeded(logFile, maxSizeMB) {
+  const config = getConfig();
+  const maxSize = maxSizeMB ?? config.maxSizeMB;
+  const sizeMB = getFileSizeMB(logFile);
+  if (sizeMB < maxSize) {
+    return { rotated: false };
+  }
+  try {
+    const timestamp = (/* @__PURE__ */ new Date()).toISOString().replace(/[:.]/g, "-");
+    const ext = path.extname(logFile);
+    const base = logFile.slice(0, -ext.length);
+    const backupFile = `${base}.${timestamp}${ext}`;
+    fs.renameSync(logFile, backupFile);
+    fs.writeFileSync(logFile, "", "utf8");
+    return { rotated: true, newFile: backupFile };
+  } catch {
+    return { rotated: false };
+  }
+}
+function sessionStateLiveness(name, currentSessionId) {
+  return currentSessionId !== void 0 && name === sessionStateFileName(currentSessionId) ? "live" : "stale";
+}
+function projectDataDirLiveness(absPath, name) {
+  let isDirectory = false;
+  try {
+    isDirectory = fs.lstatSync(absPath).isDirectory();
+  } catch {
+    isDirectory = false;
+  }
+  if (!isDirectory)
+    return "indeterminate";
+  const decoded = createProjectDataDirRootProbe().statusFor(name);
+  if (decoded === "exists")
+    return "live";
+  if (decoded === "gone")
+    return "stale";
+  return "indeterminate";
+}
+async function socketLiveness(absPath, name) {
+  const classified = classifyIpcSocketName(name);
+  if (!classified)
+    return "indeterminate";
+  if (classified.kind === "pid-scoped") {
+    if (!(classified.pid > 0))
+      return "indeterminate";
+    return realIsPidAlive(classified.pid) ? "live" : "stale";
+  }
+  const dial = await probeIpcSocketListener(absPath);
+  return dial === "dead" ? "stale" : dial === "live" ? "live" : "indeterminate";
+}
+async function runRetentionRow(row) {
+  const directory = row.directory();
+  const deleted = [];
+  const errors = [];
+  let names;
+  try {
+    names = fs.existsSync(directory) ? fs.readdirSync(directory) : [];
+  } catch (err) {
+    return {
+      label: row.label,
+      deleted: 0,
+      errors: [`read ${directory}: ${err}`]
+    };
+  }
+  for (const name of names) {
+    if (!row.match(name))
+      continue;
+    const absPath = path.join(directory, name);
+    const ageDays = getFileAgeDays(absPath);
+    if (ageDays <= row.maxAgeDays())
+      continue;
+    if (row.liveness) {
+      const verdict = await row.liveness(absPath, name);
+      if (verdict !== "stale")
+        continue;
+    }
+    try {
+      const socketClass = row.deletion === "socket" ? classifyIpcSocketName(name) : void 0;
+      if (socketClass) {
+        let isSocket = false;
+        try {
+          isSocket = fs.lstatSync(absPath).isSocket();
+        } catch {
+          isSocket = false;
+        }
+        if (!isSocket)
+          continue;
+        fs.unlinkSync(absPath);
+      } else if (row.deletion === "dir") {
+        fs.rmSync(absPath, { recursive: true, force: true });
+      } else {
+        fs.unlinkSync(absPath);
+      }
+      deleted.push(name);
+    } catch (err) {
+      errors.push(`${name}: ${err}`);
+    }
+  }
+  return { label: row.label, deleted: deleted.length, errors };
+}
+async function runLogCleanup(dbg, options = {}) {
+  const config = getConfig();
+  const results = {
+    cleaned: 0,
+    rotated: 0,
+    report: "",
+    invalid: config.invalid
+  };
+  const sweeps = [];
+  const errors = [];
+  for (const row of getRetentionRows(options)) {
+    const sweep = await runRetentionRow(row);
+    sweeps.push(sweep);
+    errors.push(...sweep.errors);
+  }
+  results.cleaned = sweeps.reduce((sum, sweep) => sum + sweep.deleted, 0);
+  const mainLogs = getManagedLogFiles().map((name) => path.join(getGlobalPiLensLogDir(), name));
+  for (const logFile of mainLogs) {
+    const rotation = rotateLogIfNeeded(logFile, config.maxSizeMB);
+    if (rotation.rotated) {
+      results.rotated++;
+      if (rotation.newFile) {
+        const sizeMB = getFileSizeMB(rotation.newFile);
+        dbg?.(`log_cleanup: rotated ${path.basename(logFile)} (${sizeMB.toFixed(1)}MB) \u2192 ${path.basename(rotation.newFile)}`);
+      }
+    }
+  }
+  const parts = [];
+  for (const sweep of sweeps) {
+    if (sweep.deleted > 0)
+      parts.push(`${sweep.deleted} ${sweep.label}`);
+  }
+  if (results.rotated > 0) {
+    parts.push(`${results.rotated} active logs rotated`);
+  }
+  if (errors.length > 0) {
+    parts.push(`${errors.length} deletions failed`);
+    dbg?.(`log_cleanup: ${errors.length} deletions failed; first: ${errors[0]}`);
+  }
+  const limits = `retention: ${describeLimit(config.retentionDays, "d")}, maxSize: ${describeLimit(config.maxSizeMB, "MB")}`;
+  const ignored = config.invalid.length > 0 ? `; ignored unusable ${config.invalid.join(", ")} (use a positive integer, or 0/off/unlimited)` : "";
+  results.report = parts.length > 0 ? `log_cleanup: removed ${parts.join(", ")} (${limits}${ignored})` : `log_cleanup: no cleanup needed (${limits}${ignored})`;
+  return results;
+}
+
+// dist/tools/render-compact.js
 var MAX_RESULT_BYTES = 40 * 1024;
 var COMPLETE_MCP_RESULT_INPUT_BUDGET_BYTES = 8 * 1024 * 1024;
 var FOOTER_MAX_DIGITS = String(Number.MAX_SAFE_INTEGER).length;
@@ -666,8 +938,8 @@ function boundToolText(text, maxBytes = MAX_RESULT_BYTES) {
   if (totalBytes <= maxBytes) {
     return { text, truncated: false, omittedCharacters: 0 };
   }
-  const fullOutputPath = path.join(getGlobalPiLensLogDir(), `tool-result-${Date.now()}-${randomUUID()}.log`);
-  fs.mkdirSync(path.dirname(fullOutputPath), { recursive: true });
+  const fullOutputPath = path2.join(getGlobalPiLensLogDir(), spillResultLogName());
+  fs2.mkdirSync(path2.dirname(fullOutputPath), { recursive: true });
   if (totalBytes > COMPLETE_MCP_RESULT_INPUT_BUDGET_BYTES) {
     const omittedBytes = totalBytes - COMPLETE_MCP_RESULT_INPUT_BUDGET_BYTES;
     recordDegradationOnce({
@@ -689,7 +961,7 @@ function boundToolText(text, maxBytes = MAX_RESULT_BYTES) {
 
 `;
     });
-    fs.writeFileSync(fullOutputPath, logText.text, "utf8");
+    fs2.writeFileSync(fullOutputPath, logText.text, "utf8");
     const output2 = renderHeadTail(logText.text, maxBytes, () => `
 
 [incomplete: ${omittedBytes} bytes omitted, budget ${COMPLETE_MCP_RESULT_INPUT_BUDGET_BYTES}]
@@ -704,7 +976,7 @@ function boundToolText(text, maxBytes = MAX_RESULT_BYTES) {
       fullOutputPath
     };
   }
-  fs.writeFileSync(fullOutputPath, text, "utf8");
+  fs2.writeFileSync(fullOutputPath, text, "utf8");
   const output = renderHeadTail(text, maxBytes, (head, tail) => `
 
 [${text.length - head - tail} characters omitted. Full output: ${fullOutputPath}]
@@ -923,16 +1195,16 @@ function baseName(p) {
 }
 
 // dist/clients/ast-grep-client.js
-import * as fs4 from "node:fs";
-import * as path4 from "node:path";
+import * as fs5 from "node:fs";
+import * as path5 from "node:path";
 
 // dist/clients/ast-grep-rule-manager.js
-import * as fs2 from "node:fs";
-import * as path2 from "node:path";
+import * as fs3 from "node:fs";
+import * as path3 from "node:path";
 function candidateAstGrepRulesPaths(ruleDir) {
   return [
-    path2.join(ruleDir, "ast-grep-rules", "rules"),
-    path2.join(ruleDir, "rules"),
+    path3.join(ruleDir, "ast-grep-rules", "rules"),
+    path3.join(ruleDir, "rules"),
     ruleDir
   ];
 }
@@ -940,14 +1212,14 @@ function checkAstGrepRulesHealth(ruleDir) {
   const possiblePaths = candidateAstGrepRulesPaths(ruleDir);
   let rulesPath;
   for (const candidate of possiblePaths) {
-    if (fs2.existsSync(candidate)) {
+    if (fs3.existsSync(candidate)) {
       rulesPath = candidate;
       break;
     }
   }
   if (!rulesPath) {
     try {
-      fs2.readdirSync(ruleDir);
+      fs3.readdirSync(ruleDir);
     } catch (error) {
       const fsErrorCode = error?.code;
       if (fsErrorCode && fsErrorCode !== "ENOENT") {
@@ -958,7 +1230,7 @@ function checkAstGrepRulesHealth(ruleDir) {
   }
   let entries;
   try {
-    entries = fs2.readdirSync(rulesPath).filter((f) => f.endsWith(".yml"));
+    entries = fs3.readdirSync(rulesPath).filter((f) => f.endsWith(".yml"));
   } catch (error) {
     const fsErrorCode = error?.code ?? "UNKNOWN";
     return { status: "unreadable", fsErrorCode };
@@ -986,12 +1258,12 @@ var AstGrepRuleManager = class {
     const rulesPaths = [];
     if (Array.isArray(this.ruleDir)) {
       for (const candidate of possiblePaths) {
-        if (fs2.existsSync(candidate))
+        if (fs3.existsSync(candidate))
           rulesPaths.push(candidate);
       }
     } else {
       for (const candidate of possiblePaths) {
-        if (!fs2.existsSync(candidate))
+        if (!fs3.existsSync(candidate))
           continue;
         rulesPaths.push(candidate);
         break;
@@ -1006,11 +1278,11 @@ var AstGrepRuleManager = class {
     }
     try {
       for (const resolvedPath of rulesPaths) {
-        const files = fs2.readdirSync(resolvedPath).filter((f) => f.endsWith(".yml"));
+        const files = fs3.readdirSync(resolvedPath).filter((f) => f.endsWith(".yml"));
         this.log(`Loaded ${files.length} rule descriptions from ${resolvedPath}`);
         for (const file of files) {
-          const filePath = path2.join(resolvedPath, file);
-          const content = fs2.readFileSync(filePath, "utf-8");
+          const filePath = path3.join(resolvedPath, file);
+          const content = fs3.readFileSync(filePath, "utf-8");
           const rule = this.parseRuleYaml(content);
           if (rule && !descriptions.has(rule.id))
             descriptions.set(rule.id, rule);
@@ -1063,8 +1335,8 @@ var AstGrepRuleManager = class {
 };
 
 // dist/clients/sg-runner.js
-import * as fs3 from "node:fs";
-import * as path3 from "node:path";
+import * as fs4 from "node:fs";
+import * as path4 from "node:path";
 function buildBashRunArgs(cmd, allArgs) {
   return ["-c", '"$0" "$@"', cmd, ...allArgs];
 }
@@ -1121,7 +1393,7 @@ function tryParseNonZeroSgMatches(result) {
 function sgMatchesAtScanRoot(matches, scanCwd) {
   return matches.map((match) => ({
     ...match,
-    file: path3.resolve(scanCwd, match.file)
+    file: path4.resolve(scanCwd, match.file)
   }));
 }
 var SgRunner = class {
@@ -1378,14 +1650,14 @@ var SgRunner = class {
       pkgSuffixes.push("win32-arm64-msvc");
     const searchRoots = [];
     for (const dir of walkUpDirs(process.cwd(), { maxDepth: 5 })) {
-      searchRoots.push(path3.join(dir, "node_modules"));
+      searchRoots.push(path4.join(dir, "node_modules"));
     }
     for (const suffix of pkgSuffixes) {
       const pkgName = `@ast-grep/cli-${suffix}`;
       for (const root of searchRoots) {
-        const candidate = path3.join(root, pkgName, exeName);
+        const candidate = path4.join(root, pkgName, exeName);
         try {
-          if (fs3.existsSync(candidate) && await this.probeCommand(candidate, [])) {
+          if (fs4.existsSync(candidate) && await this.probeCommand(candidate, [])) {
             return candidate;
           }
         } catch {
@@ -1409,8 +1681,8 @@ var SgRunner = class {
       if (!prefix)
         return void 0;
       for (const name of ["ast-grep", "sg"]) {
-        const candidate = path3.join(prefix, "bin", name);
-        if (fs3.existsSync(candidate) && await this.probeCommand(candidate, [])) {
+        const candidate = path4.join(prefix, "bin", name);
+        if (fs4.existsSync(candidate) && await this.probeCommand(candidate, [])) {
           return candidate;
         }
       }
@@ -1454,7 +1726,7 @@ ${result.stderr}`)) {
       } else {
         this.sweepSawTransient = true;
         this.sweepTransientCause = cause;
-        const name = path3.basename(cmd);
+        const name = path4.basename(cmd);
         if (!this.sweepUnreachable.includes(name)) {
           this.sweepUnreachable.push(name);
         }
@@ -1626,15 +1898,15 @@ Original error: ${stderr}`;
   }
   // --- Shared helpers for temp-dir rule scans ---
   prepareTempScan(ruleId, ruleYaml) {
-    const sessionDir = fs3.mkdtempSync(path3.join(scannerReportParentDir(), `pi-lens-temp-${ruleId}-`));
+    const sessionDir = fs4.mkdtempSync(path4.join(scannerReportParentDir(), `pi-lens-temp-${ruleId}-`));
     try {
-      const rulesSubdir = path3.join(sessionDir, "rules");
-      const configFile = path3.join(sessionDir, ".sgconfig.yml");
-      fs3.mkdirSync(rulesSubdir, { recursive: true });
-      fs3.writeFileSync(configFile, `ruleDirs:
+      const rulesSubdir = path4.join(sessionDir, "rules");
+      const configFile = path4.join(sessionDir, ".sgconfig.yml");
+      fs4.mkdirSync(rulesSubdir, { recursive: true });
+      fs4.writeFileSync(configFile, `ruleDirs:
   - ./rules
 `);
-      fs3.writeFileSync(path3.join(rulesSubdir, `${ruleId}.yml`), ruleYaml);
+      fs4.writeFileSync(path4.join(rulesSubdir, `${ruleId}.yml`), ruleYaml);
       return { sessionDir, configFile };
     } catch (error) {
       this.cleanupTempScan(sessionDir);
@@ -1643,18 +1915,18 @@ Original error: ${stderr}`;
   }
   cleanupTempScan(sessionDir) {
     try {
-      fs3.rmSync(sessionDir, { recursive: true, force: true });
+      fs4.rmSync(sessionDir, { recursive: true, force: true });
     } catch (err) {
       this.log(`Cleanup failed: ${err.message}`);
     }
   }
   /** The scan anchor for one `dir` argument; see {@link SgScanAnchor}. */
   sgScanAnchor(dir) {
-    const absolute = path3.resolve(dir);
-    const isDirectory = fs3.existsSync(absolute) && fs3.statSync(absolute).isDirectory();
-    let treeRoot = isDirectory ? absolute : path3.dirname(absolute);
-    if (!fs3.existsSync(treeRoot)) {
-      treeRoot = [...walkUpDirs(treeRoot)].find((dir2) => fs3.existsSync(dir2)) ?? treeRoot;
+    const absolute = path4.resolve(dir);
+    const isDirectory = fs4.existsSync(absolute) && fs4.statSync(absolute).isDirectory();
+    let treeRoot = isDirectory ? absolute : path4.dirname(absolute);
+    if (!fs4.existsSync(treeRoot)) {
+      treeRoot = [...walkUpDirs(treeRoot)].find((dir2) => fs4.existsSync(dir2)) ?? treeRoot;
     }
     const isolationCwd = this.sgSpawnOptions?.cwd;
     if (isolationCwd !== void 0) {
@@ -1664,7 +1936,7 @@ Original error: ${stderr}`;
         excludeArgs: findNearestContaining(treeRoot, [".git"]) ? [] : sgExcludeArgsForProject(absolute)
       };
     }
-    const relative10 = path3.relative(treeRoot, absolute) || ".";
+    const relative10 = path4.relative(treeRoot, absolute) || ".";
     return {
       cwd: treeRoot,
       scanArg: relative10,
@@ -1733,7 +2005,7 @@ Original error: ${stderr}`;
     let sessionDir;
     try {
       ({ sessionDir } = this.prepareTempScan(ruleId, ruleYaml));
-      const configFile = path3.join(sessionDir, ".sgconfig.yml");
+      const configFile = path4.join(sessionDir, ".sgconfig.yml");
       const anchor = this.sgScanAnchor(dir);
       const result = await this.spawnResolved(this.getSgCommand(), [
         "scan",
@@ -1769,7 +2041,7 @@ Original error: ${stderr}`;
     let sessionDir;
     try {
       ({ sessionDir } = this.prepareTempScan(ruleId, ruleYaml));
-      const configFile = path3.join(sessionDir, ".sgconfig.yml");
+      const configFile = path4.join(sessionDir, ".sgconfig.yml");
       const command = this.getSgCommand();
       const anchor = this.sgScanAnchor(dir);
       const scanArgs = [
@@ -1883,7 +2155,7 @@ function reportAstGrepRulesHealth(bundledRuleDir) {
   reportBundledResourceDirHealth("ast-grep-rules-dir-missing", bundledRuleDir, health, "ast-grep rule descriptions");
 }
 function matchedFilePath(file) {
-  return normalizeFilePath(path4.resolve(process.cwd(), file));
+  return normalizeFilePath(path5.resolve(process.cwd(), file));
 }
 function recordAstGrepApply(matches, { lineage, toolCallId, sessionId } = {}) {
   const bridge = getMutationBridge();
@@ -2050,8 +2322,8 @@ var AstGrepClient = class {
   usingBundledRuleDirFallback;
   rulesHealthReportedGeneration;
   constructor(ruleDir, verbose = false) {
-    const projectRuleDir = path4.join(process.cwd(), "rules");
-    const hasProjectRuleDir = fs4.existsSync(projectRuleDir);
+    const projectRuleDir = path5.join(process.cwd(), "rules");
+    const hasProjectRuleDir = fs5.existsSync(projectRuleDir);
     this.usingBundledRuleDirFallback = !ruleDir && !hasProjectRuleDir;
     this.ruleDir = ruleDir || (hasProjectRuleDir ? projectRuleDir : resolvePackagePath(import.meta.url, "rules"));
     this.log = verbose ? createSubsystemLogger("ast-grep") : () => {
@@ -2207,10 +2479,10 @@ var AstGrepClient = class {
    * Dump the parsed tree-sitter AST for a snippet using ast-grep CLI.
    */
   async dumpAst(source, lang, options = {}) {
-    const tmpDir = fs4.mkdtempSync(path4.join(scannerReportParentDir(), "pi-lens-ast-dump-"));
-    const tmpFile = path4.join(tmpDir, `snippet.${lang.replace(/[^a-z0-9_-]/gi, "") || "txt"}`);
+    const tmpDir = fs5.mkdtempSync(path5.join(scannerReportParentDir(), "pi-lens-ast-dump-"));
+    const tmpFile = path5.join(tmpDir, `snippet.${lang.replace(/[^a-z0-9_-]/gi, "") || "txt"}`);
     try {
-      fs4.writeFileSync(tmpFile, source, "utf-8");
+      fs5.writeFileSync(tmpFile, source, "utf-8");
       const mode = options.includeAnonymous ? "cst" : "ast";
       const result = await this.runner.execRaw([
         "run",
@@ -2229,7 +2501,7 @@ var AstGrepClient = class {
         error: result.error || result.stderr.trim() || result.stdout.trim() || `ast-grep did not return a debug AST for language ${lang}`
       };
     } finally {
-      fs4.rmSync(tmpDir, { recursive: true, force: true });
+      fs5.rmSync(tmpDir, { recursive: true, force: true });
     }
   }
   async validatePattern(pattern, lang, options) {
@@ -2237,10 +2509,10 @@ var AstGrepClient = class {
     if (shapeError)
       return { valid: false, error: shapeError };
     const snippet = validationSnippetFor(lang);
-    const tmpDir = fs4.mkdtempSync(path4.join(scannerReportParentDir(), "pi-lens-sg-validate-"));
-    const tmpFile = path4.join(tmpDir, `snippet.${snippet.ext}`);
+    const tmpDir = fs5.mkdtempSync(path5.join(scannerReportParentDir(), "pi-lens-sg-validate-"));
+    const tmpFile = path5.join(tmpDir, `snippet.${snippet.ext}`);
     try {
-      fs4.writeFileSync(tmpFile, snippet.source, "utf-8");
+      fs5.writeFileSync(tmpFile, snippet.source, "utf-8");
       const args = ["run", "-p", pattern, "--lang", lang, "--json=compact"];
       if (options?.selector)
         args.push("--selector", options.selector);
@@ -2273,7 +2545,7 @@ var AstGrepClient = class {
       };
     } finally {
       try {
-        fs4.rmSync(tmpDir, { recursive: true, force: true });
+        fs5.rmSync(tmpDir, { recursive: true, force: true });
       } catch {
       }
     }
@@ -2284,9 +2556,9 @@ var AstGrepClient = class {
       return { valid: false, error: shapeError };
     const language = extractRuleLanguage(ruleYaml) ?? "typescript";
     const snippet = validationSnippetFor(language);
-    const tmpDir = fs4.mkdtempSync(path4.join(scannerReportParentDir(), "pi-lens-sg-rule-"));
+    const tmpDir = fs5.mkdtempSync(path5.join(scannerReportParentDir(), "pi-lens-sg-rule-"));
     try {
-      fs4.writeFileSync(path4.join(tmpDir, `snippet.${snippet.ext}`), snippet.source, "utf-8");
+      fs5.writeFileSync(path5.join(tmpDir, `snippet.${snippet.ext}`), snippet.source, "utf-8");
       const result = await this.tempScanDetailed(tmpDir, ruleYaml, options);
       if (result.failure || result.error) {
         return {
@@ -2299,7 +2571,7 @@ var AstGrepClient = class {
       return { valid: false, error: String(err) };
     } finally {
       try {
-        fs4.rmSync(tmpDir, { recursive: true, force: true });
+        fs5.rmSync(tmpDir, { recursive: true, force: true });
       } catch {
       }
     }
@@ -2580,21 +2852,21 @@ message: found
 };
 
 // dist/clients/lens-engine.js
-import * as path28 from "node:path";
+import * as path29 from "node:path";
 
 // dist/clients/project-diagnostics/scanner.js
-import * as fs6 from "node:fs";
-import * as os from "node:os";
-import * as path6 from "node:path";
+import * as fs7 from "node:fs";
+import * as os2 from "node:os";
+import * as path7 from "node:path";
 
 // dist/clients/project-diagnostics/cache.js
-import * as fs5 from "node:fs";
-import * as path5 from "node:path";
+import * as fs6 from "node:fs";
+import * as path6 from "node:path";
 var PROJECT_DIAGNOSTICS_CACHE_VERSION = 3;
 var SNAPSHOT_CACHE_FILE = "project-diagnostics.json";
 var DELTA_CACHE_FILE = "project-diagnostics-delta.json";
 function cachePath(cwd, fileName) {
-  return path5.join(getProjectDataDir(cwd), "cache", fileName);
+  return path6.join(getProjectDataDir(cwd), "cache", fileName);
 }
 function loadProjectDiagnosticsSnapshot(cwd) {
   return readJsonCache(cachePath(cwd, SNAPSHOT_CACHE_FILE), (parsed) => {
@@ -2610,7 +2882,7 @@ function loadProjectDiagnosticsSnapshot(cwd) {
 }
 function saveProjectDiagnosticsSnapshot(cwd, snapshot) {
   const filePath = cachePath(cwd, SNAPSHOT_CACHE_FILE);
-  fs5.mkdirSync(path5.dirname(filePath), { recursive: true });
+  fs6.mkdirSync(path6.dirname(filePath), { recursive: true });
   writeFileAtomic(filePath, JSON.stringify(snapshot, null, 2));
 }
 function loadProjectDiagnosticsDeltaReport(cwd) {
@@ -2627,7 +2899,7 @@ function loadProjectDiagnosticsDeltaReport(cwd) {
 }
 function writeProjectDiagnosticsDeltaReport(cwd, report) {
   const filePath = cachePath(cwd, DELTA_CACHE_FILE);
-  fs5.mkdirSync(path5.dirname(filePath), { recursive: true });
+  fs6.mkdirSync(path6.dirname(filePath), { recursive: true });
   writeFileAtomic(filePath, JSON.stringify(report, null, 2));
 }
 function reconcileProjectDiagnosticsSnapshot(snapshot) {
@@ -2642,7 +2914,7 @@ function reconcileProjectDiagnosticsSnapshot(snapshot) {
     let stale;
     let stat;
     try {
-      stat = fs5.statSync(filePath);
+      stat = fs6.statSync(filePath);
     } catch {
       stat = void 0;
     }
@@ -2651,7 +2923,7 @@ function reconcileProjectDiagnosticsSnapshot(snapshot) {
       stale = true;
       if (stat.size === fingerprint2.sizeBytes) {
         try {
-          stale = hashDiagnosticContent(fs5.readFileSync(filePath, "utf-8")) !== fingerprint2.contentHash;
+          stale = hashDiagnosticContent(fs6.readFileSync(filePath, "utf-8")) !== fingerprint2.contentHash;
         } catch {
           stale = true;
         }
@@ -2695,7 +2967,7 @@ function normalizeSemantic(diagnostic) {
 }
 function fromDispatchDiagnostic(diagnostic, runner) {
   return {
-    filePath: path6.resolve(diagnostic.filePath),
+    filePath: path7.resolve(diagnostic.filePath),
     line: diagnostic.line,
     column: diagnostic.column,
     severity: normalizeSeverity(diagnostic.severity),
@@ -2798,14 +3070,14 @@ async function scanFileMajorRules(cwd, files, signal) {
       }
       if (isTestFile(filePath))
         continue;
-      const ext = path6.extname(filePath);
+      const ext = path7.extname(filePath);
       const grammarId = TREE_SITTER_EXT_TO_LANG[ext];
       const langId = grammarId && hasTreeSitterRules(grammarId) ? grammarId : void 0;
       const factEligible = isJstsFactFile(filePath);
       let astGrepLang;
       if (sgModule && canHandle(filePath)) {
         try {
-          if (fs6.statSync(filePath).size <= AST_GREP_MAX_FILE_BYTES) {
+          if (fs7.statSync(filePath).size <= AST_GREP_MAX_FILE_BYTES) {
             astGrepLang = getLang(filePath, sgModule);
           }
         } catch {
@@ -2818,7 +3090,7 @@ async function scanFileMajorRules(cwd, files, signal) {
       let content;
       let contentBytes;
       try {
-        const buf = fs6.readFileSync(filePath);
+        const buf = fs7.readFileSync(filePath);
         contentBytes = buf.length;
         content = buf.toString("utf-8");
       } catch {
@@ -2877,7 +3149,7 @@ async function scanFileMajorRules(cwd, files, signal) {
       } finally {
         facts.dropFileFacts(filePath);
       }
-      await new Promise((resolve33) => setImmediate(resolve33));
+      await new Promise((resolve32) => setImmediate(resolve32));
     }
     if (wasmAborted) {
       astGrep.length = 0;
@@ -2928,9 +3200,9 @@ async function scanFileMajorRules(cwd, files, signal) {
   };
 }
 async function scanProjectDiagnostics(options) {
-  const cwd = path6.resolve(options.cwd);
+  const cwd = path7.resolve(options.cwd);
   const { signal } = options;
-  if (!options.files && isAtOrAboveHomeDir(realpathOrResolve(cwd), realpathOrResolve(options.homeDir ?? os.homedir()))) {
+  if (!options.files && isAtOrAboveHomeDir(realpathOrResolve(cwd), realpathOrResolve(options.homeDir ?? os2.homedir()))) {
     return {
       version: PROJECT_DIAGNOSTICS_CACHE_VERSION,
       cwd,
@@ -3014,95 +3286,46 @@ async function scanProjectDiagnostics(options) {
 }
 
 // dist/clients/mcp/review.js
-import { spawn } from "node:child_process";
-import { existsSync as existsSync4 } from "node:fs";
-import { join as join6 } from "node:path";
+import { existsSync as existsSync5 } from "node:fs";
+import { join as join7 } from "node:path";
 function resolveRebuildScript(serverFilePath) {
   return toPosix(serverFilePath).includes("/dist/") ? "build:dist" : "build";
 }
-function analyzeFileFresh(workerPath, file, cwd, options = {}, timeoutMs = 12e4) {
-  return new Promise((resolve33) => {
-    const args = [workerPath, `--file=${file}`, `--cwd=${cwd}`];
-    if (options.flags)
-      args.push(`--flags=${JSON.stringify(options.flags)}`);
-    let child;
-    try {
-      child = spawn(process.execPath, args, {
-        stdio: ["ignore", "pipe", "pipe"]
-      });
-    } catch (err) {
-      resolve33({
-        error: `failed to fork worker: ${err instanceof Error ? err.message : String(err)}`
-      });
-      return;
-    }
-    const stdout = createBoundedOutputSink();
-    const stderr = createBoundedOutputSink();
-    let settled = false;
-    const finish = (outcome) => {
-      if (settled)
-        return;
-      settled = true;
-      clearTimeout(timer);
-      resolve33(outcome);
-    };
-    const timer = setTimeout(() => {
-      child.kill();
-      finish({ error: `fresh analyze timed out after ${timeoutMs}ms` });
-    }, timeoutMs);
-    child.stdout.setEncoding("utf8");
-    child.stdout.on("data", (chunk) => {
-      if (settled)
-        return;
-      stdout.append(chunk);
-      if (!stdout.truncated)
-        return;
-      incrementDegradationCount({
-        kind: "spawn-output-cap-truncated",
-        subject: "mcp-fresh-analyze",
-        reason: `worker stdout reached the ${DEFAULT_MAX_OUTPUT_BYTES}-byte default cap after ${stdout.observedBytes} bytes; worker terminated`,
-        metadata: {
-          capBytes: DEFAULT_MAX_OUTPUT_BYTES,
-          capSource: "default",
-          observedBytes: stdout.observedBytes,
-          killed: true
-        }
-      });
-      try {
-        child.kill();
-      } catch {
-      }
-      finish({
-        error: `worker output exceeded ${DEFAULT_MAX_OUTPUT_BYTES} bytes`
-      });
-    });
-    child.stderr.setEncoding("utf8");
-    child.stderr.on("data", (chunk) => {
-      if (settled)
-        return;
-      stderr.append(chunk);
-    });
-    child.on("error", (err) => finish({ error: `failed to fork worker: ${err.message}` }));
-    child.on("close", (code) => {
-      if (code !== 0) {
-        finish({
-          error: `worker exited ${code}: ${stderr.text.trim() || "(no stderr)"}`
-        });
-        return;
-      }
-      try {
-        finish({ result: JSON.parse(stdout.text) });
-      } catch {
-        finish({
-          error: `worker produced invalid JSON (${stderr.text.trim() || stdout.text.slice(0, 200)})`
-        });
-      }
-    });
+async function analyzeFileFresh(workerPath, file, cwd, options = {}, timeoutMs = 12e4) {
+  const args = [workerPath, `--file=${file}`, `--cwd=${cwd}`];
+  if (options.flags)
+    args.push(`--flags=${JSON.stringify(options.flags)}`);
+  const run = await safeSpawnAsync(process.execPath, args, {
+    timeout: timeoutMs,
+    resourceLabel: "mcp-fresh-analyze",
+    ignoreAmbientSignal: true
   });
+  if (run.outputTruncated)
+    return {
+      error: `worker output exceeded ${DEFAULT_MAX_OUTPUT_BYTES} bytes`
+    };
+  if (run.failure === "timeout")
+    return { error: `fresh analyze timed out after ${timeoutMs}ms` };
+  if (run.failure === "spawn")
+    return {
+      error: `failed to fork worker: ${run.error?.message ?? "unknown error"}`
+    };
+  if (run.status !== 0) {
+    return {
+      error: `worker exited ${run.status}: ${run.stderr.trim() || "(no stderr)"}`
+    };
+  }
+  try {
+    return { result: JSON.parse(run.stdout) };
+  } catch {
+    return {
+      error: `worker produced invalid JSON (${run.stderr.trim() || run.stdout.slice(0, 200)})`
+    };
+  }
 }
 function canRebuildPiLens(repoRoot) {
   const inNodeModules = /(^|[\\/])node_modules([\\/]|$)/i.test(repoRoot);
-  return !inNodeModules && existsSync4(join6(repoRoot, "tsconfig.dist.json"));
+  return !inNodeModules && existsSync5(join7(repoRoot, "tsconfig.dist.json"));
 }
 var REBUILD_UNAVAILABLE_MESSAGE = "pilens_rebuild is unavailable in an installed pi-lens package. Rebuilding is only safe from a source checkout containing tsconfig.dist.json; reinstall or update pi-lens through your package manager instead.";
 async function runRebuild(repoRoot, script, timeoutMs = 3e5) {
@@ -3151,7 +3374,7 @@ function summarizeScan(diagnostics) {
 
 // dist/clients/mcp/session.js
 import * as crypto from "node:crypto";
-import * as fs17 from "node:fs";
+import * as fs18 from "node:fs";
 
 // dist/clients/bootstrap.js
 var residentClients = null;
@@ -3208,28 +3431,28 @@ async function buildBootstrapClients() {
     }
   }
   const [ruffClient, biomeClient, knipClient, todoScanner, jscpdClient, depChecker, testRunnerClient, complexityClient, goClient, govulncheckClient, gitleaksClient, trivyClient, opengrepClient, rustClient, agentBehaviorClient2, deadCodeClients] = await Promise.all([
-    load("ruff", async () => new (await import("../chunk-DNJJVKJZ.js")).RuffClient()),
-    load("biome", async () => new (await import("../chunk-F7BFIENK.js")).BiomeClient()),
-    load("knip", async () => new (await import("../chunk-KIQSNH3F.js")).KnipClient()),
-    load("todo", async () => new (await import("../chunk-7JMEPY6P.js")).TodoScanner()),
-    load("jscpd", async () => new (await import("../chunk-XRLZ75YY.js")).JscpdClient()),
-    load("dependency-checker", async () => new (await import("../chunk-UWBD3JMH.js")).DependencyChecker()),
-    load("test-runner", async () => new (await import("../chunk-7WAQ3K26.js")).TestRunnerClient()),
-    load("complexity", async () => new (await import("../chunk-AFSG6YUB.js")).ComplexityClient()),
+    load("ruff", async () => new (await import("../chunk-DBQ2AHU4.js")).RuffClient()),
+    load("biome", async () => new (await import("../chunk-I6GVJYWQ.js")).BiomeClient()),
+    load("knip", async () => new (await import("../chunk-ODYLXM3T.js")).KnipClient()),
+    load("todo", async () => new (await import("../chunk-MHIGRVHW.js")).TodoScanner()),
+    load("jscpd", async () => new (await import("../chunk-WUWMGS4Q.js")).JscpdClient()),
+    load("dependency-checker", async () => new (await import("../chunk-2I5N7PT7.js")).DependencyChecker()),
+    load("test-runner", async () => new (await import("../chunk-VSB5YH4O.js")).TestRunnerClient()),
+    load("complexity", async () => new (await import("../chunk-KHFLRIT7.js")).ComplexityClient()),
     // The process-wide singleton, NOT a fresh instance (#2455 fix round 4,
     // F2). `handleSessionStart` reads this object for its "Active tools"
     // line while `resetGoAvailability` re-arms the singleton's latch; a
     // second instance here meant the reset never reached the surface a
     // user actually sees.
-    load("go", async () => (await import("../chunk-TFSBHRL2.js")).goClient),
-    load("govulncheck", async () => new (await import("../chunk-3Z7Z3B7V.js")).GovulncheckClient()),
-    load("gitleaks", async () => new (await import("../chunk-4E4OCW3L.js")).GitleaksClient()),
-    load("trivy", async () => new (await import("../chunk-D3UQWOCB.js")).TrivyClient()),
-    load("opengrep", async () => new (await import("../chunk-SJ2SR432.js")).OpengrepClient()),
+    load("go", async () => (await import("../chunk-3K4PGYPL.js")).goClient),
+    load("govulncheck", async () => new (await import("../chunk-RNLUEXYE.js")).GovulncheckClient()),
+    load("gitleaks", async () => new (await import("../chunk-EBBOSJFR.js")).GitleaksClient()),
+    load("trivy", async () => new (await import("../chunk-MX557PIA.js")).TrivyClient()),
+    load("opengrep", async () => new (await import("../chunk-XP47AXHR.js")).OpengrepClient()),
     // The process-wide singleton, for the same reason as "go" above.
-    load("rust", async () => (await import("../chunk-L3Q72QGQ.js")).rustClient),
-    load("agent-behavior", async () => (await import("../chunk-ARTCVE6I.js")).agentBehaviorClient),
-    loadList("dead-code", async () => (await import("../chunk-GNK2IHVG.js")).getDeadCodeClients())
+    load("rust", async () => (await import("../chunk-ZO6N3LAO.js")).rustClient),
+    load("agent-behavior", async () => (await import("../chunk-HECCVVDY.js")).agentBehaviorClient),
+    loadList("dead-code", async () => (await import("../chunk-Z52HAY7R.js")).getDeadCodeClients())
   ]);
   if (failures.length > 0)
     await logBootstrapFailures(failures);
@@ -3315,7 +3538,7 @@ function resetAnalyzerBootstrapSessionState() {
 }
 
 // dist/clients/formatters-lazy.js
-var lazyFormatters = createLazyImport(() => import("../chunk-UARVPNAU.js"));
+var lazyFormatters = createLazyImport(() => import("../chunk-PQWCGIGR.js"));
 function warmFormatters() {
   return lazyFormatters.get();
 }
@@ -3334,14 +3557,14 @@ function resetFormatService() {
 
 // dist/clients/runtime-coordinator.js
 import { randomBytes } from "node:crypto";
-import * as fs8 from "node:fs";
-import * as path8 from "node:path";
+import * as fs9 from "node:fs";
+import * as path9 from "node:path";
 
 // dist/clients/project-changes.js
-import * as fs7 from "node:fs";
-import * as path7 from "node:path";
+import * as fs8 from "node:fs";
+import * as path8 from "node:path";
 function getProjectChangeLogPath(cwd) {
-  return path7.join(getProjectDataDir(cwd), "change-log.jsonl");
+  return path8.join(getProjectDataDir(cwd), "change-log.jsonl");
 }
 function parseChangeLine(line) {
   try {
@@ -3377,7 +3600,7 @@ function parseChangeLog(logPath, content) {
 function readProjectChanges(cwd) {
   const logPath = getProjectChangeLogPath(cwd);
   try {
-    return parseChangeLog(logPath, fs7.readFileSync(logPath, "utf-8"));
+    return parseChangeLog(logPath, fs8.readFileSync(logPath, "utf-8"));
   } catch {
     return [];
   }
@@ -3385,7 +3608,7 @@ function readProjectChanges(cwd) {
 async function readProjectChangesAsync(cwd) {
   const logPath = getProjectChangeLogPath(cwd);
   try {
-    return parseChangeLog(logPath, await fs7.promises.readFile(logPath, "utf-8"));
+    return parseChangeLog(logPath, await fs8.promises.readFile(logPath, "utf-8"));
   } catch {
     return [];
   }
@@ -3393,7 +3616,7 @@ async function readProjectChangesAsync(cwd) {
 var _sequenceFoldCountForTests = 0;
 function foldEntry(entry, fileSeqByPath) {
   _sequenceFoldCountForTests++;
-  const key = normalizeMapKey(path7.resolve(entry.filePath));
+  const key = normalizeMapKey(path8.resolve(entry.filePath));
   fileSeqByPath.set(key, Math.max(fileSeqByPath.get(key) ?? 0, entry.fileSeq));
 }
 function fullReplay(entries) {
@@ -3441,7 +3664,7 @@ async function readLatestProjectSequenceAsync(cwd, base) {
 function readChangeLogMaxSeq(logPath) {
   let fd;
   try {
-    fd = fs7.openSync(logPath, "r");
+    fd = fs8.openSync(logPath, "r");
   } catch (err) {
     if (err.code === "ENOENT")
       return 0;
@@ -3449,10 +3672,10 @@ function readChangeLogMaxSeq(logPath) {
   }
   try {
     const cursor = changeLogCursors.get(logPath) ?? { bytes: 0, maxSeq: 0 };
-    const size = fs7.fstatSync(fd).size;
+    const size = fs8.fstatSync(fd).size;
     if (size > cursor.bytes) {
       const tail = Buffer.alloc(size - cursor.bytes);
-      const read = fs7.readSync(fd, tail, 0, tail.length, cursor.bytes);
+      const read = fs8.readSync(fd, tail, 0, tail.length, cursor.bytes);
       const complete = tail.subarray(0, read).lastIndexOf(10) + 1;
       for (const line of tail.subarray(0, complete).toString("utf-8").split("\n")) {
         const entry = line.trim() ? parseChangeLine(line) : void 0;
@@ -3464,7 +3687,7 @@ function readChangeLogMaxSeq(logPath) {
     changeLogCursors.set(logPath, cursor);
     return cursor.maxSeq;
   } finally {
-    fs7.closeSync(fd);
+    fs8.closeSync(fd);
   }
 }
 var CHANGE_LOG_LOCK = { staleMs: 5e3, waitMs: 500 };
@@ -3473,14 +3696,14 @@ function appendProjectChangeAllocated(cwd, build) {
 }
 function appendProjectChangesAllocated(cwd, buildAll) {
   const logPath = getProjectChangeLogPath(cwd);
-  fs7.mkdirSync(path7.dirname(logPath), { recursive: true });
+  fs8.mkdirSync(path8.dirname(logPath), { recursive: true });
   readChangeLogMaxSeq(logPath);
   const append = (locked) => {
     const entries = buildAll(readChangeLogMaxSeq(logPath));
     if (entries.length === 0)
       return;
     const payload = entries.map((entry) => JSON.stringify(locked ? entry : { ...entry, unlocked: true })).join("\n");
-    fs7.appendFileSync(logPath, `${payload}
+    fs8.appendFileSync(logPath, `${payload}
 `, "utf-8");
   };
   const result = withGenerationLockSync(`${logPath}.locks`, CHANGE_LOG_LOCK, () => append(true));
@@ -3610,7 +3833,7 @@ function recordViewIncomplete(cwd, cause) {
   const why = `the change log reached seq ${cause.logMaxSeq} while this runtime was at ${cause.ownSeq} (${cause.ownSeq === 0 ? "a sibling process, or a timed-out session_start read that seeded 0; see snapshot-sequence-read-timeout" : "a sibling process logged above it"})`;
   recordDegradationOnce({
     kind: "snapshot-view-incomplete",
-    subject: path8.resolve(cwd),
+    subject: path9.resolve(cwd),
     reason: `snapshots are stamped incomplete (never fresh) until the next seed from the change log: ${why}`
   });
 }
@@ -3623,11 +3846,13 @@ var MAX_RESOLVED_BLOCKER_FILES = 10;
 var MAX_OWED_ANCHORS = 16;
 var TOOL_CALL_ATTRIBUTION_CAPACITY = 256;
 var TOOL_CALL_ATTRIBUTION_TTL_MS = 5 * 6e4;
-var BLOCKER_FULL_DELIVERY_CAP = 3;
-function narrowedRecord(existing, kept) {
+function narrowedRecord(existing, kept, root) {
   return {
     ...existing,
-    summary: formatDiagnostics(kept, "blocking").trim(),
+    summary: formatDiagnostics(kept, "blocking", void 0, {
+      editedFile: existing.filePath,
+      root
+    }).trim(),
     diagnostics: kept,
     sources: inlineBlockerSources(kept),
     lines: inlineBlockerLines(kept, existing.filePath)
@@ -3949,12 +4174,12 @@ var RuntimeCoordinator = class {
    * the map is already what the policy just decided.
    */
   applyInlineBlockerPolicyVerdicts(suppressedFilePaths, of) {
-    const suppressed = new Set(suppressedFilePaths.map((filePath) => path8.resolve(filePath)));
+    const suppressed = new Set(suppressedFilePaths.map((filePath) => path9.resolve(filePath)));
     let changed = 0;
     for (const [key, entry] of this._pendingInlineBlockers.entries()) {
       if (of && !this.ownedBy(entry, of.sessionId))
         continue;
-      const policySuppressed = suppressed.has(path8.resolve(entry.filePath));
+      const policySuppressed = suppressed.has(path9.resolve(entry.filePath));
       if ((entry.policySuppressed ?? false) === policySuppressed)
         continue;
       this._pendingInlineBlockers.set(key, { ...entry, policySuppressed });
@@ -4131,7 +4356,7 @@ var RuntimeCoordinator = class {
             sessionId: this.turnSession(args.sessionId),
             turnIndex: this.turnIndex,
             source: args.source,
-            filePath: path8.resolve(args.filePath),
+            filePath: path9.resolve(args.filePath),
             fileSeq: logged.fileSeq,
             changedRange: args.changedRange
           };
@@ -4179,7 +4404,7 @@ var RuntimeCoordinator = class {
             sessionId: this.telemetrySessionId,
             turnIndex: this.turnIndex,
             source: args.source,
-            filePath: path8.resolve(paths[index]),
+            filePath: path9.resolve(paths[index]),
             fileSeq: bump.fileSeq
           }));
         });
@@ -4362,7 +4587,7 @@ var RuntimeCoordinator = class {
     this._fileSeq.clear();
     this._fileLastProjectSeq.clear();
     for (const [filePath, seq] of fileSeqByPath ?? []) {
-      this._fileSeq.set(normalizeMapKey(path8.resolve(filePath)), Math.max(0, seq));
+      this._fileSeq.set(normalizeMapKey(path9.resolve(filePath)), Math.max(0, seq));
     }
   }
   /**
@@ -4380,14 +4605,14 @@ var RuntimeCoordinator = class {
     this._projectSeq = Math.max(this._projectSeq, Math.floor(projectSeq));
     this._viewLogEntries = Math.max(this._viewLogEntries, logEntries);
     for (const [filePath, seq] of fileSeqByPath) {
-      const key = normalizeMapKey(path8.resolve(filePath));
+      const key = normalizeMapKey(path9.resolve(filePath));
       this._fileSeq.set(key, Math.max(this._fileSeq.get(key) ?? 0, seq));
     }
     if (projectSeq >= this._viewMissingThrough)
       this._viewMissingThrough = 0;
   }
   bumpFileSeq(filePath, logMaxSeq = 0) {
-    const key = normalizeMapKey(path8.resolve(filePath));
+    const key = normalizeMapKey(path9.resolve(filePath));
     if (logMaxSeq > this._projectSeq) {
       this._projectSeq = logMaxSeq;
       this._viewMissingThrough = Math.max(this._viewMissingThrough, logMaxSeq);
@@ -4414,7 +4639,7 @@ var RuntimeCoordinator = class {
     return changed;
   }
   getFileSeq(filePath) {
-    return this._fileSeq.get(normalizeMapKey(path8.resolve(filePath))) ?? 0;
+    return this._fileSeq.get(normalizeMapKey(path9.resolve(filePath))) ?? 0;
   }
   getFileSeqEntries() {
     return [...this._fileSeq.entries()];
@@ -4450,7 +4675,7 @@ var RuntimeCoordinator = class {
     return this._startupScansInFlight.has(name);
   }
   formatPipelineCrashNotice(filePath, err) {
-    const key = path8.resolve(filePath);
+    const key = path9.resolve(filePath);
     const count = (this._pipelineCrashCounts.get(key) ?? 0) + 1;
     this._pipelineCrashCounts.set(key, count);
     const message = err instanceof Error ? err.message : String(err);
@@ -4460,7 +4685,7 @@ var RuntimeCoordinator = class {
       return "";
     return [
       "\u26A0\uFE0F pi-lens pipeline crashed while analyzing this write.",
-      `File: ${path8.basename(filePath)} | crash count this session: ${count}`,
+      `File: ${path9.basename(filePath)} | crash count this session: ${count}`,
       `Error: ${shortMessage}`,
       "Recovery: LSP service was reset. If this repeats, rerun with --no-lsp and report the file + stack."
     ].join("\n");
@@ -4557,8 +4782,8 @@ var RuntimeCoordinator = class {
         });
         return entry;
       });
-      const timeout = new Promise((resolve33) => {
-        setTimeout(resolve33, maxWaitMs).unref?.();
+      const timeout = new Promise((resolve32) => {
+        setTimeout(resolve32, maxWaitMs).unref?.();
       });
       await Promise.race([
         Promise.allSettled(tracked.map((t) => t.promise)),
@@ -4700,7 +4925,10 @@ var RuntimeCoordinator = class {
         } : {},
         ...this.recordSession(sessionId)
       },
-      summary: formatDiagnostics(diagnostics, "blocking").trim(),
+      summary: formatDiagnostics(diagnostics, "blocking", void 0, {
+        editedFile: filePath,
+        root: this.projectRoot || void 0
+      }).trim(),
       diagnostics,
       // The same two derivations the pipeline's writer uses: `lines` keeps only
       // this file's own rows, `sources` pins an untagged finding as "unknown".
@@ -4799,7 +5027,7 @@ var RuntimeCoordinator = class {
       this._pendingInlineBlockers.delete(key);
       return retired.length;
     }
-    this._pendingInlineBlockers.set(key, narrowedRecord(existing, kept));
+    this._pendingInlineBlockers.set(key, narrowedRecord(existing, kept, this.projectRoot || void 0));
     return retired.length;
   }
   /**
@@ -5054,15 +5282,16 @@ var RuntimeCoordinator = class {
     return next;
   }
   /**
-   * #5532: whether this live blocker has had its full section delivered
-   * `BLOCKER_FULL_DELIVERY_CAP` times, so the next delivery renders the one-line
-   * pointer instead. A peek: the delivery that renders it commits through
-   * {@link recordBlockerDelivery} once the message is known to reach the model.
-   * The count is this record's own, so another blocker joining, leaving or
-   * being fixed never moves it.
+   * #5532: how many times this live blocker's full section has reached the
+   * model. A peek: the delivery gate (`admitBlockerReplay`, surface
+   * `turn-end-replay`) decides from it whether the next delivery collapses to
+   * the one-line pointer, and the delivery that renders it commits through
+   * {@link recordBlockerDelivery} once the message is known to reach the
+   * model. The count is this record's own, so another blocker joining,
+   * leaving or being fixed never moves it.
    */
-  blockerFullDeliveryCapped(filePath) {
-    return (this._pendingInlineBlockers.get(filePath)?.fullDeliveryCount ?? 0) >= BLOCKER_FULL_DELIVERY_CAP;
+  peekBlockerFullDeliveryCount(filePath) {
+    return this._pendingInlineBlockers.get(filePath)?.fullDeliveryCount ?? 0;
   }
   /**
    * #5532: a delivery that reached the model rendered this blocker `shown`. A
@@ -5204,7 +5433,7 @@ var RuntimeCoordinator = class {
       this._pendingInlineBlockers.delete(key);
       return true;
     }
-    this._pendingInlineBlockers.set(key, narrowedRecord(existing, kept));
+    this._pendingInlineBlockers.set(key, narrowedRecord(existing, kept, this.projectRoot || void 0));
     return true;
   }
   /**
@@ -5269,7 +5498,7 @@ var RuntimeCoordinator = class {
           this.noteResolvedBlockerFile(existing, void 0, true);
         this._pendingInlineBlockers.delete(key);
       } else {
-        this._pendingInlineBlockers.set(key, narrowedRecord(existing, kept));
+        this._pendingInlineBlockers.set(key, narrowedRecord(existing, kept, this.projectRoot || void 0));
       }
     }
     return changed;
@@ -5291,7 +5520,7 @@ var RuntimeCoordinator = class {
    * to retire.
    */
   retireForeignRowsOfMissingFiles(of) {
-    return this.retireForeignRows("cited-file-missing", (row) => path8.isAbsolute(row.filePath) && !fs8.existsSync(row.filePath), void 0, of);
+    return this.retireForeignRows("cited-file-missing", (row) => path9.isAbsolute(row.filePath) && !fs9.existsSync(row.filePath), void 0, of);
   }
   /**
    * #3218 criterion 2: a retirement no turn_end has delivered yet. The
@@ -5336,7 +5565,7 @@ var RuntimeCoordinator = class {
   reconcileInlineBlockers() {
     const survivors = [];
     for (const [displayPath, value] of this._pendingInlineBlockers.entries()) {
-      if (fs8.existsSync(displayPath))
+      if (fs9.existsSync(displayPath))
         survivors.push([displayPath, value]);
     }
     if (survivors.length !== this._pendingInlineBlockers.size) {
@@ -5791,7 +6020,7 @@ var RuntimeCoordinator = class {
     this.requeueDeferredFormatFiles(records2, capFormatFailures);
   }
   shouldWarmLspOnRead(filePath, maxAgeMs = 12e4) {
-    const state = this._lspReadWarmState.get(path8.resolve(filePath));
+    const state = this._lspReadWarmState.get(path9.resolve(filePath));
     if (!state)
       return true;
     if (state.status === "warming")
@@ -5799,26 +6028,26 @@ var RuntimeCoordinator = class {
     return Date.now() - state.ts > maxAgeMs;
   }
   markLspReadWarmStarted(filePath) {
-    this._lspReadWarmState.set(path8.resolve(filePath), {
+    this._lspReadWarmState.set(path9.resolve(filePath), {
       status: "warming",
       ts: Date.now()
     });
   }
   markLspReadWarmCompleted(filePath) {
-    this._lspReadWarmState.set(path8.resolve(filePath), {
+    this._lspReadWarmState.set(path9.resolve(filePath), {
       status: "ready",
       ts: Date.now()
     });
   }
   clearLspReadWarmState(filePath) {
-    this._lspReadWarmState.delete(path8.resolve(filePath));
+    this._lspReadWarmState.delete(path9.resolve(filePath));
   }
 };
 
 // dist/clients/runtime-session.js
 import * as nodeFs from "node:fs";
-import * as os2 from "node:os";
-import * as path13 from "node:path";
+import * as os3 from "node:os";
+import * as path14 from "node:path";
 
 // dist/clients/message-end-attribution.js
 var lastStableSessionId;
@@ -5831,11 +6060,11 @@ function rotateMessageEndAttribution() {
 }
 
 // dist/clients/dead-code-logger.js
-import * as path9 from "node:path";
+import * as path10 from "node:path";
 var LOG_DIR = getGlobalPiLensLogDir();
-var LOG_FILE = path9.join(LOG_DIR, "dead-code.log");
-var LOG_BACKUP_FILE = path9.join(LOG_DIR, "dead-code.log.1");
-var MAX_LOG_BYTES = Math.max(128 * 1024, Number.parseInt(process.env.PI_LENS_DEAD_CODE_LOG_MAX_BYTES ?? "1048576", 10) || 1048576);
+var LOG_FILE = path10.join(LOG_DIR, "dead-code.log");
+var LOG_BACKUP_FILE = path10.join(LOG_DIR, "dead-code.log.1");
+var MAX_LOG_BYTES = Math.max(128 * 1024, getLogLimit("deadCodeMaxBytes"));
 var writer = createNdjsonLogger({
   filePath: LOG_FILE,
   maxBytes: MAX_LOG_BYTES,
@@ -5853,8 +6082,8 @@ function isPrintMode(argv = process.argv) {
 }
 
 // dist/clients/rules-scanner.js
-import * as fs9 from "node:fs";
-import * as path10 from "node:path";
+import * as fs10 from "node:fs";
+import * as path11 from "node:path";
 var RULE_DIRS = [
   { dir: ".claude/rules", source: ".claude/rules" },
   { dir: ".agents/rules", source: ".agents/rules" }
@@ -5870,22 +6099,22 @@ function findMarkdownFiles(dir, baseDir, depth = 0, collected = { count: 0 }) {
   const results = [];
   if (depth > RULES_SCAN_MAX_DEPTH)
     return results;
-  if (!fs9.existsSync(dir))
+  if (!fs10.existsSync(dir))
     return results;
-  const entries = fs9.readdirSync(dir, { withFileTypes: true });
+  const entries = fs10.readdirSync(dir, { withFileTypes: true });
   for (const entry of entries) {
     if (collected.count >= RULES_SCAN_MAX_FILES)
       break;
-    const fullPath = path10.join(dir, entry.name);
+    const fullPath = path11.join(dir, entry.name);
     if (entry.isDirectory()) {
       results.push(...findMarkdownFiles(fullPath, baseDir, depth + 1, collected));
     } else if (entry.isFile() && entry.name.endsWith(".md")) {
       collected.count += 1;
       results.push({
-        source: path10.relative(baseDir, dir) || path10.basename(baseDir),
+        source: path11.relative(baseDir, dir) || path11.basename(baseDir),
         name: entry.name,
         filePath: fullPath,
-        relativePath: toPosix(path10.relative(baseDir, fullPath))
+        relativePath: toPosix(path11.relative(baseDir, fullPath))
       });
     }
   }
@@ -5894,9 +6123,9 @@ function findMarkdownFiles(dir, baseDir, depth = 0, collected = { count: 0 }) {
 function scanProjectRules(cwd) {
   const rules = [];
   for (const { dir, source } of RULE_DIRS) {
-    const dirPath = path10.join(cwd, dir);
-    if (fs9.existsSync(dirPath)) {
-      const found = findMarkdownFiles(dirPath, path10.join(cwd, dir));
+    const dirPath = path11.join(cwd, dir);
+    if (fs10.existsSync(dirPath)) {
+      const found = findMarkdownFiles(dirPath, path11.join(cwd, dir));
       for (const rule of found) {
         rules.push({
           source,
@@ -5908,8 +6137,8 @@ function scanProjectRules(cwd) {
     }
   }
   for (const { file, source } of RULE_FILES) {
-    const filePath = path10.join(cwd, file);
-    if (fs9.existsSync(filePath)) {
+    const filePath = path11.join(cwd, file);
+    if (fs10.existsSync(filePath)) {
       rules.push({
         source,
         name: file,
@@ -5925,8 +6154,8 @@ function scanProjectRules(cwd) {
 }
 
 // dist/clients/smells-rollup.js
-import * as fs10 from "node:fs";
-import * as path11 from "node:path";
+import * as fs11 from "node:fs";
+import * as path12 from "node:path";
 var SMELLS_TAIL_BYTES_PER_FILE = 64 * 1024;
 var SMELLS_ROLLING_WINDOW_MS = 24 * 60 * 6e4;
 var SMELLS_THRESHOLDS = {
@@ -5941,18 +6170,18 @@ var SMELL_KEYS = ["staleCtxEmitFailed", "opengrepRespawn"];
 function tailReadText(filePath, maxBytes) {
   let fd;
   try {
-    fd = fs10.openSync(filePath, "r");
+    fd = fs11.openSync(filePath, "r");
   } catch {
     return "";
   }
   try {
-    const size = fs10.fstatSync(fd).size;
+    const size = fs11.fstatSync(fd).size;
     const readBytes2 = Math.min(size, maxBytes);
     if (readBytes2 <= 0)
       return "";
     const start = size - readBytes2;
     const buf = Buffer.alloc(readBytes2);
-    fs10.readSync(fd, buf, 0, readBytes2, start);
+    fs11.readSync(fd, buf, 0, readBytes2, start);
     const text = buf.toString("utf8");
     if (start <= 0)
       return text;
@@ -5962,7 +6191,7 @@ function tailReadText(filePath, maxBytes) {
     return "";
   } finally {
     try {
-      fs10.closeSync(fd);
+      fs11.closeSync(fd);
     } catch {
     }
   }
@@ -5999,8 +6228,8 @@ function isOpengrepRespawn(entry) {
 }
 function countRecentSmells(root = getGlobalPiLensLogDir(), sessionStartMs) {
   const sinceMs = sessionStartMs ?? Date.now() - SMELLS_ROLLING_WINDOW_MS;
-  const busTail = tailReadText(path11.join(root, "bus-events.log"), SMELLS_TAIL_BYTES_PER_FILE);
-  const latencyTail = tailReadText(path11.join(root, "latency.log"), SMELLS_TAIL_BYTES_PER_FILE);
+  const busTail = tailReadText(path12.join(root, "bus-events.log"), SMELLS_TAIL_BYTES_PER_FILE);
+  const latencyTail = tailReadText(path12.join(root, "latency.log"), SMELLS_TAIL_BYTES_PER_FILE);
   return {
     staleCtxEmitFailed: countMatchingLines(busTail, isStaleCtxEmitFailed, sinceMs),
     opengrepRespawn: countMatchingLines(latencyTail, isOpengrepRespawn, sinceMs)
@@ -6097,10 +6326,10 @@ function emitSituationalDeadWeight() {
 }
 
 // dist/clients/deferred-test-targets.js
-import * as path12 from "node:path";
+import * as path13 from "node:path";
 var TEST_RUNNER_MAX_PERSISTED_TARGETS = 64;
 function deferralEntryKey(entry) {
-  return `${entry.sessionId ?? ""}\0${normalizeMapKey(path12.resolve(entry.testFile))}`;
+  return `${entry.sessionId ?? ""}\0${normalizeMapKey(path13.resolve(entry.testFile))}`;
 }
 function mergeDeferredTargets(existing, incoming) {
   const byKey = /* @__PURE__ */ new Map();
@@ -6190,9 +6419,9 @@ function logHostReadyDelay(deps, cwd) {
   });
 }
 function resolveSnapshotRoot(cwd) {
-  const resolvedCwd = path13.resolve(cwd);
+  const resolvedCwd = path14.resolve(cwd);
   const nearest = findNearestProjectRoot(resolvedCwd);
-  if (!nearest || isAtOrAboveHomeDir(realpathOrResolve(nearest), realpathOrResolve(os2.homedir()))) {
+  if (!nearest || isAtOrAboveHomeDir(realpathOrResolve(nearest), realpathOrResolve(os3.homedir()))) {
     return resolvedCwd;
   }
   return nearest;
@@ -6442,7 +6671,7 @@ async function igniteWarmFiles(cwd, warmFiles, runtime, sessionGeneration, dbg) 
     for (const relPath of warmFiles) {
       if (!runtime.isCurrentSession(sessionGeneration))
         return;
-      const filePath = path13.isAbsolute(relPath) ? relPath : path13.resolve(cwd, relPath);
+      const filePath = path14.isAbsolute(relPath) ? relPath : path14.resolve(cwd, relPath);
       if (!nodeFs.existsSync(filePath)) {
         dbg(`session_start lsp-warm: not found: ${relPath}`);
         errors++;
@@ -6473,8 +6702,8 @@ async function igniteDominantLanguageWarm(cwd, runtime, sessionGeneration, dbg) 
     if (!runtime.isCurrentSession(sessionGeneration))
       return;
     const lspService = (await loadLspService()).getLSPService();
-    const { collectSourceFilesAsync } = await import("../chunk-WH6O4IFD.js");
-    const { CODE_KINDS, detectFileKind: detectFileKind2 } = await import("../chunk-KXKM2DFP.js");
+    const { collectSourceFilesAsync } = await import("../chunk-FDWCU6DJ.js");
+    const { CODE_KINDS, detectFileKind: detectFileKind2 } = await import("../chunk-Z7KDJQUE.js");
     const files = await collectSourceFilesAsync(cwd, {
       inspectGeneratedHeaders: false
     });
@@ -6508,7 +6737,7 @@ async function igniteDominantLanguageWarm(cwd, runtime, sessionGeneration, dbg) 
         clientScope: "primary",
         maxClientWaitMs: 2e3
       });
-      dbg(`session_start lsp-warm: dominant=${kind} via ${path13.basename(sample)}`);
+      dbg(`session_start lsp-warm: dominant=${kind} via ${path14.basename(sample)}`);
       return;
     }
     dbg("session_start lsp-warm: no dominant-language LSP file found to warm");
@@ -6518,6 +6747,10 @@ async function igniteDominantLanguageWarm(cwd, runtime, sessionGeneration, dbg) 
 }
 function firePreinstallDefaults(ensureTool, dbg, startupDefaults) {
   for (const tool of startupDefaults) {
+    if (!shouldAutoInstallTool(tool)) {
+      dbg(`session_start preinstall ${tool}: skipped (installer entry does not opt in)`);
+      continue;
+    }
     const startedAt = Date.now();
     dbg(`session_start preinstall ${tool}: start`);
     ensureTool(tool).then((toolPath) => {
@@ -6548,7 +6781,7 @@ function scheduleManagedToolRefresh(dbg, rulePack) {
     managedToolRefreshTimer = void 0;
     void (async () => {
       try {
-        const refresh = await import("../chunk-HKRESBMC.js");
+        const refresh = await import("../chunk-SXXO5BVJ.js");
         const outcome = await refresh.runManagedToolRefresh(void 0, {
           rulePack
         });
@@ -6568,7 +6801,7 @@ function scheduleManagedToolRefresh(dbg, rulePack) {
   managedToolRefreshTimer = timer;
 }
 async function probePrettierInstall(ensureTool, dbg, analysisRoot) {
-  const pkgPath = path13.join(analysisRoot, "package.json");
+  const pkgPath = path14.join(analysisRoot, "package.json");
   try {
     const raw = await nodeFs.promises.readFile(pkgPath, "utf-8");
     const pkg = JSON.parse(raw);
@@ -6598,7 +6831,7 @@ function scanOneTodoFile(scanner, filePath, items) {
 async function collectTodoBaselineItems(scanner, analysisRoot, stillCurrent) {
   const items = [];
   try {
-    const { getSourceFilesAsync } = await import("../chunk-YV7XVYSJ.js");
+    const { getSourceFilesAsync } = await import("../chunk-EK6CTKHB.js");
     const files = await getSourceFilesAsync(analysisRoot, true);
     if (!stillCurrent())
       return items;
@@ -6627,7 +6860,7 @@ async function buildOrRefreshWordIndex(args) {
   const snapshot = loadProjectSnapshot(snapshotRoot);
   const snapshotLoadMs = Date.now() - snapshotLoadStartMs;
   if (snapshot?.wordIndex) {
-    const { deserializeWordIndex, refreshWordIndexIncrementally, countWordIndexPostingEntries: countWordIndexPostingEntries2, estimateWordIndexResidentBytes: estimateWordIndexResidentBytes2, notifyWordIndexPublished: notifyWordIndexPublished2 } = await import("../chunk-BJGWP4UX.js");
+    const { deserializeWordIndex, refreshWordIndexIncrementally, countWordIndexPostingEntries: countWordIndexPostingEntries2, estimateWordIndexResidentBytes: estimateWordIndexResidentBytes2, notifyWordIndexPublished: notifyWordIndexPublished2 } = await import("../chunk-2URCHS33.js");
     const deserializeStartMs = Date.now();
     const index = deserializeWordIndex(snapshot.wordIndex);
     const deserializeMs = Date.now() - deserializeStartMs;
@@ -6700,7 +6933,7 @@ async function buildOrRefreshWordIndex(args) {
       }
     }
   }
-  const { buildWordIndexAsync, collectWordIndexDocs, countWordIndexPostingEntries, estimateWordIndexResidentBytes, notifyWordIndexPublished } = await import("../chunk-BJGWP4UX.js");
+  const { buildWordIndexAsync, collectWordIndexDocs, countWordIndexPostingEntries, estimateWordIndexResidentBytes, notifyWordIndexPublished } = await import("../chunk-2URCHS33.js");
   const docs = await collectWordIndexDocs(analysisRoot, () => runtime.isCurrentSession(sessionGeneration), rebuildPreflightFiles);
   if (!runtime.isCurrentSession(sessionGeneration))
     return;
@@ -6785,7 +7018,7 @@ function scheduleStartupScansWithClients(deps, runtime, sessionGeneration, analy
     const delay = STARTUP_TASK_DEFER_MS[name] ?? 0;
     dbg(`session_start task ${name}: scheduled deferMs=${delay}`);
     runtime.markStartupScanInFlight(name, sessionGeneration);
-    const completion = new Promise((resolve33) => {
+    const completion = new Promise((resolve32) => {
       const fire = () => {
         const startedAt = Date.now();
         dbg(`session_start task ${name}: start queuedMs=${startedAt - queuedAt}`);
@@ -6797,7 +7030,7 @@ function scheduleStartupScansWithClients(deps, runtime, sessionGeneration, analy
         }).finally(() => {
           runtime.clearStartupScanInFlight(name, sessionGeneration);
           dbg(`session_start task ${name}: end`);
-          resolve33();
+          resolve32();
         });
       };
       if (delay > 0) {
@@ -6873,7 +7106,7 @@ function scheduleStartupScansWithClients(deps, runtime, sessionGeneration, analy
     if (await jscpdClient.ensureAvailable()) {
       if (!runtime.isCurrentSession(sessionGeneration))
         return;
-      const isTsProject = nodeFs.existsSync(path13.join(analysisRoot, "tsconfig.json"));
+      const isTsProject = nodeFs.existsSync(path14.join(analysisRoot, "tsconfig.json"));
       const scannerKey = isTsProject ? "jscpd-ts" : "jscpd";
       const cached = cacheManager2.readCache(scannerKey, analysisRoot);
       if (cached) {
@@ -7079,9 +7312,9 @@ function scheduleStartupScansWithClients(deps, runtime, sessionGeneration, analy
   });
   let callGraphIdentity;
   const callGraphTask = runTask("call-graph", async () => {
-    const { FactStore: FactStore2 } = await import("../chunk-MKQFSW2Q.js");
-    const { buildOrUpdateGraph, extractSymbolsAndRefsFromGraph, getReviewGraphCacheIdentity } = await import("../chunk-2XALJI2K.js");
-    const { buildCallGraph, saveCallGraph, loadCallGraph: loadCallGraph2 } = await import("../chunk-HERQPNY6.js");
+    const { FactStore: FactStore2 } = await import("../chunk-ILGDUS5N.js");
+    const { buildOrUpdateGraph, extractSymbolsAndRefsFromGraph, getReviewGraphCacheIdentity } = await import("../chunk-6NFCDN36.js");
+    const { buildCallGraph, saveCallGraph, loadCallGraph: loadCallGraph2 } = await import("../chunk-IRNCXPZD.js");
     if (!runtime.isCurrentSession(sessionGeneration))
       return;
     const startMs = Date.now();
@@ -7122,7 +7355,7 @@ function scheduleStartupScansWithClients(deps, runtime, sessionGeneration, analy
       return;
     if (!runtime.callGraph)
       return;
-    const { buildCodebaseModel, saveCodebaseModel, DEFAULT_CODEBASE_MODEL_TOKEN_BUDGET } = await import("../chunk-GFCPPCNR.js");
+    const { buildCodebaseModel, saveCodebaseModel, DEFAULT_CODEBASE_MODEL_TOKEN_BUDGET } = await import("../chunk-U6ZORZTH.js");
     if (!callGraphIdentity)
       return;
     const model = buildCodebaseModel(runtime.callGraph, analysisRoot, DEFAULT_CODEBASE_MODEL_TOKEN_BUDGET, callGraphIdentity);
@@ -7200,6 +7433,7 @@ function resetSessionScopedState(cwd, sessionStartMs = Date.now()) {
   primePersistedMutationAttribution(cwd);
   resetPendingAuxiliaryCoverage();
   resetDeferredDispositions();
+  resetBlockerReplayState();
   resetSafeSpawnWindowsCommandCache();
   resetDispatchAvailabilityState();
   resetObservedRunnerLatency();
@@ -7211,7 +7445,6 @@ function resetSessionScopedState(cwd, sessionStartMs = Date.now()) {
   resetRustAvailability();
   resetPsScriptAnalyzerAvailability();
   resetInstallRetryLatches();
-  resetLazyInstallAttempts();
   resetDirectLspCommandAvailability();
   resetLSPCaseSensitivityState();
   resetResolvedPathCache();
@@ -7331,8 +7564,8 @@ async function handleSessionStart(deps) {
         try {
           warmupDbg("warmup: starting background warmup");
           const scanContextStartedAt = Date.now();
-          const startupScanModule = await import("../chunk-CDAJQBKJ.js");
-          const languageProfileModule = await import("../chunk-OHTHVILU.js");
+          const startupScanModule = await import("../chunk-2O67M542.js");
+          const languageProfileModule = await import("../chunk-P3DKATJM.js");
           const warmupSnapshotRoot = resolveSnapshotRoot(warmupCwd);
           const cachedSnapshot = loadProjectSnapshot(warmupSnapshotRoot);
           warmupOwnSnapshotRead = cachedSnapshot ? {
@@ -7344,7 +7577,7 @@ async function handleSessionStart(deps) {
           const cachedVerdict = cachedSnapshot?.startupScan;
           let scan;
           if (cachedVerdict && startupScanModule.isStartupScanVerdictFresh(cachedVerdict)) {
-            scan = { ...cachedVerdict, cwd: path13.resolve(warmupCwd) };
+            scan = { ...cachedVerdict, cwd: path14.resolve(warmupCwd) };
             warmupDbg(`warmup: scan-context reused from cache (canWarm=${scan.canWarmCaches}${scan.reason ? `, reason=${scan.reason}` : ""})`);
           } else {
             scan = await startupScanModule.resolveStartupScanContextAsync(warmupCwd);
@@ -7487,27 +7720,37 @@ async function handleSessionStart(deps) {
   });
   const cleanupCwd = ctxCwd ?? process.cwd();
   setImmediate(() => {
-    const logCleanupStartedAt = Date.now();
-    try {
-      const logCleanup = runLogCleanup(dbg);
-      logLatency({
-        type: "phase",
-        phase: "session_start_log_cleanup",
-        filePath: cleanupCwd,
-        startedAt: new Date(logCleanupStartedAt).toISOString(),
-        durationMs: Date.now() - logCleanupStartedAt,
-        metadata: {
-          mode: startupMode,
-          reason: deps.sessionReason,
-          deferred: true
+    void (async () => {
+      const logCleanupStartedAt = Date.now();
+      try {
+        const logCleanup = await runLogCleanup(dbg, {
+          cwd: cleanupCwd,
+          // The same id the turn-end arm persists session state under
+          // (index.ts's persistScope call), so the sweep exempts the
+          // file a live session saves into.
+          currentSessionId: deps.runtime.telemetrySessionId
+        });
+        logLatency({
+          type: "phase",
+          phase: "session_start_log_cleanup",
+          filePath: cleanupCwd,
+          startedAt: new Date(logCleanupStartedAt).toISOString(),
+          durationMs: Date.now() - logCleanupStartedAt,
+          metadata: {
+            mode: startupMode,
+            reason: deps.sessionReason,
+            deferred: true
+          }
+        });
+        if (logCleanup.invalid.length > 0) {
+          notify(`\u{1F9F9} ${logCleanup.report}`, "warning");
+        } else if (logCleanup.cleaned > 0 || logCleanup.rotated > 0) {
+          notify(`\u{1F9F9} ${logCleanup.report}`, "info");
         }
-      });
-      if (logCleanup.cleaned > 0 || logCleanup.rotated > 0) {
-        notify(`\u{1F9F9} ${logCleanup.report}`, "info");
+      } catch (err) {
+        dbg(`session_start: deferred log cleanup failed: ${err}`);
       }
-    } catch (err) {
-      dbg(`session_start: deferred log cleanup failed: ${err}`);
-    }
+    })();
   });
   dbg(`session_start startup mode: ${startupMode}`);
   if (deps.keepSharedLsp) {
@@ -7521,7 +7764,7 @@ async function handleSessionStart(deps) {
   const cwd = ctxCwd ?? process.cwd();
   const projectDataDir = getProjectDataDir(cwd);
   for (const migration of drainProjectDataDirMigrations()) {
-    const targetName = path13.basename(migration.to);
+    const targetName = path14.basename(migration.to);
     const hash = targetName.match(/([0-9a-f]{8})$/)?.[1] ?? "unknown";
     if (migration.outcome === "ephemeral") {
       recordDegradationOnce({
@@ -7540,11 +7783,11 @@ async function handleSessionStart(deps) {
   const globalDir = getGlobalPiLensDir();
   void sweepAtomicWriteStages([
     projectDataDir,
-    path13.join(projectDataDir, "cache"),
-    path13.join(projectDataDir, "sessions"),
+    path14.join(projectDataDir, "cache"),
+    path14.join(projectDataDir, "sessions"),
     globalDir,
-    path13.join(globalDir, "bin"),
-    path13.join(globalDir, "tools")
+    path14.join(globalDir, "bin"),
+    path14.join(globalDir, "tools")
   ]).catch(() => {
   });
   void sweepDeadEphemeralDataDirs({ isPidAlive: realIsPidAlive }).catch(() => {
@@ -7626,7 +7869,7 @@ async function handleSessionStart(deps) {
   if (allowBootstrapTasks && !getFlag("no-lsp")) {
     const cleaned = cleanStaleTsBuildInfo(ctxCwd ?? process.cwd());
     if (cleaned.length > 0) {
-      notify(`\u{1F9F9} Deleted stale TypeScript build cache (${cleaned.map((f) => path13.basename(f)).join(", ")}) \u2014 phantom errors suppressed.`, "warning");
+      notify(`\u{1F9F9} Deleted stale TypeScript build cache (${cleaned.map((f) => path14.basename(f)).join(", ")}) \u2014 phantom errors suppressed.`, "warning");
       dbg(`session_start: cleaned stale tsbuildinfo: ${cleaned.join(", ")}`);
     }
   }
@@ -7643,7 +7886,7 @@ async function handleSessionStart(deps) {
   const startupScanSource = cachedStartupScan ? "snapshot" : "computed";
   let startupScan;
   if (cachedStartupScan) {
-    startupScan = { ...cachedStartupScan, cwd: path13.resolve(cwd) };
+    startupScan = { ...cachedStartupScan, cwd: path14.resolve(cwd) };
   } else {
     const scanContextStartedAt = Date.now();
     startupScan = resolveStartupScanContext(cwd);
@@ -7768,7 +8011,12 @@ async function handleSessionStart(deps) {
   } else {
     dbg("session_start: no project rules found");
   }
-  cacheManager2.writeCache("session-start-guidance", { content: agentStartupGuidance.join("\n") }, analysisRoot);
+  if (runtime.isCurrentSession(sessionGeneration)) {
+    cacheManager2.writeCache("session-start-guidance", {
+      content: agentStartupGuidance.join("\n"),
+      sessionId: runtime.telemetrySessionId
+    }, analysisRoot);
+  }
   if (!allowBootstrapTasks) {
     dbg("session_start: skipping startup background scans (startup mode)");
   } else if (!startupScansEnabled) {
@@ -7850,20 +8098,19 @@ function emitSmellsSessionStartLine(dbg, sessionStartMs) {
 }
 
 // dist/clients/runtime-turn.js
-import * as fs16 from "node:fs";
-import * as path24 from "node:path";
+import * as fs17 from "node:fs";
+import * as path25 from "node:path";
 
 // dist/clients/actionable-warnings.js
-import { createHash } from "node:crypto";
-import * as fs11 from "node:fs";
-import * as path15 from "node:path";
+import * as fs12 from "node:fs";
+import * as path16 from "node:path";
 
 // dist/clients/actionable-warnings-logger.js
-import * as path14 from "node:path";
+import * as path15 from "node:path";
 var AW_LOG_DIR = getGlobalPiLensLogDir();
-var AW_LOG_FILE = path14.join(AW_LOG_DIR, "actionable-warnings.log");
-var AW_LOG_BACKUP_FILE = path14.join(AW_LOG_DIR, "actionable-warnings.log.1");
-var MAX_LOG_BYTES2 = Math.max(128 * 1024, Number.parseInt(process.env.PI_LENS_AW_LOG_MAX_BYTES ?? "1048576", 10) || 1048576);
+var AW_LOG_FILE = path15.join(AW_LOG_DIR, "actionable-warnings.log");
+var AW_LOG_BACKUP_FILE = path15.join(AW_LOG_DIR, "actionable-warnings.log.1");
+var MAX_LOG_BYTES2 = Math.max(128 * 1024, getLogLimit("actionableWarningsMaxBytes"));
 var writer2 = createNdjsonLogger({
   filePath: AW_LOG_FILE,
   maxBytes: MAX_LOG_BYTES2,
@@ -7897,7 +8144,7 @@ function createActionableWarningId(args) {
   });
 }
 function legacyActionableWarningId(args) {
-  const rel = toPosix(path15.relative(args.cwd, args.filePath));
+  const rel = toPosix(path16.relative(args.cwd, args.filePath));
   const legacyRelativeFile = rel && !rel.startsWith("..") ? rel : normalizeMapKey(args.filePath);
   const parts = [
     legacyRelativeFile,
@@ -7943,16 +8190,16 @@ function deserializeSuppressionState(contents) {
   }
 }
 function readSuppressionState(cwd) {
-  const statePath = path15.join(getProjectDataDir(cwd), "cache", "actionable-warning-state.json");
+  const statePath = path16.join(getProjectDataDir(cwd), "cache", "actionable-warning-state.json");
   try {
-    return deserializeSuppressionState(fs11.readFileSync(statePath, "utf8"));
+    return deserializeSuppressionState(fs12.readFileSync(statePath, "utf8"));
   } catch {
     return {};
   }
 }
 function updateWarningState(cwd, warnings) {
-  const statePath = path15.join(getProjectDataDir(cwd), "cache", "actionable-warning-state.json");
-  fs11.mkdirSync(path15.dirname(statePath), { recursive: true });
+  const statePath = path16.join(getProjectDataDir(cwd), "cache", "actionable-warning-state.json");
+  fs12.mkdirSync(path16.dirname(statePath), { recursive: true });
   const hook = beforeWarningStateLockForTests;
   beforeWarningStateLockForTests = null;
   hook?.();
@@ -8097,7 +8344,7 @@ function boundedNumber(value, fallback) {
   return value !== void 0 && Number.isFinite(value) && value > 0 ? value : fallback;
 }
 async function buildActionableWarningsReport(args) {
-  const cwd = path15.resolve(args.cwd);
+  const cwd = path16.resolve(args.cwd);
   const records2 = [...args.dispatchWarnings];
   const lspService = getLSPService();
   const excludeServerIds = args.getFlag ? configDisabledAuxiliaryLspServerIds(args.getFlag) : void 0;
@@ -8120,7 +8367,7 @@ async function buildActionableWarningsReport(args) {
     const eligible = [];
     let outsideRoot = 0;
     for (const file of args.files) {
-      const filePath = path15.resolve(cwd, file);
+      const filePath = path16.resolve(cwd, file);
       if (normalizeMapKey(filePath) === normalizeMapKey(cwd) || !isUnderDir(filePath, cwd)) {
         outsideRoot++;
         logActionableWarningsEvent({
@@ -8156,8 +8403,8 @@ async function buildActionableWarningsReport(args) {
     const primed = [];
     const cold = [];
     for (const filePath of capped) {
-      const content = fs11.existsSync(filePath) ? fs11.readFileSync(filePath, "utf-8") : void 0;
-      const contentHash = content !== void 0 ? createHash("sha256").update(content).digest("hex") : void 0;
+      const content = fs12.existsSync(filePath) ? fs12.readFileSync(filePath, "utf-8") : void 0;
+      const contentHash = content !== void 0 ? hashContentBytes(Buffer.from(content, "utf8")) : void 0;
       const cached = contentHash !== void 0 ? lspService.getLastKnownDiagnostics(filePath, contentHash) : void 0;
       (cached !== void 0 ? primed : cold).push({
         filePath,
@@ -8232,7 +8479,7 @@ async function buildActionableWarningsReport(args) {
           }
         };
         const deferredWork = (async () => {
-          await new Promise((resolve33) => setTimeout(resolve33, 0));
+          await new Promise((resolve32) => setTimeout(resolve32, 0));
           const deferredRecords = [...carried];
           const deferredDeadline = Date.now() + ACTIONABLE_WARNINGS_DEFERRED_BUDGET_MS;
           deferredDeps.deadlineAt = deferredDeadline;
@@ -8615,7 +8862,7 @@ function publishActionableWarningsReport(cacheManager2, cwd, report, opts = {}) 
     const reason = `${merged.droppedFiles.length} carried-forward entries: findings are LOST on this channel; ${cause} (files: ${merged.droppedFiles.slice(0, 3).join(", ")}${merged.droppedFiles.length > 3 ? ", ..." : ""})`;
     incrementDegradationCount({
       kind: "actionable-warnings-inband-superseded",
-      subject: `${path15.resolve(cwd)}:inband-carry-superseded`,
+      subject: `${path16.resolve(cwd)}:inband-carry-superseded`,
       reason
     });
     opts.dbg?.(`actionable_warnings: in-band publish dropped ${merged.droppedFiles.length} superseded carried-forward file entry/entries (${merged.droppedFiles.slice(0, 3).join(", ")}${merged.droppedFiles.length > 3 ? ", ..." : ""})`);
@@ -8667,7 +8914,7 @@ function writeDeferredActionableWarningsReport(args) {
   if (droppedFiles.length > 0) {
     incrementDegradationCount({
       kind: "actionable-warnings-deferred-superseded",
-      subject: `${path15.resolve(args.cwd)}:deferred-file-superseded`,
+      subject: `${path16.resolve(args.cwd)}:deferred-file-superseded`,
       reason: `${droppedFiles.length} changed file(s): warnings are LOST; unchanged files were merged into the persisted report (files: ${droppedFiles.slice(0, 3).join(", ")}${droppedFiles.length > 3 ? ", ..." : ""})`
     });
     args.dbg?.(`turn_end: deferred actionable-warnings dropped ${droppedFiles.length} superseded file entry/entries`);
@@ -8676,7 +8923,7 @@ function writeDeferredActionableWarningsReport(args) {
   return { mergedFiles, droppedFiles: droppedFiles.length };
 }
 function getActionableWarningsHistoryPath(cwd) {
-  return path15.join(getProjectDataDir(cwd), "actionable-warnings.jsonl");
+  return path16.join(getProjectDataDir(cwd), "actionable-warnings.jsonl");
 }
 function appendActionableWarningsHistory(cwd, report) {
   const entries = [];
@@ -8715,8 +8962,8 @@ function appendActionableWarningsHistory(cwd, report) {
     return;
   const historyPath = getActionableWarningsHistoryPath(cwd);
   try {
-    fs11.mkdirSync(path15.dirname(historyPath), { recursive: true });
-    fs11.appendFileSync(historyPath, `${entries.map((entry) => JSON.stringify(entry)).join("\n")}
+    fs12.mkdirSync(path16.dirname(historyPath), { recursive: true });
+    fs12.appendFileSync(historyPath, `${entries.map((entry) => JSON.stringify(entry)).join("\n")}
 `, "utf8");
   } catch {
   }
@@ -8753,8 +9000,8 @@ ${fileList}${more}` : void 0,
 }
 
 // dist/clients/code-quality-warnings.js
-import * as fs12 from "node:fs";
-import * as path16 from "node:path";
+import * as fs13 from "node:fs";
+import * as path17 from "node:path";
 var TIER_BUDGET_ORDER = [
   "warning",
   "info",
@@ -8768,7 +9015,7 @@ function lineInModifiedRanges2(line, ranges) {
   return ranges.some((range) => line >= range.start - 2 && line <= range.end + 2);
 }
 function buildCodeQualityWarningsReport(args) {
-  const cwd = path16.resolve(args.cwd);
+  const cwd = path17.resolve(args.cwd);
   const maxWarnings = Math.max(1, args.maxWarnings ?? 50);
   const byId = /* @__PURE__ */ new Map();
   for (const warning of args.warnings) {
@@ -8832,7 +9079,7 @@ function writeCodeQualityWarningsReport(cacheManager2, cwd, report) {
   cacheManager2.writeCache("code-quality-warnings", report, cwd);
 }
 function getCodeQualityWarningsHistoryPath(cwd) {
-  return path16.join(getProjectDataDir(cwd), "code-quality-warnings.jsonl");
+  return path17.join(getProjectDataDir(cwd), "code-quality-warnings.jsonl");
 }
 function appendCodeQualityWarningsHistory(cwd, report) {
   const warnings = report.files.flatMap((file) => file.warnings.map((warning) => ({
@@ -8857,8 +9104,8 @@ function appendCodeQualityWarningsHistory(cwd, report) {
     return;
   const historyPath = getCodeQualityWarningsHistoryPath(cwd);
   try {
-    fs12.mkdirSync(path16.dirname(historyPath), { recursive: true });
-    fs12.appendFileSync(historyPath, `${warnings.map((entry) => JSON.stringify(entry)).join("\n")}
+    fs13.mkdirSync(path17.dirname(historyPath), { recursive: true });
+    fs13.appendFileSync(historyPath, `${warnings.map((entry) => JSON.stringify(entry)).join("\n")}
 `, "utf8");
   } catch {
   }
@@ -8890,11 +9137,10 @@ function formatCodeQualityWarningsAdvisory(report, cwd, host = "pi") {
 
 // dist/clients/git-guard.js
 import * as nodeFs2 from "node:fs";
-import * as path17 from "node:path";
+import * as path18 from "node:path";
 
 // dist/clients/deferred-runner-blockers.js
-import * as fs13 from "node:fs";
-import { resolve as resolve10 } from "node:path";
+import * as fs14 from "node:fs";
 function judgeDeferredRunnerFindings(pending2, cwd, options = {}) {
   const findings = (pending2.result?.diagnostics ?? []).flatMap((d) => d.runnerFault === true ? [] : [d]);
   if (findings.length === 0) {
@@ -8935,7 +9181,7 @@ function judgeDeferredRunnerFindings(pending2, cwd, options = {}) {
   };
 }
 function recordDeferredRunnerBlockers(runtime, pending2, survivors, bytes) {
-  const blocking = stampLineHashes(withoutLaneCopies(runtime, pending2, survivors).flatMap((d) => d.semantic === "blocking" ? [{ ...d, runnerId: d.runnerId ?? pending2.runnerId }] : []), bytes?.toString("utf-8"), (d) => !d.filePath || resolve10(d.filePath) === resolve10(pending2.filePath));
+  const blocking = stampLineHashes(withoutLaneCopies(runtime, pending2, survivors).flatMap((d) => d.semantic === "blocking" ? [{ ...d, runnerId: d.runnerId ?? pending2.runnerId }] : []), bytes?.toString("utf-8"), (d) => !d.filePath || pathsEqual(d.filePath, pending2.filePath));
   if (blocking.length === 0)
     return 0;
   const recorded = runtime.recordDeferredInlineBlockers(
@@ -8989,7 +9235,7 @@ function withoutLaneCopies(runtime, pending2, findings) {
 }
 function readBytes(filePath) {
   try {
-    return fs13.readFileSync(filePath);
+    return fs14.readFileSync(filePath);
   } catch {
     return void 0;
   }
@@ -8997,7 +9243,7 @@ function readBytes(filePath) {
 
 // dist/clients/git-guard.js
 function resolveGuardPath(filePath, cwd) {
-  return path17.resolve(cwd, filePath);
+  return path18.resolve(cwd, filePath);
 }
 function guardPathKey(filePath, cwd) {
   return advisoryPathKey(filePath, cwd);
@@ -9653,10 +9899,10 @@ function dedupeSecretFindings(findings, cwd) {
 }
 
 // dist/clients/project-diagnostics/runner-adapters/govulncheck.js
-import * as path18 from "node:path";
+import * as path19 from "node:path";
 function govulncheckFindingToProjectDiagnostic(cwd, finding) {
   const frame = finding.trace?.find((f) => f.filename);
-  const filePath = frame?.filename ? path18.isAbsolute(frame.filename) ? frame.filename : path18.resolve(cwd, frame.filename) : cwd;
+  const filePath = frame?.filename ? path19.isAbsolute(frame.filename) ? frame.filename : path19.resolve(cwd, frame.filename) : cwd;
   const fix = finding.fixedVersion ? ` (fixed in ${finding.fixedVersion})` : "";
   return {
     filePath,
@@ -9740,12 +9986,12 @@ var govulncheckLane = {
 };
 
 // dist/clients/project-diagnostics/runner-adapters/gitleaks.js
-import * as path19 from "node:path";
+import * as path20 from "node:path";
 function gitleaksFindingToProjectDiagnostic(cwd, finding) {
   const statusSuffix = finding.pathStatus ? ` [git: ${finding.pathStatus}]` : "";
   const isBlocking2 = finding.pathStatus !== "scratch" && finding.pathStatus !== "ignored" && finding.pathStatus !== "nested-repository";
   return {
-    filePath: path19.isAbsolute(finding.file) ? finding.file : path19.resolve(cwd, finding.file),
+    filePath: path20.isAbsolute(finding.file) ? finding.file : path20.resolve(cwd, finding.file),
     line: finding.startLine,
     severity: isBlocking2 ? "error" : "info",
     semantic: isBlocking2 ? "blocking" : "none",
@@ -9763,9 +10009,9 @@ function gitleaksResultToProjectDiagnostics(cwd, result) {
 }
 
 // dist/clients/project-diagnostics/runner-adapters/trivy.js
-import * as path20 from "node:path";
+import * as path21 from "node:path";
 function trivyFindingToProjectDiagnostic(cwd, finding) {
-  const filePath = finding.target ? path20.isAbsolute(finding.target) ? finding.target : path20.resolve(cwd, finding.target) : cwd;
+  const filePath = finding.target ? path21.isAbsolute(finding.target) ? finding.target : path21.resolve(cwd, finding.target) : cwd;
   const version = finding.installedVersion ? `@${finding.installedVersion}` : "";
   const fix = finding.fixedVersion ? ` (fixed in ${finding.fixedVersion})` : "";
   return {
@@ -9782,7 +10028,7 @@ function trivyFindingToProjectDiagnostic(cwd, finding) {
 }
 function trivySecretFindingToProjectDiagnostic(cwd, finding) {
   return {
-    filePath: path20.isAbsolute(finding.file) ? finding.file : path20.resolve(cwd, finding.file),
+    filePath: path21.isAbsolute(finding.file) ? finding.file : path21.resolve(cwd, finding.file),
     line: finding.line,
     severity: "error",
     semantic: "blocking",
@@ -10002,7 +10248,7 @@ function stillReportedParked(parked, current, keyOf, offeredKeys) {
 }
 
 // dist/clients/knip-scan-roots.js
-import { resolve as resolve15 } from "node:path";
+import { resolve as resolve14 } from "node:path";
 var MAX_KNIP_ROOTS_PER_TURN = 3;
 function resolveKnipScanRoots(sessionCwd, modifiedFiles) {
   const session = resolveGitCheckout(sessionCwd);
@@ -10012,7 +10258,7 @@ function resolveKnipScanRoots(sessionCwd, modifiedFiles) {
   let sessionOwnsEdit = false;
   const linked = [];
   for (const file of modifiedFiles) {
-    const owner = resolveLinkedWorktreeOwner(session, resolve15(sessionCwd, file));
+    const owner = resolveLinkedWorktreeOwner(session, resolve14(sessionCwd, file));
     if (owner === null) {
       sessionOwnsEdit = true;
     } else if (!linked.some((known) => pathsEqual(known.root, owner.root))) {
@@ -10028,7 +10274,7 @@ function resolveKnipScanRoots(sessionCwd, modifiedFiles) {
 }
 
 // dist/clients/project-diagnostics/runner-adapters/dead-code.js
-import * as path21 from "node:path";
+import * as path22 from "node:path";
 function deadCodeRunnerId(language) {
   return `dead-code-${language}`;
 }
@@ -10044,7 +10290,7 @@ function deadCodeMessage(issue) {
 function deadCodeIssueToProjectDiagnostic(cwd, issue, language) {
   const blocking = issue.category === "unlisted";
   return {
-    filePath: issue.file ? path21.isAbsolute(issue.file) ? issue.file : path21.resolve(cwd, issue.file) : cwd,
+    filePath: issue.file ? path22.isAbsolute(issue.file) ? issue.file : path22.resolve(cwd, issue.file) : cwd,
     line: issue.line,
     severity: blocking ? "error" : "warning",
     semantic: blocking ? "blocking" : "warning",
@@ -10068,11 +10314,11 @@ function deadCodeResultToProjectDiagnostics(cwd, result) {
 }
 
 // dist/clients/project-diagnostics/runner-adapters/knip.js
-import * as path22 from "node:path";
+import * as path23 from "node:path";
 function knipIssueFile(cwd, issue) {
   if (!issue.file)
     return cwd;
-  return path22.isAbsolute(issue.file) ? issue.file : path22.resolve(cwd, issue.file);
+  return path23.isAbsolute(issue.file) ? issue.file : path23.resolve(cwd, issue.file);
 }
 function knipIssueMessage(issue) {
   if (issue.type === "unlisted") {
@@ -10160,14 +10406,14 @@ function emitLensTurnFindings(payload) {
 }
 
 // dist/clients/test-target-roots.js
-import { dirname as dirname7 } from "node:path";
+import { dirname as dirname8 } from "node:path";
 function createTurnEndTestRoots(sessionCwd) {
   const session = resolveGitCheckout(sessionCwd);
   const ownerByDir = /* @__PURE__ */ new Map();
   return (absoluteFile) => {
     if (session === null)
       return sessionCwd;
-    const dir = dirname7(absoluteFile);
+    const dir = dirname8(absoluteFile);
     let owner = ownerByDir.get(dir);
     if (owner === void 0) {
       owner = resolveLinkedWorktreeOwner(session, absoluteFile);
@@ -10231,7 +10477,7 @@ function sweepInlineBlockerPastEof(runtime, cwd, options) {
 }
 
 // dist/clients/persistent-reverify.js
-import * as fs14 from "node:fs";
+import * as fs15 from "node:fs";
 var MAX_REVERIFY_FILES = 4;
 var REVERIFY_BUDGET_MS = 3e3;
 var TOUCH_SOURCE = "persistent_reverify";
@@ -10249,7 +10495,7 @@ function selectPersistentReverifyFiles(report, nowMs = Date.now()) {
       continue;
     let mtimeMs;
     try {
-      mtimeMs = fs14.statSync(entry.filePath).mtimeMs;
+      mtimeMs = fs15.statSync(entry.filePath).mtimeMs;
     } catch {
       continue;
     }
@@ -10291,7 +10537,7 @@ async function runPersistentReverify(args) {
     processed += 1;
     let content;
     try {
-      content = fs14.readFileSync(entry.filePath, "utf-8");
+      content = fs15.readFileSync(entry.filePath, "utf-8");
     } catch {
       outcomes.push({
         filePath: entry.filePath,
@@ -10408,11 +10654,11 @@ async function runPersistentReverify(args) {
 }
 
 // dist/clients/inline-blocker-dispositions.js
-import * as fs15 from "node:fs";
-import * as path23 from "node:path";
+import * as fs16 from "node:fs";
+import * as path24 from "node:path";
 function readCurrentContent(filePath) {
   try {
-    return fs15.readFileSync(filePath, "utf-8");
+    return fs16.readFileSync(filePath, "utf-8");
   } catch {
     return "";
   }
@@ -10431,11 +10677,12 @@ function applyInlineBlockerPolicy(record, cwd) {
       body: record.summary,
       candidates: 0,
       kept: 0,
+      keptDiagnostics: [],
       suppressed: 0,
       unstructured: true
     };
   }
-  const inProject = (file) => path23.resolve(cwd, file);
+  const inProject = (file) => path24.resolve(cwd, file);
   const resolved = diagnostics.map((diagnostic) => ({
     ...diagnostic,
     filePath: inProject(diagnostic.filePath)
@@ -10455,9 +10702,13 @@ function applyInlineBlockerPolicy(record, cwd) {
   });
   const dropped = diagnostics.length - kept.length;
   return {
-    body: kept.length === 0 ? void 0 : formatDiagnostics(kept, "blocking").trim(),
+    body: kept.length === 0 ? void 0 : formatDiagnostics(kept, "blocking", void 0, {
+      editedFile: filePath,
+      root: cwd
+    }).trim(),
     candidates: diagnostics.length,
     kept: kept.length,
+    keptDiagnostics: kept,
     suppressed: dropped,
     unstructured: false
   };
@@ -10611,7 +10862,7 @@ async function runTestTargetsBounded(args) {
   });
   void pool.catch(() => {
   });
-  await new Promise((resolve33) => {
+  await new Promise((resolve32) => {
     let settled = false;
     const finish = (reason) => {
       if (settled)
@@ -10623,7 +10874,7 @@ async function runTestTargetsBounded(args) {
       batchAbort.abort();
       clearTimeout(timer);
       args.signal?.removeEventListener("abort", onAbort);
-      resolve33();
+      resolve32();
     };
     const onAbort = () => finish("abort");
     const timer = setTimeout(() => finish("budget"), budgetMs);
@@ -10797,15 +11048,46 @@ function getShortenedLspIdleResetMs() {
 function getEffectiveLspIdleResetMs() {
   return isSubagentSession() || shouldShortenLspIdleTimeout() ? getShortenedLspIdleResetMs() : getBaseLspIdleResetMs();
 }
-function cancelLSPIdleReset() {
-  if (lspIdleResetTimeout) {
-    clearTimeout(lspIdleResetTimeout);
-    lspIdleResetTimeout = null;
-  }
-  if (pendingSweepRearm) {
-    pendingSweepRearm.cancelled = true;
-    pendingSweepRearm = null;
-  }
+var anyValue = () => true;
+var CLEAN_LAYOUT = {
+  cwd: anyValue,
+  noun: anyValue,
+  includeReason: anyValue,
+  // The impact header: importers, files to check next, risk flags.
+  header: anyValue,
+  // Dependents the neighbour budget never walked.
+  truncationLine: (value) => value === "",
+  // Findings the policy input bound never evaluated (#3157).
+  coverageLine: (value) => value === "",
+  policySuppressed: (value) => value === 0
+};
+var CLEAN_NEIGHBOR = {
+  filePath: anyValue,
+  reason: anyValue,
+  lspTouched: anyValue,
+  durationMs: anyValue,
+  diagnostics: (value) => value.length === 0,
+  // The "inconclusive" note is the form this exists for.
+  inconclusive: anyValue,
+  unconfirmedServerIds: (value) => value === void 0 || value.length === 0,
+  primaryUnavailable: (value) => value === void 0
+};
+var CLEAN_RESULT = {
+  filePath: anyValue,
+  impact: anyValue,
+  // Composed from the fields judged here.
+  formatted: anyValue,
+  unansweredPrimaries: (value) => value === void 0,
+  layout: (value) => value !== void 0 && fieldsHoldCleanValues(value, CLEAN_LAYOUT)
+};
+function fieldsHoldCleanValues(value, table) {
+  const checks = table;
+  const fields = value;
+  return Object.keys(fields).every((key) => Object.hasOwn(checks, key)) && Object.entries(checks).every(([key, check]) => check(fields[key]));
+}
+function cascadeSectionShowsNoFinding(result, ownedNeighbors) {
+  const { neighbors: _rendered, ...rest } = result;
+  return fieldsHoldCleanValues(rest, CLEAN_RESULT) && ownedNeighbors.every((neighbor) => fieldsHoldCleanValues(neighbor, CLEAN_NEIGHBOR));
 }
 function capTurnEndMessage(content, held = 0) {
   const maxLines = RUNTIME_CONFIG.turnEnd.maxLines;
@@ -10912,13 +11194,16 @@ function resyncCommitGateForReadOnlyTurn(args) {
     }
   });
 }
-function driftDeliveryCap(staleReason) {
-  if (staleReason !== "dependency-drift" && staleReason !== "self-drift")
-    return void 0;
-  return {
-    axis: staleReason,
-    cap: staleReason === "self-drift" ? SELF_DRIFT_MAX_DELIVERIES : DEPENDENCY_DRIFT_MAX_DELIVERIES
-  };
+function driftAxisOf(staleReason) {
+  return staleReason === "dependency-drift" || staleReason === "self-drift" ? staleReason : void 0;
+}
+function driftCapNote(runtime, bPath, axis) {
+  const staleDeliveries = runtime.peekInlineBlockerStaleDeliveryCount(bPath);
+  return admitBlockerReplay({
+    surface: "turn-end-demoted",
+    axis,
+    staleDeliveries
+  }).shown === "retire-note" ? formatDeliveryCapNote(staleDeliveries + 1) : void 0;
 }
 function suppressedByDispositionNote(suppressed) {
   return suppressed > 0 ? ` (suppressed by disposition: ${suppressed} finding(s))` : "";
@@ -10967,6 +11252,24 @@ async function handleTurnEnd(deps) {
   }
   const ownFiles = Object.keys(turnState.files);
   const files = ownFiles;
+  const armLspIdleReset = () => {
+    const idleResetMs = getEffectiveLspIdleResetMs();
+    dbg(`turn_end: ${files.length} modified file(s), scheduling LSP idle reset (${idleResetMs / 1e3}s)`);
+    if (getFlag("no-lsp"))
+      return;
+    const sessionGeneration = runtime.sessionGeneration;
+    scheduleLSPIdleReset(resetLSPService2, idleResetMs, {
+      isCurrentSession: () => runtime.isCurrentSession(sessionGeneration),
+      // #2157 fix round 2: a secondary (subagent) evaluation's own timer
+      // must not release the primary's shared fleet — see the option's
+      // doc comment on `scheduleLSPIdleReset`.
+      isPrimarySession: () => {
+        const activePrimarySessionId = getActiveSessionId();
+        return activePrimarySessionId === void 0 || activePrimarySessionId === runtime.telemetrySessionId;
+      },
+      onError: (err) => dbg(`lsp idle reset failed: ${err}`)
+    });
+  };
   let widgetDemotedFindingsRetired = 0;
   for (const wPath of drainRenderedDependencyDriftFilePaths()) {
     const deliveryCount = incrementWidgetDependencyDriftDelivery(wPath);
@@ -10992,30 +11295,13 @@ async function handleTurnEnd(deps) {
     if (getFlag("lens-guard") && !runtime.gitGuardHasBlockers) {
       retireSettledGitGuardRecord(runtime, cacheManager2, cwd, sessionId);
     }
-    const idleResetMs = getEffectiveLspIdleResetMs();
-    dbg(`turn_end: no modified files, scheduling LSP idle reset (${idleResetMs / 1e3}s)`);
-    if (!getFlag("no-lsp")) {
-      const sessionGeneration = runtime.sessionGeneration;
-      scheduleLSPIdleReset(resetLSPService2, idleResetMs, {
-        isCurrentSession: () => runtime.isCurrentSession(sessionGeneration),
-        // #2157 fix round 2: a secondary (subagent) evaluation's own timer
-        // must not release the primary's shared fleet — see the option's
-        // doc comment on `scheduleLSPIdleReset`.
-        isPrimarySession: () => {
-          const activePrimarySessionId = getActiveSessionId();
-          return activePrimarySessionId === void 0 || activePrimarySessionId === runtime.telemetrySessionId;
-        },
-        onError: (err) => dbg(`lsp idle reset failed: ${err}`)
-      });
-    }
+    armLspIdleReset();
     resetFormatService2();
     if (pendingRunnerFindingsSize() === 0 && !runtime.hasResolvedBlockerFiles() && (runtime.getInlineBlockersSnapshot({ sessionId }).length === 0 || readLastDelivery(cacheManager2, cwd)?.sessionId !== (sessionId ?? runtime.telemetrySessionId)))
       return;
   }
-  if (files.length > 0 && (lspIdleResetTimeout || pendingSweepRearm)) {
-    cancelLSPIdleReset();
-    dbg("turn_end: cancelled pending LSP idle reset (active editing)");
-  }
+  if (files.length > 0 && !isSecondarySession)
+    armLspIdleReset();
   dbg(`turn_end: ${files.length} file(s) modified, cycles: ${turnState.turnCycles}/${turnState.maxCycles}, access: ${access}, owner: ${gateOwnerLabel}`);
   if (cacheManager2.isMaxCyclesExceeded(cwd, turnStateSessionId)) {
     dbg("turn_end: max cycles exceeded, clearing state and forcing through");
@@ -11026,6 +11312,7 @@ async function handleTurnEnd(deps) {
   }
   const turnEndStart = Date.now();
   const blockerParts = [];
+  const noFindingParts = /* @__PURE__ */ new Set();
   const replayedBlockers = /* @__PURE__ */ new Map();
   const cappedBlockerText = /* @__PURE__ */ new Map();
   const staleSecretParts = [];
@@ -11223,9 +11510,13 @@ ${lines.join("\n")}`;
       reason: `file shrank past cited line(s) ${deadLines.join(", ")}; retired after one degraded delivery`
     });
   };
-  const countDriftDeliveryOnDelivery = (bPath, displayPath, reason, cap) => () => {
+  const countDriftDeliveryOnDelivery = (bPath, displayPath, reason) => () => {
     const deliveryCount = runtime.incrementInlineBlockerStaleDelivery(bPath);
-    if (deliveryCount < cap)
+    if (admitBlockerReplay({
+      surface: "turn-end-demoted",
+      axis: reason,
+      staleDeliveries: deliveryCount - 1
+    }).shown !== "retire-note")
       return;
     if (!runtime.retireDemotedDriftBlocker(bPath, reason))
       return;
@@ -11284,15 +11575,12 @@ ${lines.join("\n")}`;
       const deadLines = blockerPastEof.deadLinesByPath.get(bPath) ?? [];
       const degraded = degradeDemotedFindingBody(policy.body, { deadLines });
       const retires = runtime.wouldRetireDemotedPastEofBlocker(bPath, deadLines);
-      const drift = driftDeliveryCap(staleReason);
+      const driftAxis = driftAxisOf(staleReason);
       let retirementNote;
       if (retires) {
         retirementNote = formatRetirementNote(deadLines);
-      } else if (drift !== void 0) {
-        const tentativeCount = runtime.peekInlineBlockerStaleDeliveryCount(bPath) + 1;
-        if (tentativeCount >= drift.cap) {
-          retirementNote = formatDeliveryCapNote(tentativeCount);
-        }
+      } else if (driftAxis !== void 0) {
+        retirementNote = driftCapNote(runtime, bPath, driftAxis);
       }
       const advisoryPart = `${STALE_LINE_MARKER} ${displayPath}${suppressedByDispositionNote(policy.suppressed)}:
 ${degraded.body}` + (retirementNote ? `
@@ -11304,10 +11592,10 @@ ${retirementNote}` : "");
           part: advisoryPart,
           onDelivered: retirePastEofOnDelivery(bPath, deadLines, displayPath)
         });
-      } else if (drift !== void 0) {
+      } else if (driftAxis !== void 0) {
         deliveryHolds.push({
           part: advisoryPart,
-          onDelivered: countDriftDeliveryOnDelivery(bPath, displayPath, drift.axis, drift.cap),
+          onDelivered: countDriftDeliveryOnDelivery(bPath, displayPath, driftAxis),
           skipOnSuppressed: true
         });
       }
@@ -11318,12 +11606,20 @@ ${retirementNote}` : "");
         policySuppressedPaths.push(bPath);
         continue;
       }
+      const note = unconfirmedBlockerNote(policy.keptDiagnostics, displayPath, {
+        on: "its latest write",
+        host
+      });
       const replayPart = `Unresolved from this turn \u2014 ${displayPath}${suppressedByDispositionNote(policy.suppressed)}:
-${policy.body}`;
+${policy.body}${note === void 0 ? "" : `
+  ${note}`}`;
       blockerParts.push(replayPart);
       citePart(replayPart, [bPath]);
       replayedBlockers.set(replayPart, { filePath: bPath, displayPath });
-      if (runtime.blockerFullDeliveryCapped(bPath))
+      if (admitBlockerReplay({
+        surface: "turn-end-replay",
+        fullDeliveries: runtime.peekBlockerFullDeliveryCount(bPath)
+      }).shown === "collapse")
         cappedBlockerText.set(replayPart, cappedBlockerLine(displayPath));
     }
   }
@@ -11378,11 +11674,11 @@ ${policy.body}`;
       const changedSince = runtime.getFilesChangedSince(originSeq);
       if (changedSince.length > 0) {
         const changedSet = new Set(changedSince);
-        const primaryKey = normalizeMapKey(path24.resolve(run.filePath));
+        const primaryKey = normalizeMapKey(path25.resolve(run.filePath));
         const neighborKeys = [
           ...(run.result?.neighbors ?? []).map((n) => n.filePath),
           ...run.selectedNeighborPaths ?? []
-        ].map((filePath) => normalizeMapKey(path24.resolve(filePath)));
+        ].map((filePath) => normalizeMapKey(path25.resolve(filePath)));
         const supersededByOwnFile = changedSet.has(primaryKey) || neighborKeys.some((k) => changedSet.has(k));
         if (supersededByOwnFile) {
           logCascade({
@@ -11425,7 +11721,7 @@ ${policy.body}`;
   const cascadeTurn = runtime.turnIndex;
   const editedKeys = /* @__PURE__ */ new Set();
   for (const file of files) {
-    const absolute = path24.resolve(cwd, file);
+    const absolute = path25.resolve(cwd, file);
     editedKeys.add(normalizeMapKey(absolute));
     forgetCascadePendingNeighbor(absolute);
   }
@@ -11467,6 +11763,7 @@ ${policy.body}`;
     const shownUnansweredServerIds = /* @__PURE__ */ new Set();
     const sectionPrimaries = [];
     const unansweredLines = [];
+    let sectionShowsFinding = false;
     for (const result of seen.values()) {
       const ownedNeighbors = result.neighbors.filter((n) => lastObserver.get(normalizeMapKey(n.filePath))?.run.result === result);
       const ownsAny = ownedNeighbors.length > 0;
@@ -11489,6 +11786,8 @@ ${policy.body}`;
       }
       if (rendered && (rendered.text || rendered.lines.length > 0)) {
         unansweredLines.push(...rendered.lines);
+        if (!cascadeSectionShowsNoFinding(result, ownedNeighbors))
+          sectionShowsFinding = true;
         if (rendered.text) {
           const carryMeta = carriedMetaByResult.get(result);
           const carrySuffix = cascadeCarrySuffix(carryMeta?.carriedTurns, carryMeta?.observedAt);
@@ -11547,6 +11846,7 @@ ${testLines.join("\n")}`;
   ... and ${testSuggestions.length - 5} more`;
         }
         parts.push(testSection);
+        sectionShowsFinding = true;
         sectionPrimaries.push(...testSuggestions.map((s) => s.testFile));
       }
     }
@@ -11555,6 +11855,8 @@ ${testLines.join("\n")}`;
     if (parts.length > 0) {
       const section = parts.join("\n\n");
       blockerParts.push(section);
+      if (!sectionShowsFinding)
+        noFindingParts.add(section);
       citePart(section, sectionPrimaries);
       const shownServerIds = [...shownUnansweredServerIds];
       deliveryHolds.push({
@@ -12492,12 +12794,12 @@ ${lines.join("\n")}`;
     const madgeFiles = cacheManager2.getFilesForMadge(cwd, turnStateSessionId);
     if (madgeFiles.length > 0) {
       dbg(`turn_end: madge checking ${madgeFiles.length} file(s) for circular deps`);
-      const absFiles = madgeFiles.map((file) => path24.resolve(cwd, file));
+      const absFiles = madgeFiles.map((file) => path25.resolve(cwd, file));
       const batch = await depChecker.checkFilesBatch(absFiles, cwd);
       const depResults = batch.results;
       madgeStats = batch.stats;
       for (const file of madgeFiles) {
-        const absPath = path24.resolve(cwd, file);
+        const absPath = path25.resolve(cwd, file);
         const depResult = depResults.get(absPath);
         if (!depResult)
           continue;
@@ -12533,7 +12835,7 @@ ${lines.join("\n")}`;
     }
     for (const result of cascadeResults) {
       for (const neighbor of result.neighbors) {
-        const abs = path24.isAbsolute(neighbor.filePath) ? neighbor.filePath : resolveRunnerPath(cwd, neighbor.filePath);
+        const abs = path25.isAbsolute(neighbor.filePath) ? neighbor.filePath : resolveRunnerPath(cwd, neighbor.filePath);
         const key = normalizeMapKey(abs);
         if (seenCandidateKeys.has(key))
           continue;
@@ -12545,7 +12847,7 @@ ${lines.join("\n")}`;
     const carriedDeferred = priorTestCache?.deferredTargets ?? [];
     const turnSessionId = sessionId ?? runtime.telemetrySessionId;
     const isThisSession = (entry) => entry.sessionId === turnSessionId;
-    const entryPathKey = (entry) => normalizeMapKey(path24.resolve(cwd, entry.testFile));
+    const entryPathKey = (entry) => normalizeMapKey(path25.resolve(cwd, entry.testFile));
     const retiredCarry = (priorTestCache?.retiredTargets ?? []).filter(isThisSession);
     const retiredKeys = new Set(retiredCarry.map(entryPathKey));
     const resolvedDeferralKeys = /* @__PURE__ */ new Set();
@@ -12579,7 +12881,7 @@ ${lines.join("\n")}`;
     let redispatchedDeferred = 0;
     let retiredThisTurn = 0;
     for (const carried of carriedDeferred) {
-      const testFile = path24.resolve(cwd, carried.testFile);
+      const testFile = path25.resolve(cwd, carried.testFile);
       const carriedKey = normalizeMapKey(testFile);
       if (!isThisSession(carried)) {
         foreignDeferred++;
@@ -12612,7 +12914,7 @@ ${lines.join("\n")}`;
       }
       const config = RUNNERS[carried.runner];
       const carriedRoot = testRootFor(testFile);
-      if (!config || isExcludedTestTarget(testFile, carriedRoot) || !fs16.existsSync(testFile)) {
+      if (!config || isExcludedTestTarget(testFile, carriedRoot) || !fs17.existsSync(testFile)) {
         resolvedDeferralKeys.add(carriedKey);
         deadDeferred++;
         continue;
@@ -12692,7 +12994,7 @@ ${lines.join("\n")}`;
           dbg(`turn_end: ${display} \u2192 test target excluded by the built-in turn-end policy, skipping spawn (${toRunnerDisplayPath(cwd, target.testFile)})`);
           continue;
         }
-        if (!fs16.existsSync(target.testFile)) {
+        if (!fs17.existsSync(target.testFile)) {
           missingTargetFiles++;
           dbg(`turn_end: ${display} \u2192 test file missing, skipping spawn (${toRunnerDisplayPath(cwd, target.testFile)})`);
           continue;
@@ -12918,7 +13220,7 @@ ${lines.join("\n")}`;
           const { file, runner, passed, failed, duration, error } = r.value;
           if (failed > 0)
             hasRealFailure = true;
-          const shortFile = path24.basename(file);
+          const shortFile = path25.basename(file);
           const elapsed = formatRunDurationMs(duration);
           const verdict = failed > 0 ? "FAIL" : "PASS";
           const summary = isRunnerErrorResult(r.value) ? passed > 0 ? `error: ${error} (${passed} passed before)` : `error: ${error}` : `${verdict} ${passed}p/${failed}f (${elapsed})`;
@@ -13092,8 +13394,8 @@ ${lines.join("\n")}`;
     } else {
       const callGraphStart = Date.now();
       try {
-        const { impact, formatImpact, parseSymbolKey } = await import("../chunk-HERQPNY6.js");
-        const { callGraphImpactToProjectDiagnostics } = await import("../chunk-AOEVZXR6.js");
+        const { impact, formatImpact, parseSymbolKey } = await import("../chunk-IRNCXPZD.js");
+        const { callGraphImpactToProjectDiagnostics } = await import("../chunk-2SKKFX24.js");
         const impactLines = [];
         let callGraphDispositionSuppressed = 0;
         const impactFindings = [];
@@ -13461,7 +13763,7 @@ ${impactLines.join("\n")}`;
           if (!lateAuxContentRead) {
             lateAuxContentRead = true;
             try {
-              lateAuxContentValue = fs16.readFileSync(lateAuxPath, "utf-8");
+              lateAuxContentValue = fs17.readFileSync(lateAuxPath, "utf-8");
             } catch {
               lateAuxContentValue = void 0;
             }
@@ -13676,7 +13978,7 @@ ${lines.join("\n")}`;
       }
     });
   }
-  const unresolvedKeys = new Set(unresolvedBlockers.map((record) => normalizeMapKey(path24.resolve(record.filePath))));
+  const unresolvedKeys = new Set(unresolvedBlockers.map((record) => normalizeMapKey(path25.resolve(record.filePath))));
   const formatResolvedTail = (dropped) => `\u2026 and ${dropped} more`;
   const resolvedTailMax = formatResolvedTail(Number.MAX_SAFE_INTEGER).length;
   const resolvedShareChars = Math.floor(RUNTIME_CONFIG.turnEnd.maxChars * RESOLVED_SHARE_OF_CHARS) - resolvedTailMax;
@@ -13701,7 +14003,7 @@ ${lines.join("\n")}`;
   let resolvedChars = 0;
   let resolvedCount = 0;
   const { files: resolvedBlockerFileList, dropped: resolvedBlockerFilesDropped } = runtime.consumeResolvedBlockerFiles((entry) => {
-    if (unresolvedKeys.has(normalizeMapKey(path24.resolve(entry.filePath))))
+    if (unresolvedKeys.has(normalizeMapKey(path25.resolve(entry.filePath))))
       return true;
     const cost = formatResolvedLine(entry).length + 1;
     if (resolvedCount > 0 && (resolvedCount >= resolvedLineBudget || resolvedChars + cost > resolvedCharBudget))
@@ -13836,6 +14138,7 @@ ${raw}`
     // second retirement on consecutive turns (same file, count and
     // ordinal) would be consumed and never shown (#3776 verify r3 F6).
     resolvedBlockerFileList.length === 0;
+    const gateBlockerParts = blockerParts.flatMap((part) => noFindingParts.has(part) ? [] : [part]);
     const waiting = duplicate ? readTurnEndGuardRecord(cacheManager2, runtime, cwd, sessionId).stored : void 0;
     const repeatParts = [
       ...blockerParts.flatMap((part) => cappedBlockerText.has(part) ? [] : [part]),
@@ -13851,10 +14154,10 @@ ${raw}`
       if (getFlag("lens-guard")) {
         const { stored: existingGuard2, carried: carried2, dropped: dropped2 } = readTurnEndGuardRecord(cacheManager2, runtime, cwd, sessionId);
         if (existingGuard2) {
-          const own = blockerParts.length > 0 ? [
+          const own = gateBlockerParts.length > 0 ? [
             {
               sessionId: deliverySessionId,
-              blockerContent: capTurnEndMessage(blockerParts.join("\n\n")),
+              blockerContent: capTurnEndMessage(gateBlockerParts.join("\n\n")),
               blockingFiles: existingGuard2.affectedFiles ?? [],
               blockerWrittenAt: Date.now()
             }
@@ -13872,7 +14175,7 @@ ${raw}`
             projectSeqStart: runtime.turnStartProjectSeq,
             projectSeqEnd: runtime.projectSeq,
             fileSeqByPath: Object.fromEntries(runtime.getFileSeqEntries().map(([filePath, seq]) => [
-              normalizeMapKey(path24.resolve(filePath)),
+              normalizeMapKey(path25.resolve(filePath)),
               seq
             ])),
             fileContentHashes: {},
@@ -13911,7 +14214,7 @@ ${raw}`
     repeatStaged = repeatContent !== void 0;
     const fileSeqByPath2 = {};
     for (const [filePath, seq] of runtime.getFileSeqEntries()) {
-      fileSeqByPath2[normalizeMapKey(path24.resolve(filePath))] = seq;
+      fileSeqByPath2[normalizeMapKey(path25.resolve(filePath))] = seq;
     }
     const { stored: existingGuard, carried, dropped } = readTurnEndGuardRecord(cacheManager2, runtime, cwd, sessionId);
     const deliveredCitedFiles = holdPlan.reachedParts.flatMap((part) => provenanceCitations.get(part.raw) ?? []);
@@ -13944,7 +14247,7 @@ ${raw}`
       });
     };
     if (getFlag("lens-guard") || carried.length > 0) {
-      const blockingContent = getFlag("lens-guard") && blockerParts.length > 0 ? capTurnEndMessage(blockerParts.join("\n\n")) : void 0;
+      const blockingContent = getFlag("lens-guard") && gateBlockerParts.length > 0 ? capTurnEndMessage(gateBlockerParts.join("\n\n")) : void 0;
       const affectedFiles = [
         ...existingGuard?.affectedFiles ?? [],
         ...files.map((file) => resolveRunnerPath(cwd, file)),
@@ -14112,7 +14415,10 @@ async function runSessionStartImpl(cwd) {
   });
   const baseline = ctx.runtime.errorDebtBaseline;
   return {
-    guidance: joinMessages(consumeSessionStartGuidance(ctx.cacheManager, cwd, "mcp")),
+    guidance: joinMessages(consumeSessionStartGuidance(ctx.cacheManager, cwd, {
+      sessionId: ctx.runtime.telemetrySessionId,
+      coordinatorId: ctx.runtime.telemetrySessionId
+    }, "mcp")),
     errorDebtBaseline: baseline ? { testsPassed: baseline.testsPassed, buildPassed: baseline.buildPassed } : void 0,
     aliveLspClients: getLSPService().getAliveClientCount()
   };
@@ -14140,10 +14446,10 @@ var TurnEndQueue = class {
     if (this.pending.length >= 1) {
       return Promise.reject(new Error("turn_end queue is busy"));
     }
-    return new Promise((resolve33, reject) => {
+    return new Promise((resolve32, reject) => {
       const item = {
         work,
-        resolve: resolve33,
+        resolve: resolve32,
         reject,
         timer: setTimeout(() => {
           const index = this.pending.indexOf(item);
@@ -14190,7 +14496,7 @@ async function runTurnEndNowImpl(cwd, files = [], deferredDelivery = false) {
     const abs = resolveHostToolPath(file, cwd);
     let lineCount3 = 1;
     try {
-      lineCount3 = fs17.readFileSync(abs, "utf8").split("\n").length;
+      lineCount3 = fs18.readFileSync(abs, "utf8").split("\n").length;
     } catch {
       continue;
     }
@@ -14328,8 +14634,8 @@ function acknowledgeTurnEnd(cwd, deliveryId) {
 }
 
 // dist/clients/module-report.js
-import * as fs18 from "node:fs";
-import * as path25 from "node:path";
+import * as fs19 from "node:fs";
+import * as path26 from "node:path";
 
 // dist/clients/middle-man-analysis.js
 var SELF_TOKEN = {
@@ -14906,7 +15212,7 @@ function blastReadArgs(graph, normalizedFile) {
   return { path: normalizedFile, offset: 1, limit };
 }
 async function computeBlastRadius(graph, normalizedPath, projectRoot, maxDepth) {
-  const { computeTransitiveImpact } = await import("../chunk-BWGNVM33.js");
+  const { computeTransitiveImpact } = await import("../chunk-JWGAIFAH.js");
   const result = computeTransitiveImpact(graph, normalizedPath, { maxDepth });
   const byFile = /* @__PURE__ */ new Map();
   for (const hit of result.hits) {
@@ -15496,11 +15802,11 @@ async function moduleReport(file, cwd, options) {
   const startedAt = Date.now();
   const maxRefs = normalizeMaxRefsPerSymbol(options?.maxRefsPerSymbol);
   const maxCallGraphEntries = Math.min(CALL_GRAPH_MAX_ENTRY_CAP, Math.max(1, Math.floor(options?.maxCallGraphEntries ?? CALL_GRAPH_DEFAULT_ENTRY_CAP)));
-  const absPath = path25.resolve(cwd, file);
+  const absPath = path26.resolve(cwd, file);
   const normalizedPath = normalizeMapKey(absPath);
   let content;
   try {
-    content = fs18.readFileSync(absPath, "utf-8");
+    content = fs19.readFileSync(absPath, "utf-8");
   } catch {
     return unavailableReport(toDisplayPath(absPath, cwd));
   }
@@ -15523,7 +15829,7 @@ async function moduleReport(file, cwd, options) {
   let callGraphIdentity;
   let revisionDriftNote;
   try {
-    const { getCachedReviewGraph, getReviewGraphCacheIdentity, getReviewGraphSizeSkipVerdict, getReviewGraphRevisionDrift, formatReviewGraphRevisionDriftNote: formatReviewGraphRevisionDriftNote2 } = await import("../chunk-2XALJI2K.js");
+    const { getCachedReviewGraph, getReviewGraphCacheIdentity, getReviewGraphSizeSkipVerdict, getReviewGraphRevisionDrift, formatReviewGraphRevisionDriftNote: formatReviewGraphRevisionDriftNote2 } = await import("../chunk-6NFCDN36.js");
     graph = getCachedReviewGraph(cwd);
     graphFileCap = getReviewGraphSizeSkipVerdict(cwd)?.maxFileCount;
     const drift = graph ? getReviewGraphRevisionDrift(cwd) : void 0;
@@ -15925,7 +16231,7 @@ function suggestSimilarNames(candidates, target) {
 async function readSymbol(file, symbolName, cwd, options = {}) {
   const { kind: symbolKindFilter } = options;
   const startedAt = Date.now();
-  const absPath = path25.resolve(cwd, file);
+  const absPath = path26.resolve(cwd, file);
   const log = (found) => {
     logLatency({
       type: "phase",
@@ -15937,7 +16243,7 @@ async function readSymbol(file, symbolName, cwd, options = {}) {
   };
   let content;
   try {
-    content = fs18.readFileSync(absPath, "utf-8");
+    content = fs19.readFileSync(absPath, "utf-8");
   } catch (err) {
     log(false);
     return {
@@ -16129,7 +16435,7 @@ function enclosingOutline(selected, symbols, callbacks, filters, filePath) {
 }
 async function readEnclosing(file, line, cwd, options) {
   const startedAt = Date.now();
-  const absPath = path25.resolve(cwd, file);
+  const absPath = path26.resolve(cwd, file);
   const targetLine = Math.max(1, Math.floor(line));
   const maxLines = options?.maxLines !== void 0 && Number.isFinite(options.maxLines) ? Math.max(1, Math.floor(options.maxLines)) : void 0;
   const aroundLine = options?.aroundLine !== void 0 && Number.isFinite(options.aroundLine) ? options.aroundLine : void 0;
@@ -16144,7 +16450,7 @@ async function readEnclosing(file, line, cwd, options) {
   };
   let content;
   try {
-    content = fs18.readFileSync(absPath, "utf-8");
+    content = fs19.readFileSync(absPath, "utf-8");
   } catch {
     log(false);
     return { found: false, path: absPath, line: targetLine };
@@ -16307,7 +16613,7 @@ async function readEnclosing(file, line, cwd, options) {
 }
 
 // dist/clients/project-report.js
-import * as path26 from "node:path";
+import * as path27 from "node:path";
 var DEFAULT_LIMIT = 10;
 var STALE_THRESHOLD_MS = 15 * 6e4;
 var LOW_COVERAGE_THRESHOLD = 0.8;
@@ -16453,7 +16759,7 @@ function roleFor(graph, filePath) {
   return top.length > 0 ? top.map((s) => s.name).join(", ") : void 0;
 }
 async function computeHubs(graph, degrees, cwd, limit, focusTerms) {
-  const { computeTransitiveImpact } = await import("../chunk-BWGNVM33.js");
+  const { computeTransitiveImpact } = await import("../chunk-JWGAIFAH.js");
   const ranked = [...graph.fileNodes.entries()].map(([filePath, fileNodeId]) => ({
     filePath,
     fileNodeId,
@@ -16691,7 +16997,7 @@ function computeDeadWeight(graph, degrees, entryPointFiles, cwd, limit) {
 }
 var inFlightGraphBuilds = /* @__PURE__ */ new Set();
 function triggerBackgroundGraphBuild(cwd, deps) {
-  const key = normalizeMapKey(path26.resolve(cwd));
+  const key = normalizeMapKey(path27.resolve(cwd));
   if (inFlightGraphBuilds.has(key))
     return "already_running";
   const deduped = deps.isGraphBuildInFlight(key, []);
@@ -16704,7 +17010,7 @@ function triggerBackgroundGraphBuild(cwd, deps) {
 async function projectReport(cwd, options) {
   const limit = clampLimit(options?.limit);
   const focusTerms = normalizeFocus2(options?.focus);
-  const { getCachedReviewGraph, getReviewGraphSizeSkipVerdict, getLastReviewGraphBuildAttempt, buildOrUpdateGraph, isGraphBuildInFlight, getReviewGraphRevisionDrift } = await import("../chunk-2XALJI2K.js");
+  const { getCachedReviewGraph, getReviewGraphSizeSkipVerdict, getLastReviewGraphBuildAttempt, buildOrUpdateGraph, isGraphBuildInFlight, getReviewGraphRevisionDrift } = await import("../chunk-6NFCDN36.js");
   let graph;
   try {
     graph = getCachedReviewGraph(cwd);
@@ -16727,7 +17033,7 @@ async function projectReport(cwd, options) {
       };
     }
     const previousAttempt = getLastReviewGraphBuildAttempt(cwd);
-    const { FactStore: FactStore2 } = await import("../chunk-MKQFSW2Q.js");
+    const { FactStore: FactStore2 } = await import("../chunk-ILGDUS5N.js");
     const trigger = triggerBackgroundGraphBuild(cwd, {
       buildOrUpdateGraph,
       isGraphBuildInFlight,
@@ -16917,8 +17223,9 @@ function fmtPct(n) {
 }
 
 // dist/clients/effective-config.js
-import * as os3 from "node:os";
-import * as path27 from "node:path";
+import * as os4 from "node:os";
+import * as path28 from "node:path";
+var TOOL_SWITCH_POINTER = /^\/tools\/[^/]+\/enabled$/;
 function isEffectiveFileViewError(file) {
   return "error" in file;
 }
@@ -16989,24 +17296,40 @@ function decidedByOrNothing(entry) {
 }
 async function effectiveConfig(options = {}) {
   const cwd = options.cwd ?? process.cwd();
-  const homeDir = options.homeDir ?? os3.homedir();
-  const resolveAt = (dir) => resolvePiLensConfig({
+  const homeDir = options.homeDir ?? os4.homedir();
+  const resolveAt = (dir, excludeLegacyProjectDocuments = false) => resolvePiLensConfig({
     cwd: dir,
     globalDir: getGlobalPiLensDir(),
     // Production resolution for the global tier — see loadLSPConfig's
     // comment (global-config-location PR, refs #2457).
     globalConfigPath: getPiLensGlobalConfigPath(),
-    homeDir
+    homeDir,
+    excludeLegacyProjectDocuments
   });
   const requestedFile = options.file === void 0 ? void 0 : resolveHostToolPath(options.file, cwd);
   const fileOutsideCwd = requestedFile !== void 0 && !isSameOrWithin(cwd, requestedFile);
   const absolute = fileOutsideCwd ? void 0 : requestedFile;
-  const resolution = resolveAt(absolute === void 0 ? cwd : path27.dirname(absolute));
+  const resolutionRoot = absolute === void 0 ? cwd : path28.dirname(absolute);
+  const resolution = resolveAt(resolutionRoot);
+  const policyResolution = holdsCanonicalProjectConfig(resolutionRoot, homeDir) && resolution.documents.some((document) => document.location.legacy) ? resolveAt(resolutionRoot, true) : resolution;
+  const globalDocument = resolution.documents.find((document) => document.tier === "global" && !document.location.legacy);
+  const globalValue = globalDocument === void 0 ? void 0 : resolveOnePiLensConfigDocument(globalDocument).value;
+  const projectRaw = peekPiLensProjectConfig(cwd).raw;
+  const reportedProvenance = /* @__PURE__ */ new Map();
+  for (const [pointer, entry] of resolution.provenance) {
+    if (!TOOL_SWITCH_POINTER.test(entry.key)) {
+      reportedProvenance.set(pointer, entry);
+    }
+  }
+  const reportedResolution = {
+    ...resolution,
+    provenance: reportedProvenance
+  };
   const resolved = {
     value: resolution.value,
-    provenance: resolution.provenance
+    provenance: reportedResolution.provenance
   };
-  const summary = summarizeConfigResolution(resolution, homeDir);
+  const summary = summarizeConfigResolution(reportedResolution, homeDir);
   const homeRelativeCwd = homeRelativePath(cwd, homeDir);
   const lspProblems = newLspConfigProblems();
   lspConfigOf(resolution.value, lspProblems);
@@ -17022,12 +17345,12 @@ async function effectiveConfig(options = {}) {
     // `disabledServerRecords` (#5141).
     recordCounts: countBy([
       ...resolution.records,
-      ...disabledRunnersOf(resolution).records,
+      ...disabledRunnersOf(policyResolution).records,
       ...disabledServerRecords(resolution, lspProblems)
     ], (record) => record.code),
     tools: LENS_TOOL_NAMES.map((name) => ({
       name,
-      enabled: resolveLensToolEnabled(name, resolved.value, void 0, options.noTools)
+      enabled: resolveLensToolEnabled(name, globalValue, projectRaw, options.noTools)
     })),
     ...fileOutsideCwd ? {
       file: {
@@ -17036,7 +17359,7 @@ async function effectiveConfig(options = {}) {
     } : absolute === void 0 ? {} : {
       file: await fileView(
         absolute,
-        resolution,
+        policyResolution,
         resolved,
         homeDir,
         cwd,
@@ -17208,10 +17531,10 @@ function buildSymbolSearchFileFilter(cwd, options) {
   };
 }
 function scopeEntryKeys(cwd, paths) {
-  return new Set(paths.map((entry) => normalizeEphemeralMapKey(path28.resolve(cwd, entry))));
+  return new Set(paths.map((entry) => normalizeEphemeralMapKey(path29.resolve(cwd, entry))));
 }
 function fileIsInScope(file, scope) {
-  let key = normalizeEphemeralMapKey(path28.resolve(file));
+  let key = normalizeEphemeralMapKey(path29.resolve(file));
   for (; ; ) {
     if (scope.has(key))
       return true;
@@ -17238,7 +17561,7 @@ function unknownLangRefusal(query, lang) {
 }
 function annotateSymbolSearchHitsWithGraph(hits, centrality, graph) {
   for (const hit of hits) {
-    const normalized = normalizeMapKey(path28.resolve(hit.file));
+    const normalized = normalizeMapKey(path29.resolve(hit.file));
     const fanIn = centrality.get(hit.file) ?? 0;
     let complexity;
     for (const symbolId of graph.symbolNodesByFile.get(normalized) ?? []) {
@@ -17302,7 +17625,7 @@ async function symbolSearch(query, cwd, limit = 20, options = {}) {
   let centrality;
   let results;
   try {
-    centrality = centralityFromReverseDeps(index, snapshot?.reverseDeps, (file) => normalizeMapKey(path28.resolve(file)));
+    centrality = centralityFromReverseDeps(index, snapshot?.reverseDeps, (file) => normalizeMapKey(path29.resolve(file)));
     const fileFilter = buildSymbolSearchFileFilter(cwd, options);
     results = searchWordIndex(index, query, {
       limit: effectiveLimit,
@@ -17313,7 +17636,7 @@ async function symbolSearch(query, cwd, limit = 20, options = {}) {
     warmLease.release();
   }
   const hits = results.map(toSymbolSearchHit);
-  const { getCachedReviewGraph } = await import("../chunk-2XALJI2K.js");
+  const { getCachedReviewGraph } = await import("../chunk-6NFCDN36.js");
   const graph = getCachedReviewGraph(cwd);
   if (graph)
     annotateSymbolSearchHitsWithGraph(hits, centrality, graph);
@@ -17331,7 +17654,7 @@ function coverageLine(coverage) {
   return `Index covers ${coverage.files} files${coverage.truncated ? " (capped \u2014 results may be incomplete)" : ""}.`;
 }
 function formatSymbolSearchRow(hit, position, cwd) {
-  const file = path28.relative(cwd, hit.file);
+  const file = path29.relative(cwd, hit.file);
   if (hit.kind === "file")
     return `  ${position}. ${file}`;
   const annotations = hit.annotations;
@@ -17359,7 +17682,7 @@ function renderCompactSymbolSearch(result, options) {
     footer.push(options.stalenessNote);
   const top = hits[0];
   if (top) {
-    footer.push(`Next: ${options.reportTool ?? "module_report"} ${path28.relative(options.cwd, top.file)}`);
+    footer.push(`Next: ${options.reportTool ?? "module_report"} ${path29.relative(options.cwd, top.file)}`);
   }
   if (footer.length > 0)
     sections.push(footer.join("\n"));
@@ -17367,17 +17690,17 @@ function renderCompactSymbolSearch(result, options) {
 }
 
 // dist/tools/ast-grep-replace.js
-import * as path32 from "node:path";
+import * as path33 from "node:path";
 
 // dist/clients/deps/typebox.js
 import { Type } from "typebox";
 
 // dist/clients/ast-grep-tool-logger.js
-import * as path29 from "node:path";
+import * as path30 from "node:path";
 var AG_LOG_DIR = getGlobalPiLensLogDir();
-var AG_LOG_FILE = path29.join(AG_LOG_DIR, "ast-grep-tools.log");
-var AG_LOG_BACKUP_FILE = path29.join(AG_LOG_DIR, "ast-grep-tools.log.1");
-var MAX_LOG_BYTES3 = Math.max(128 * 1024, Number.parseInt(process.env.PI_LENS_AST_GREP_LOG_MAX_BYTES ?? "1048576", 10) || 1048576);
+var AG_LOG_FILE = path30.join(AG_LOG_DIR, "ast-grep-tools.log");
+var AG_LOG_BACKUP_FILE = path30.join(AG_LOG_DIR, "ast-grep-tools.log.1");
+var MAX_LOG_BYTES3 = Math.max(128 * 1024, getLogLimit("astGrepMaxBytes"));
 var writer3 = createNdjsonLogger({
   filePath: AG_LOG_FILE,
   maxBytes: MAX_LOG_BYTES3,
@@ -17554,19 +17877,19 @@ function canonicalLanguage(lang) {
 }
 
 // dist/tools/shared.js
-import * as os4 from "node:os";
-import * as path31 from "node:path";
+import * as os5 from "node:os";
+import * as path32 from "node:path";
 
 // dist/clients/path-globs.js
-import * as fs19 from "node:fs";
-import * as path30 from "node:path";
+import * as fs20 from "node:fs";
+import * as path31 from "node:path";
 function fileMatchesPathGlobs(file, cwd, globs) {
-  const rel = path30.relative(cwd, file).split(path30.sep).join("/");
-  const abs = path30.resolve(file).split(path30.sep).join("/");
+  const rel = path31.relative(cwd, file).split(path31.sep).join("/");
+  const abs = path31.resolve(file).split(path31.sep).join("/");
   const options = { dot: true, nocase: process.platform === "win32" };
   const matches = (candidate, pattern) => minimatch(candidate, pattern, options) || minimatch(candidate, `${pattern}/**`, options);
   return globs.some((raw) => {
-    const within = path30.isAbsolute(raw) ? relativeInside(cwd, raw) : void 0;
+    const within = path31.isAbsolute(raw) ? relativeInside(cwd, raw) : void 0;
     if (within !== void 0)
       return matches(rel, toPosix(within) || "**");
     const pattern = toPosix(raw);
@@ -17577,10 +17900,10 @@ function hasGlobMagic(text) {
   return /[*?[{]/.test(text);
 }
 async function isGlobEntry(resolved, cwd) {
-  const spelled = relativeInside(path30.resolve(cwd), resolved) ?? resolved;
+  const spelled = relativeInside(path31.resolve(cwd), resolved) ?? resolved;
   if (!hasGlobMagic(spelled))
     return false;
-  return fs19.promises.lstat(resolved).then(() => false, (refusal) => {
+  return fs20.promises.lstat(resolved).then(() => false, (refusal) => {
     return refusal.code === "ENOENT" || refusal.code === "ENOTDIR";
   });
 }
@@ -17589,13 +17912,13 @@ function literalRoot(cwd, relative10) {
   for (const segment of relative10.split("/")) {
     if (hasGlobMagic(segment))
       break;
-    root = path30.join(root, segment);
+    root = path31.join(root, segment);
   }
   return root;
 }
 async function expandPathsEntry(entry, cwd, budget, options = {}) {
-  const cwdAbsolute = path30.resolve(cwd);
-  const absolute = path30.resolve(cwdAbsolute, entry);
+  const cwdAbsolute = path31.resolve(cwd);
+  const absolute = path31.resolve(cwdAbsolute, entry);
   if (!await isGlobEntry(absolute, cwdAbsolute))
     return { entries: [absolute], root: cwdAbsolute };
   const relative10 = relativeInside(cwdAbsolute, absolute);
@@ -17697,7 +18020,7 @@ async function readPathsArgument(raw, options) {
   const base = options.cwd || ".";
   const absent = options.absent ?? "none";
   if (raw === void 0 || raw === null) {
-    return { entries: absent === "cwd" ? [path31.resolve(base)] : [] };
+    return { entries: absent === "cwd" ? [path32.resolve(base)] : [] };
   }
   if (!Array.isArray(raw))
     return { entries: [], refusal: "paths must be an array of strings" };
@@ -17760,11 +18083,31 @@ function defaultedCwdHomeRefusal(paths, cwd) {
   if (paths?.length)
     return void 0;
   const spelling = cwd || ".";
-  if (!isAtOrAboveHomeDir(realpathOrResolve(spelling), realpathOrResolve(os4.homedir())))
+  if (!isAtOrAboveHomeDir(realpathOrResolve(spelling), realpathOrResolve(os5.homedir())))
     return void 0;
   return {
     reason: "defaulted cwd resolves at or above home directory",
     text: `Refused: no \`paths\` given and the working directory (${spelling}) resolves at or above the home directory \u2014 this would reach every unrelated tree under your home. Pass explicit \`paths\`, or run from a project directory.`
+  };
+}
+function astGrepSharedParams() {
+  return {
+    lang: Type.String({
+      description: "Language id, e.g. typescript, tsx, python, go."
+    }),
+    strictness: Type.Optional(Type.String({
+      enum: ["smart", "relaxed", "ast", "cst", "signature", "template"],
+      description: "Match strictness; default smart."
+    })),
+    relational: {
+      insideKind: Type.Optional(Type.String({ description: "Ancestor AST node kind filter." })),
+      hasKind: Type.Optional(Type.String({ description: "Immediate child AST node kind filter." })),
+      hasDescendantKind: Type.Optional(Type.String({
+        description: "Recursive descendant AST node kind filter."
+      })),
+      follows: Type.Optional(Type.String({ description: "Preceding sibling pattern filter." })),
+      precedes: Type.Optional(Type.String({ description: "Following sibling pattern filter." }))
+    }
   };
 }
 var LANGUAGES = [
@@ -17824,6 +18167,7 @@ function lineCount(value) {
   return lines;
 }
 function createAstGrepReplaceTool(astGrepClient2, captureLineage, getFlag) {
+  const shared = astGrepSharedParams();
   return {
     name: "ast_grep_replace",
     label: "AST Replace",
@@ -17847,32 +18191,13 @@ function createAstGrepReplaceTool(astGrepClient2, captureLineage, getFlag) {
       rewrite: Type.String({
         description: "Replacement using meta-variables from pattern"
       }),
-      lang: Type.String({
-        description: "Language id, e.g. typescript, tsx, python, go."
-      }),
+      lang: shared.lang,
       paths: Type.Optional(Type.Array(Type.String(), {
         description: `Specific files/folders. ${PATHS_GLOB_CLAUSE}`
       })),
-      insideKind: Type.Optional(Type.String({
-        description: "Ancestor AST node kind filter."
-      })),
-      hasKind: Type.Optional(Type.String({
-        description: "Immediate child AST node kind filter."
-      })),
-      hasDescendantKind: Type.Optional(Type.String({
-        description: "Recursive descendant AST node kind filter."
-      })),
-      follows: Type.Optional(Type.String({
-        description: "Preceding sibling pattern filter."
-      })),
-      precedes: Type.Optional(Type.String({
-        description: "Following sibling pattern filter."
-      })),
+      ...shared.relational,
       apply: Type.Optional(Type.Boolean({ description: "Apply changes (default: false)" })),
-      strictness: Type.Optional(Type.String({
-        enum: ["smart", "relaxed", "ast", "cst", "signature", "template"],
-        description: "Match strictness; default smart."
-      }))
+      strictness: shared.strictness
     }),
     async execute(_toolCallId, params, _signal, _onUpdate, ctx) {
       const lineage = captureLineage?.();
@@ -17963,7 +18288,7 @@ function createAstGrepReplaceTool(astGrepClient2, captureLineage, getFlag) {
         };
       }
       const searchPaths = pathsRead.entries;
-      const sessionRoot = path32.resolve(ctx.cwd ?? process.cwd());
+      const sessionRoot = path33.resolve(ctx.cwd ?? process.cwd());
       if (applyFlag && getFlag?.("no-autofix", sessionRoot)) {
         const reason = "ast_grep_replace refused: apply is disabled by the no-autofix flag (autofix.enabled=false); a preview with apply: false is still allowed";
         logOutcome("error", { errorRaw: reason });
@@ -18309,6 +18634,7 @@ function astGrepDumpCompatibilityResult(params, surface) {
   };
 }
 function createAstGrepSearchTool(astGrepClient2) {
+  const shared = astGrepSharedParams();
   return {
     name: "ast_grep_search",
     label: "AST Search",
@@ -18331,9 +18657,7 @@ function createAstGrepSearchTool(astGrepClient2) {
     parameters: Type.Object({
       dump: Type.Optional(Type.Boolean()),
       pattern: Type.Optional(Type.String({ description: "AST pattern." })),
-      lang: Type.String({
-        description: "Language id, e.g. typescript, tsx, python, go."
-      }),
+      lang: shared.lang,
       paths: Type.Optional(Type.Array(Type.String(), {
         maxItems: MAX_PATHS_ENTRIES,
         description: `Files or directories to search. ${PATHS_GLOB_CLAUSE}`
@@ -18347,21 +18671,7 @@ function createAstGrepSearchTool(astGrepClient2) {
       nodeKind: Type.Optional(Type.String({
         description: "AST node kind without a pattern."
       })),
-      insideKind: Type.Optional(Type.String({
-        description: "Ancestor AST node kind filter."
-      })),
-      hasKind: Type.Optional(Type.String({
-        description: "Immediate child AST node kind filter."
-      })),
-      hasDescendantKind: Type.Optional(Type.String({
-        description: "Recursive descendant AST node kind filter."
-      })),
-      follows: Type.Optional(Type.String({
-        description: "Preceding sibling pattern filter."
-      })),
-      precedes: Type.Optional(Type.String({
-        description: "Following sibling pattern filter."
-      })),
+      ...shared.relational,
       rule: Type.Optional(Type.String({
         description: "Raw ast-grep YAML rule."
       })),
@@ -18374,10 +18684,7 @@ function createAstGrepSearchTool(astGrepClient2) {
       groupByFile: Type.Optional(Type.Boolean({
         description: "Group matches by file."
       })),
-      strictness: Type.Optional(Type.String({
-        enum: ["smart", "relaxed", "ast", "cst", "signature", "template"],
-        description: "Match strictness; default smart."
-      })),
+      strictness: shared.strictness,
       validateOnly: Type.Optional(Type.Boolean({
         description: "Validate without scanning."
       }))
@@ -18786,10 +19093,10 @@ ${hint}` : `${output}${paginationNote}`;
 }
 
 // dist/tools/lens-diagnostics.js
-import { promises as fs23 } from "node:fs";
+import { promises as fs24 } from "node:fs";
 import * as fsSync from "node:fs";
-import * as os7 from "node:os";
-import * as path39 from "node:path";
+import * as os8 from "node:os";
+import * as path40 from "node:path";
 
 // dist/clients/project-diagnostics/extractors.js
 var WARM_TRIGGER = {
@@ -18847,14 +19154,14 @@ function reasonFromAvailabilityVerdict(tool, verdict) {
 }
 
 // dist/clients/project-diagnostics/fresh-fetch.js
-import * as fs21 from "node:fs";
-import * as os5 from "node:os";
-import * as path37 from "node:path";
+import * as fs22 from "node:fs";
+import * as os6 from "node:os";
+import * as path38 from "node:path";
 
 // dist/clients/project-diagnostics/runner-adapters/jscpd.js
-import * as path33 from "node:path";
+import * as path34 from "node:path";
 function resolveClonePath(cwd, file) {
-  return path33.isAbsolute(file) ? file : path33.resolve(cwd, file);
+  return path34.isAbsolute(file) ? file : path34.resolve(cwd, file);
 }
 function jscpdCloneToProjectDiagnostics(cwd, clone) {
   const a = resolveClonePath(cwd, clone.fileA);
@@ -18867,7 +19174,7 @@ function jscpdCloneToProjectDiagnostics(cwd, clone) {
     tool: "jscpd",
     runner: "jscpd",
     rule: "jscpd:duplicate",
-    message: `Duplicate code (${clone.lines} lines) \u2014 also at ${path33.relative(cwd, otherFile)}:${otherLine}`,
+    message: `Duplicate code (${clone.lines} lines) \u2014 also at ${path34.relative(cwd, otherFile)}:${otherLine}`,
     source: "project-scan"
   });
   return [
@@ -18882,16 +19189,16 @@ function jscpdResultToProjectDiagnostics(cwd, result) {
 }
 
 // dist/clients/project-diagnostics/runner-adapters/madge.js
-import * as path34 from "node:path";
+import * as path35 from "node:path";
 function resolveCyclePath(cwd, file) {
-  return path34.isAbsolute(file) ? file : path34.resolve(cwd, file);
+  return path35.isAbsolute(file) ? file : path35.resolve(cwd, file);
 }
 function cycleMembers(dep) {
   return dep.path.length > 0 ? dep.path : [dep.file];
 }
 function circularDepToProjectDiagnostics(cwd, dep) {
   const members = cycleMembers(dep);
-  const rendered = `${members.map((f) => path34.basename(f)).join(" \u2192 ")} \u2192 ${path34.basename(members[0] ?? "")}`;
+  const rendered = `${members.map((f) => path35.basename(f)).join(" \u2192 ")} \u2192 ${path35.basename(members[0] ?? "")}`;
   return members.map((file) => ({
     filePath: resolveCyclePath(cwd, file),
     severity: "warning",
@@ -18917,7 +19224,7 @@ function circularDepsToProjectDiagnostics(cwd, circular) {
 }
 
 // dist/clients/project-diagnostics/runner-adapters/opengrep.js
-import * as path35 from "node:path";
+import * as path36 from "node:path";
 function severityFor(raw) {
   switch (raw.toUpperCase()) {
     case "ERROR":
@@ -18932,7 +19239,7 @@ function opengrepFindingToProjectDiagnostic(cwd, finding) {
   const { severity, blocking } = severityFor(finding.severity);
   const cweSuffix = finding.cwe?.length ? ` (${finding.cwe[0]})` : "";
   return {
-    filePath: path35.isAbsolute(finding.path) ? finding.path : path35.resolve(cwd, finding.path),
+    filePath: path36.isAbsolute(finding.path) ? finding.path : path36.resolve(cwd, finding.path),
     line: finding.startLine,
     column: finding.startCol,
     severity,
@@ -18951,8 +19258,8 @@ function opengrepResultToProjectDiagnostics(cwd, result) {
 }
 
 // dist/clients/project-diagnostics/runner-adapters/runner-findings.js
-import * as fs20 from "node:fs";
-import * as path36 from "node:path";
+import * as fs21 from "node:fs";
+import * as path37 from "node:path";
 function failureMessage(failure) {
   const firstLine2 = failure.message.split("\n")[0]?.slice(0, 300) ?? "";
   return firstLine2 ? `${failure.name}: ${firstLine2}` : failure.name;
@@ -19018,7 +19325,7 @@ function testRunnerFindingsToProjectDiagnostics(cache, cwd, runtime) {
     return [];
   const validation = cwd ? validateAdvisoryProvenance(cache, cwd, runtime) : { status: "unknown", reasons: ["validation-context-missing"] };
   const root = cwd ?? process.cwd();
-  const missingKeys = new Set((cache.provenance?.files ?? []).filter((file) => !fs20.existsSync(path36.resolve(root, file.path))).map((file) => advisoryPathKey(file.path, root)));
+  const missingKeys = new Set((cache.provenance?.files ?? []).filter((file) => !fs21.existsSync(path37.resolve(root, file.path))).map((file) => advisoryPathKey(file.path, root)));
   const historical = cache.superseded === true || cache.stale === true || validation.status !== "current";
   return cache.results.filter((result) => !missingKeys.has(advisoryPathKey(result.file, root))).flatMap((result) => testResultToProjectDiagnostics(result, historical)).map((diagnostic) => historical ? {
     ...diagnostic,
@@ -19048,12 +19355,12 @@ function laneObservedAtMs(scannedAt, startedAtMs) {
   return parseScannedAtMs(scannedAt) ?? startedAtMs;
 }
 async function fetchFreshProjectDiagnostics(cacheManager2, cwd, clients, signal, options = {}) {
-  const requestedRoot = options.analysisRoot === void 0 ? cwd : path37.resolve(cwd, options.analysisRoot);
+  const requestedRoot = options.analysisRoot === void 0 ? cwd : path38.resolve(cwd, options.analysisRoot);
   let analysisRoot;
   let analysisRootValidation;
   if (options.analysisRoot !== void 0) {
     try {
-      if (!fs21.statSync(requestedRoot).isDirectory()) {
+      if (!fs22.statSync(requestedRoot).isDirectory()) {
         throw new Error("is not a directory");
       }
       analysisRoot = realpathOrResolve(requestedRoot);
@@ -19087,7 +19394,7 @@ async function fetchFreshProjectDiagnostics(cacheManager2, cwd, clients, signal,
     analysisRoot = realpathOrResolve(cwd);
   }
   const unsafeRootReason = "the analysis root resolves at or above the home directory; heavyweight analyzers refuse to walk from there (#747)";
-  const homeRoot = realpathOrResolve(options.homeDir ?? os5.homedir());
+  const homeRoot = realpathOrResolve(options.homeDir ?? os6.homedir());
   if (options.analysisRoot !== void 0) {
     const unsafeExplicitRoot = !isSameOrWithin(homeRoot, analysisRoot) || isSameOrWithin(analysisRoot, homeRoot);
     analysisRootValidation = unsafeExplicitRoot ? {
@@ -19211,11 +19518,11 @@ async function fetchFreshProjectDiagnostics(cacheManager2, cwd, clients, signal,
     // jscpd — duplicate code detection. Cache key varies with TS-project
     // detection, exactly mirroring session_start's own logic.
     task("jscpd", async () => {
-      if (!await clients.jscpdClient.ensureAvailable()) {
+      if (!await clients.jscpdClient.ensureAvailable(analysisRoot)) {
         markCold("jscpd", reasonFromAvailabilityVerdict("jscpd", clients.jscpdClient.getAvailabilityVerdict?.()));
         return;
       }
-      const isTsProject = fs21.existsSync(path37.join(analysisRoot, "tsconfig.json"));
+      const isTsProject = fs22.existsSync(path38.join(analysisRoot, "tsconfig.json"));
       const scannerKey = isTsProject ? "jscpd-ts" : "jscpd";
       const startMs = Date.now();
       const result = await clients.jscpdClient.scan(analysisRoot, void 0, void 0, isTsProject);
@@ -19522,13 +19829,13 @@ function makeProgressReporter(onUpdate, label, throttleMs = 250) {
 }
 
 // dist/tools/lsp-diagnostics.js
-import * as fs22 from "node:fs";
-import * as path38 from "node:path";
+import * as fs23 from "node:fs";
+import * as path39 from "node:path";
 
 // dist/clients/out-of-band-changes.js
 import { promises as fsp } from "node:fs";
-import * as os6 from "node:os";
-import { basename as basename7, join as join18, relative as relative7 } from "node:path";
+import * as os7 from "node:os";
+import { basename as basename8, join as join19, relative as relative7 } from "node:path";
 
 // dist/clients/disk-changes.js
 var DISK_CHANGE_ORIGINS = [
@@ -19855,7 +20162,7 @@ var INSTALL_MARKERS = [
   ".yarn-integrity"
 ];
 var VENV_LIB_DIR = "lib";
-var VENV_WINDOWS_SITE_PACKAGES = join18("Lib", "site-packages");
+var VENV_WINDOWS_SITE_PACKAGES = join19("Lib", "site-packages");
 var VENV_INTERPRETER_DIRS_MAX = 4;
 var DECLARATION_WALK_MAX_DIRS = 4096;
 var DECLARATION_WALK_MAX_FILES = 2048;
@@ -19877,23 +20184,23 @@ function demandsWalk(trigger, walk) {
 }
 var fingerprint = (stat) => `${stat.ino}:${stat.size}:${stat.mtimeMs}`;
 var fingerprintChangedAt = (print) => Number(print.slice(print.lastIndexOf(":") + 1));
-var isBelowRootConfig = (filePath) => BELOW_ROOT_CONFIG_FILE_NAMES.has(basename7(filePath));
+var isBelowRootConfig = (filePath) => BELOW_ROOT_CONFIG_FILE_NAMES.has(basename8(filePath));
 function diffServerConfigs(root, before, after) {
-  return diffDeclarations(new Map([...before].map(([name, print]) => [join18(root, name), print])), new Map([...after].map(([name, print]) => [join18(root, name), print])));
+  return diffDeclarations(new Map([...before].map(([name, print]) => [join19(root, name), print])), new Map([...after].map(([name, print]) => [join19(root, name), print])));
 }
 async function readVenvInstallParts(root, listed) {
   const targets = [];
   for (const name of PROJECT_VENV_DIR_NAMES) {
     if (!listed.has(name))
       continue;
-    const venvRoot = join18(root, name);
+    const venvRoot = join19(root, name);
     targets.push({
       label: `${name}/${VENV_WINDOWS_SITE_PACKAGES}`,
-      dir: join18(venvRoot, VENV_WINDOWS_SITE_PACKAGES)
+      dir: join19(venvRoot, VENV_WINDOWS_SITE_PACKAGES)
     });
     let interpreters;
     try {
-      interpreters = await fsp.readdir(join18(venvRoot, VENV_LIB_DIR), {
+      interpreters = await fsp.readdir(join19(venvRoot, VENV_LIB_DIR), {
         withFileTypes: true
       });
     } catch {
@@ -19904,7 +20211,7 @@ async function readVenvInstallParts(root, listed) {
     for (const interpreter of interpreterDirs) {
       targets.push({
         label: `${name}/${VENV_LIB_DIR}/${interpreter.name}/site-packages`,
-        dir: join18(venvRoot, VENV_LIB_DIR, interpreter.name, "site-packages")
+        dir: join19(venvRoot, VENV_LIB_DIR, interpreter.name, "site-packages")
       });
     }
   }
@@ -19938,7 +20245,7 @@ async function readInstallStamp(root) {
       names.push(`node_modules/${marker}`);
     let link;
     try {
-      link = await fsp.lstat(join18(root, "node_modules"));
+      link = await fsp.lstat(join19(root, "node_modules"));
     } catch {
       link = void 0;
     }
@@ -19954,7 +20261,7 @@ async function readInstallStamp(root) {
   const [statted, venvParts] = await Promise.all([
     Promise.all([...names, ...configNames].map(async (name) => {
       try {
-        const stat = await fsp.stat(join18(root, name));
+        const stat = await fsp.stat(join19(root, name));
         return {
           part: `${name}=${fingerprint(stat)}`,
           changedAt: stat.mtimeMs
@@ -20009,11 +20316,11 @@ async function walkDeclarations(root) {
       for (const entry of entries) {
         if (entry.isDirectory()) {
           if (!isExcludedDirName(entry.name))
-            queue.push(join18(dir, entry.name));
+            queue.push(join19(dir, entry.name));
         } else if (entry.isFile() && (DECLARATION_FILE.test(entry.name) || // #5501 r3: a member manifest below the root. The root's own are
         // statted with the install stamp, so the walk skips them.
         dir !== root && BELOW_ROOT_CONFIG_FILE_NAMES.has(entry.name))) {
-          found.push(join18(dir, entry.name));
+          found.push(join19(dir, entry.name));
         }
       }
       if (found.length > DECLARATION_WALK_MAX_FILES)
@@ -20092,7 +20399,7 @@ function firstLookFreshConfigs(root, rootConfigs, walked, since) {
   const fresh = [];
   for (const [name, print] of rootConfigs ?? [])
     if (fingerprintChangedAt(print) >= floor)
-      fresh.push({ filePath: join18(root, name), type: 2 });
+      fresh.push({ filePath: join19(root, name), type: 2 });
   for (const [filePath, print] of walked ?? [])
     if (isBelowRootConfig(filePath) && fingerprintChangedAt(print) >= floor)
       fresh.push({ filePath, type: 2 });
@@ -20109,7 +20416,7 @@ function earliestOverlappingLaunch(root, clients) {
 function lookForOutOfBandChanges(root, trigger, runtime, options = {}) {
   if (options.signal?.aborted)
     return Promise.resolve();
-  const homeRoot = isAtOrAboveHomeDir(realpathOrResolve(root), realpathOrResolve(os6.homedir()));
+  const homeRoot = isAtOrAboveHomeDir(realpathOrResolve(root), realpathOrResolve(os7.homedir()));
   if (homeRoot)
     recordDegradationOnce({
       kind: "lsp-declaration-look-capped",
@@ -20354,7 +20661,7 @@ async function collectFiles(dir, extensions, maxFiles, isIgnored = () => false) 
       return;
     let entries;
     try {
-      entries = await fs22.promises.readdir(current, { withFileTypes: true });
+      entries = await fs23.promises.readdir(current, { withFileTypes: true });
     } catch {
       return;
     }
@@ -20363,11 +20670,11 @@ async function collectFiles(dir, extensions, maxFiles, isIgnored = () => false) 
         return;
       if (entry.isSymbolicLink())
         continue;
-      const full = path38.join(current, entry.name);
+      const full = path39.join(current, entry.name);
       if (entry.isDirectory()) {
         if (!isExcludedDirName(entry.name) && !isIgnored(full, true))
           await walk(full);
-      } else if (entry.isFile() && extensions.includes(path38.extname(full))) {
+      } else if (entry.isFile() && extensions.includes(path39.extname(full))) {
         if (isIgnored(full, false))
           continue;
         files.push(full);
@@ -20484,7 +20791,7 @@ function createLspDiagnosticsTool(nextWriteIndex, onConfirmedNoBlockers, getServ
       const absPath = normalizeMapKey(typedParams.pathAlreadyResolved === true ? rawPath : resolveHostToolPath(rawPath, cwd));
       let stat;
       try {
-        stat = fs22.statSync(absPath);
+        stat = fs23.statSync(absPath);
       } catch {
         return {
           content: [
@@ -20536,7 +20843,7 @@ async function collectDiagnosticsForFile(absPath, lspService, scanRoot, waitMs, 
   let content;
   let touched;
   try {
-    content = fs22.readFileSync(absPath, "utf-8");
+    content = fs23.readFileSync(absPath, "utf-8");
     const contentLimit = explicitQuery ? exceedsExplicitQueryLimits(content) : exceedsLspSyncLimits(content);
     if (contentLimit.tooLarge) {
       const reason = `file too large for LSP diagnostics (${contentLimit.reason})`;
@@ -20813,7 +21120,7 @@ async function collectFileDiagnosticResult(file, severity, lspService, waitMs, n
   const scannedAt = Date.now();
   let stat;
   try {
-    stat = fs22.statSync(file);
+    stat = fs23.statSync(file);
     if (!stat.isFile()) {
       return { file, diagnostics: [], error: `${file}: not a file` };
     }
@@ -20925,7 +21232,8 @@ async function collectFileDiagnosticResult(file, severity, lspService, waitMs, n
       filePath: file,
       writeIndex,
       coveredSources: coveredSourcesForCheck(file, serverScope, unconfirmedServerIds, excludeServerIds),
-      cwd
+      cwd,
+      observedAt: scannedAt
     });
   }
   if (cacheCtx && scopeKey !== void 0 && confirmation !== "unconfirmed" && diagnosticsUnsupportedServerIds.length === 0 && unconfirmedServerIds.length === 0) {
@@ -21037,7 +21345,8 @@ async function runFileDiagnostics(absPath, severity, lspService, waitMs, nextWri
       filePath: absPath,
       writeIndex,
       coveredSources: coveredSourcesForCheck(absPath, serverScope, unconfirmedServerIds, excludeServerIds),
-      cwd
+      cwd,
+      observedAt
     });
   }
   const primaryId = primaryServerId(absPath);
@@ -21385,7 +21694,7 @@ async function expandPathsToFiles(cwd, rawPaths, pathsAlreadyResolved = false) {
     const abs = normalizeMapKey(pathsAlreadyResolved ? entry : resolveHostToolPath(entry, cwd));
     let stat;
     try {
-      stat = fs22.statSync(abs);
+      stat = fs23.statSync(abs);
     } catch {
     }
     if (stat?.isDirectory()) {
@@ -21593,7 +21902,7 @@ async function runDirectoryDiagnostics(absPath, severity, lspService, options) {
     reason: batchOutcomeReason(result)
   }));
   const auxiliaryOnlyLine = auxiliaryOnlyFindingsLine(results);
-  const tooLargeLines = renderBatchOutcomeLines(outcomeDetails, (file) => path38.relative(absPath, file));
+  const tooLargeLines = renderBatchOutcomeLines(outcomeDetails, (file) => path39.relative(absPath, file));
   const withheldDirectory = mergeWithheld(results.map((r) => r.withheldCompile));
   const withheldDisclosure = withheldCompileNote(withheldDirectory);
   let text;
@@ -21635,7 +21944,7 @@ async function runDirectoryDiagnostics(absPath, severity, lspService, options) {
     ];
     const toRelative = (d) => ({
       ...d,
-      file: path38.relative(absPath, d.file)
+      file: path39.relative(absPath, d.file)
     });
     if (primaryDisplay.length > 0) {
       lines.push(`Primary findings (${primaryDisplay.length}):`);
@@ -21668,7 +21977,7 @@ async function runDirectoryDiagnostics(absPath, severity, lspService, options) {
       filesScanned: filesToProcess.length,
       capped: wasCapped,
       diagnostics: display.map((d) => ({
-        file: path38.relative(absPath, d.file),
+        file: path39.relative(absPath, d.file),
         line: d.line,
         character: d.character,
         severity: d.severity,
@@ -21743,7 +22052,7 @@ async function findFullScanBindingMismatches(results) {
       result.boundToCurrentDisk !== true && result.contentHash !== void 0
     ) {
       try {
-        const content = await fs23.readFile(result.filePath, "utf-8");
+        const content = await fs24.readFile(result.filePath, "utf-8");
         if (hashDiagnosticContent(content) !== result.contentHash) {
           mismatched.add(result);
         }
@@ -21753,7 +22062,7 @@ async function findFullScanBindingMismatches(results) {
     sinceYield += 1;
     if (sinceYield >= FULL_SCAN_BINDING_YIELD_EVERY) {
       sinceYield = 0;
-      await new Promise((resolve33) => setImmediate(resolve33));
+      await new Promise((resolve32) => setImmediate(resolve32));
     }
   }
   return mismatched;
@@ -21772,6 +22081,7 @@ async function applyDeclarationRule(filePath, diagnostics) {
 function createLensDiagnosticsTool(cacheManager2, getCwd, getLspService = getLSPService, flushPending = async () => {
 }, nextWriteIndex, captureLspStatusRepaint, getRuntime, isLensGuardEnabled2 = () => true, getFlag) {
   const lspProbe = createLspDiagnosticsTool(nextWriteIndex, (info) => {
+    forgetCascadePendingNeighbor(info.filePath, info.observedAt, info.coveredSources);
     const runtime = getRuntime?.();
     if (!runtime)
       return;
@@ -21803,7 +22113,7 @@ function createLensDiagnosticsTool(cacheManager2, getCwd, getLspService = getLSP
         const files2 = details.filesChecked ?? details.filesScanned ?? 0;
         const noun = count === 1 ? "diagnostic" : "diagnostics";
         const filePath = typeof details?.filePath === "string" ? details.filePath : Array.isArray(args?.paths) && args.paths.length === 1 && typeof args.paths[0] === "string" ? args.paths[0] : void 0;
-        const singleFile = (details?.mode === "file" || files2 === 1) && typeof filePath === "string" ? ` ${path39.basename(filePath)}` : "";
+        const singleFile = (details?.mode === "file" || files2 === 1) && typeof filePath === "string" ? ` ${path40.basename(filePath)}` : "";
         const scope = files2 > 1 ? ` across ${files2} files` : singleFile;
         if (isError)
           return `lens_diagnostics lsp \u2014 ${text.split("\n")[0] ?? "error"}`;
@@ -22046,7 +22356,11 @@ function createLensDiagnosticsTool(cacheManager2, getCwd, getLspService = getLSP
           }
         });
         const scopedStalePaths = stalePaths.filter(createScopedFileFilter(cwd, pathsScope));
-        return formatAllMode(cwd, severity, void 0, void 0, scopedStalePaths.length, pathsScope, void 0, { stalePaths: scopedStalePaths, host: ctx.host ?? "pi" });
+        return formatAllMode(cwd, severity, void 0, void 0, scopedStalePaths.length, pathsScope, void 0, { stalePaths: scopedStalePaths, host: ctx.host ?? "pi" }, void 0, blockerRecordsFor(getRuntime?.(), {
+          host: ctx.host ?? "pi",
+          cwd,
+          sessionId: ctx.sessionManager?.getSessionId?.()
+        }));
       }
       if (mode === "full") {
         const ceiling = AbortSignal.timeout(FULL_SCAN_WALL_CLOCK_MS);
@@ -22066,6 +22380,7 @@ function createLensDiagnosticsTool(cacheManager2, getCwd, getLspService = getLSP
           runtime: getRuntime?.(),
           analysisRoot: typeof params.analysisRoot === "string" ? params.analysisRoot : void 0,
           host: ctx.host ?? "pi",
+          sessionId: ctx.sessionManager?.getSessionId?.(),
           // #4944: the sweep leaves an auxiliary the operator turned off
           // (`--no-ast-grep`, `astGrep.enabled=false`) unstarted, as the
           // `source=lsp` probe does; #5287: and an opt-in one they turned on.
@@ -22074,7 +22389,7 @@ function createLensDiagnosticsTool(cacheManager2, getCwd, getLspService = getLSP
           }
         });
       }
-      return formatDeltaMode(cacheManager2, cwd, severity, pathsScope);
+      return formatDeltaMode(cacheManager2, cwd, severity, pathsScope, ctx.host);
     }
   };
 }
@@ -22101,7 +22416,7 @@ function appendProjectDiagnosticsDeltaLines(groups, cwd, report, severity, inclu
   const diagnostics = [...gated.live, ...gated.stale];
   const byFile = /* @__PURE__ */ new Map();
   for (const diagnostic of diagnostics) {
-    const filePath = path39.resolve(diagnostic.filePath);
+    const filePath = path40.resolve(diagnostic.filePath);
     const bucket = byFile.get(filePath) ?? [];
     bucket.push(diagnostic);
     byFile.set(filePath, bucket);
@@ -22274,7 +22589,7 @@ function getDeltaFileGroup(groups, cwd, filePath) {
   }
   return group;
 }
-function formatDeltaMode(cacheManager2, cwd, severity, pathsScope) {
+function formatDeltaMode(cacheManager2, cwd, severity, pathsScope, host) {
   const actionableEntry = cacheManager2.readCache("actionable-warnings", cwd);
   const qualityEntry = cacheManager2.readCache("code-quality-warnings", cwd);
   const reverifyIncompletePaths = new Set((actionableEntry?.data?.files ?? []).filter((file) => file.reVerifyIncomplete).map((file) => normalizeMapKey(file.filePath)));
@@ -22364,7 +22679,7 @@ function formatDeltaMode(cacheManager2, cwd, severity, pathsScope) {
       text += ` ${carriedIssues} finding${carriedIssues === 1 ? "" : "s"} across ${carried.length} file${carried.length === 1 ? "" : "s"} carried over from earlier this session \u2014 use mode=all to see them.`;
     }
     const uncheckedSummaries = getFileDiagnosticSummaries().filter((f) => includeFile(f.filePath) && f.uncheckedReason !== void 0);
-    const uncheckedDeltaLine = uncheckedFilesLine(uncheckedSummaries, cwd);
+    const uncheckedDeltaLine = uncheckedFilesLine(uncheckedSummaries, cwd, host);
     if (uncheckedDeltaLine)
       text += `
 ${uncheckedDeltaLine}`;
@@ -22396,7 +22711,7 @@ Summary (turn delta): ${aw} actionable warning${aw === 1 ? "" : "s"} \xB7 ${cq} 
 function createCurrentIgnoreFilter(cwd) {
   try {
     const matcher = getProjectIgnoreMatcher(cwd);
-    return (filePath) => !matcher.isIgnored(path39.resolve(filePath), false);
+    return (filePath) => !matcher.isIgnored(path40.resolve(filePath), false);
   } catch {
     return () => true;
   }
@@ -22426,9 +22741,9 @@ function resolvePathsScope(entries) {
   }
   const fileKeys = new Set(fileEntries.map((f) => normalizeFilePath(f)));
   const dirPrefixes = dirEntries.map((d) => normalizeFilePath(d));
-  const includeExplicitFile = (filePath) => fileKeys.has(normalizeFilePath(path39.resolve(filePath)));
+  const includeExplicitFile = (filePath) => fileKeys.has(normalizeFilePath(path40.resolve(filePath)));
   const includeFile = (filePath) => {
-    const key = normalizeFilePath(path39.resolve(filePath));
+    const key = normalizeFilePath(path40.resolve(filePath));
     if (fileKeys.has(key))
       return true;
     return dirPrefixes.some((prefix) => isWithinForm(key, prefix));
@@ -22449,7 +22764,7 @@ function pathsScopeCacheOnlyNote(scope) {
 function pathsScopeMissingNote(scope) {
   if (!scope || scope.missing.length === 0)
     return "";
-  const shown2 = scope.missing.slice(0, 10).map((p) => path39.basename(p));
+  const shown2 = scope.missing.slice(0, 10).map((p) => path40.basename(p));
   const more = scope.missing.length > shown2.length ? ` (+${scope.missing.length - shown2.length} more)` : "";
   return `
 
@@ -22740,7 +23055,7 @@ function mergeDiagnosticsWithWidgetSummaries(widgetSummaries, lspResults, projec
     byFile.set(fileKey, summarizeDiagnostics(existing?.filePath ?? filePath, diagnostics, existing?.hasFinalSnapshot ?? true, existing));
   };
   for (const summary of widgetSummaries) {
-    const filePath = path39.resolve(summary.filePath);
+    const filePath = path40.resolve(summary.filePath);
     const fileKey = normalizeMapKey(summary.filePath);
     if (authoritativeLspFiles?.has(fileKey))
       continue;
@@ -22769,7 +23084,7 @@ function mergeDiagnosticsWithWidgetSummaries(widgetSummaries, lspResults, projec
     }
   }
   for (const result of lspResults) {
-    const filePath = path39.resolve(result.filePath);
+    const filePath = path40.resolve(result.filePath);
     for (const diagnostic of result.diagnostics ?? []) {
       addDiagnostic(filePath, {
         ...lspDiagnosticToWidget(diagnostic),
@@ -22789,12 +23104,12 @@ function mergeDiagnosticsWithWidgetSummaries(widgetSummaries, lspResults, projec
     });
   }
   for (const diagnostic of projectSnapshot?.diagnostics ?? []) {
-    addDiagnostic(path39.resolve(diagnostic.filePath), projectDiagnosticToWidget(diagnostic, diagnostic.filePath));
+    addDiagnostic(path40.resolve(diagnostic.filePath), projectDiagnosticToWidget(diagnostic, diagnostic.filePath));
   }
   for (const diagnostic of deltaDiagnostics) {
     const widget = projectDiagnosticToWidget(diagnostic, diagnostic.filePath);
     const observedAt = widget.observedAt ?? deltaObservedAt;
-    addDiagnostic(path39.resolve(diagnostic.filePath), {
+    addDiagnostic(path40.resolve(diagnostic.filePath), {
       ...widget,
       ...observedAt !== void 0 && { observedAt }
     });
@@ -22807,7 +23122,7 @@ async function applyInlineSuppressionsToSummaries(summaries, cwd, policyMap, dis
       return summary;
     let content;
     try {
-      content = await fs23.readFile(summary.filePath, "utf8");
+      content = await fs24.readFile(summary.filePath, "utf8");
     } catch {
       const policyKept2 = applyRulePolicy(summary.diagnostics, policyMap, {
         root: cwd,
@@ -23036,7 +23351,7 @@ async function formatFullMode(cwd, severity, lspService, cacheManager2, options 
         unreconciledFiles.add(fileKey);
         recordDegradationOnce({
           kind: "diagnostic-retained-unreconciled",
-          subject: `${path39.resolve(result2.filePath)}:lsp`,
+          subject: `${path40.resolve(result2.filePath)}:lsp`,
           reason: "confirmed diagnostic result could not replace retained widget state"
         });
       }
@@ -23044,7 +23359,7 @@ async function formatFullMode(cwd, severity, lspService, cacheManager2, options 
       unreconciledFiles.add(fileKey);
       recordDegradationOnce({
         kind: "diagnostic-retained-unreconciled",
-        subject: `${path39.resolve(result2.filePath)}:lsp`,
+        subject: `${path40.resolve(result2.filePath)}:lsp`,
         reason: "confirmed diagnostic result failed during widget reconciliation"
       });
     }
@@ -23152,7 +23467,10 @@ async function formatFullMode(cwd, severity, lspService, cacheManager2, options 
       analyzers: extracted.dispositionSuppressed ?? 0,
       analyzersByLane: extracted.dispositionSuppressedByLane ?? {}
     },
-    void 0,
+    // #5788 review U09A: the unchecked note names the caller's settle tool,
+    // as mode=all does. Every stalePaths read sits behind `!isFullMode`, so
+    // only the host changes.
+    { stalePaths: [], host },
     // #5258: the sweep's part of the report's clean claim. A swept file is
     // proven only by a fully covered row; any other row, and the whole sweep
     // when the abort or the time budget cut it short, proves nothing.
@@ -23166,7 +23484,12 @@ async function formatFullMode(cwd, severity, lspService, cacheManager2, options 
         ...extracted.abortedIds ?? [],
         ...extracted.aborted ? ["aborted"] : []
       ]
-    }
+    },
+    blockerRecordsFor(options.runtime, {
+      host: options.host ?? "pi",
+      cwd,
+      sessionId: options.sessionId
+    })
   );
   const withheldText = withheldCompileNote(withheldCompile);
   const result = withheldText ? {
@@ -23240,7 +23563,7 @@ test-runner coverage is edit-scoped, NOT a full-project run: its findings only r
   const failedNote = failedAnalyzers.length > 0 ? `
 
 failed (ran, but no trustworthy result): ${failedAnalyzers.map(({ id, summary }) => `${id} \u2014 ${summary}`).join(", ")}. These analyzers were not cached and will be retried; absence of their findings is NOT a clean verdict.` : "";
-  const walkUnsafeRoot = explicitFiles === void 0 && isAtOrAboveHomeDir(realpathOrResolve(cwd), realpathOrResolve(os7.homedir()));
+  const walkUnsafeRoot = explicitFiles === void 0 && isAtOrAboveHomeDir(realpathOrResolve(cwd), realpathOrResolve(os8.homedir()));
   const walkUnsafeRootNote = walkUnsafeRoot ? `
 
 project file walk skipped: the working directory resolves at or above the home directory, so the cheap project scan and the LSP workspace sweep would each enumerate every unrelated tree under it. Re-run from inside a project directory. Absence of their findings is NOT a clean verdict.` : "";
@@ -23372,15 +23695,36 @@ async function projectResolvedCwd(summary, cwd) {
   };
 }
 var MAX_UNCHECKED_NAMED = 5;
-function uncheckedFilesLine(summaries, cwd) {
+function uncheckedFilesLine(summaries, cwd, host = "pi") {
   const unchecked = summaries.filter((s) => s.uncheckedReason !== void 0);
   if (unchecked.length === 0)
     return "";
-  const named = unchecked.slice(0, MAX_UNCHECKED_NAMED).map((s) => `${toProjectRelativePath(s.filePath, cwd)}: ${s.uncheckedReason}`);
+  const shown2 = unchecked.slice(0, MAX_UNCHECKED_NAMED);
+  const named = shown2.map((s) => `${toProjectRelativePath(s.filePath, cwd)}: ${s.uncheckedReason}`);
   const more = unchecked.length - named.length;
-  return `\u26A0 ${unchecked.length} file${unchecked.length === 1 ? "" : "s"} not checked, so no findings is not a clean result: ${named.join("; ")}${more > 0 ? `; +${more} more` : ""}.`;
+  const notes = shown2.flatMap((s) => {
+    const display = toProjectRelativePath(s.filePath, cwd);
+    const note = unconfirmedBlockerNote(s.diagnostics.filter(isBlocking), display, { on: "its latest write", host });
+    return note === void 0 ? [] : [`
+  ${display}: ${note}`];
+  });
+  return `\u26A0 ${unchecked.length} file${unchecked.length === 1 ? "" : "s"} not checked, so no findings is not a clean result: ${named.join("; ")}${more > 0 ? `; +${more} more` : ""}.${notes.join("")}`;
 }
-async function formatAllMode(cwd, severity, summaries = getFileDiagnosticSummaries(), detailOverrides = { mode: "all" }, staleDropped = 0, pathsScope, fullModeDisposition = { dropped: [], analyzers: 0, analyzersByLane: {} }, sessionEvidence, fullModeSweep) {
+function blockerRecordsFor(runtime, args) {
+  const records2 = (runtime?.getInlineBlockersSnapshot({ sessionId: args.sessionId }) ?? []).flatMap((held) => {
+    const policy = applyInlineBlockerPolicy(held, args.cwd);
+    if (policy.body === void 0)
+      return [];
+    return [
+      {
+        filePath: held.filePath,
+        ...!policy.unstructured && { diagnostics: policy.keptDiagnostics }
+      }
+    ];
+  });
+  return { records: records2, host: args.host };
+}
+async function formatAllMode(cwd, severity, summaries = getFileDiagnosticSummaries(), detailOverrides = { mode: "all" }, staleDropped = 0, pathsScope, fullModeDisposition = { dropped: [], analyzers: 0, analyzersByLane: {} }, sessionEvidence, fullModeSweep, blockerRecords) {
   const isFullMode = detailOverrides.mode === "full";
   const includeFile = createScopedFileFilter(cwd, pathsScope);
   const policyMap = loadProjectRulePolicy(cwd);
@@ -23431,13 +23775,19 @@ async function formatAllMode(cwd, severity, summaries = getFileDiagnosticSummari
       return s.blocking > 0 || s.errors > 0 || s.warnings > 0;
     return s.blocking > 0 || s.errors > 0 || s.warnings > 0 || s.advisories > 0 || (s.diagnostics ?? []).some((d) => d.stale);
   });
-  const uncheckedLine = uncheckedFilesLine(visibleSummaries, cwd);
+  const uncheckedLine = uncheckedFilesLine(visibleSummaries, cwd, sessionEvidence?.host);
   const uncheckedNote = uncheckedLine ? `
 ${uncheckedLine}` : "";
   const uncheckedCount = visibleSummaries.filter((s) => s.uncheckedReason !== void 0).length;
   const coverableUnchecked = visibleSummaries.filter((s) => s.uncheckedReason !== void 0 && s.uncheckedInapplicable !== true);
   const checkedCount = visibleSummaries.length - uncheckedCount;
   const uncheckedDetails = uncheckedCount > 0 ? { uncheckedFileCount: uncheckedCount } : {};
+  const heldRecords = (blockerRecords?.records ?? []).flatMap((held) => includeFile(held.filePath) ? [
+    {
+      displayPath: toProjectRelativePath(held.filePath, cwd),
+      blockers: held.diagnostics ?? []
+    }
+  ] : []);
   let validationStatus;
   let validationNote = "";
   let evidenceDetails = {};
@@ -23463,7 +23813,7 @@ ${uncheckedLine}` : "";
         ...coverableUnchecked.map((s) => s.filePath)
       ])
     ];
-    validationStatus = staleDropped > 0 || staleDiagnosticCount > 0 || pending2.length > 0 ? "inconclusive" : visibleSummaries.length === 0 || unverified.length > 0 ? "unverified" : withIssues.length > 0 ? "findings" : (
+    validationStatus = staleDropped > 0 || staleDiagnosticCount > 0 || pending2.length > 0 ? "inconclusive" : visibleSummaries.length === 0 || unverified.length > 0 ? "unverified" : withIssues.length > 0 || heldRecords.length > 0 ? "findings" : (
       // #5287: no finding in a file a check can cover but did not is not
       // the ✓ status, nor is a session in which nothing was checked. A
       // file no check can ever cover is named by the report's line and
@@ -23530,9 +23880,16 @@ ${suppressedLine}` : "";
   const provenCount = isFullMode ? fullModeSweep?.stopped || (fullModeSweep?.incompleteLanes ?? []).length > 0 ? 0 : [...claimKeys].filter(fullModeProven).length : validationStatus === "findings" || validationStatus === "no-matching-findings" ? claimKeys.size : 0;
   const cleanEvidence = { scope: claimKeys.size, proven: provenCount };
   const proofDetails = isFullMode ? { provenFiles: provenCount } : {};
+  const recordsHeld = admitSessionAllClear(heldRecords, blockerRecords?.host);
+  const recordsHeldNote = recordsHeld.clean ? "" : `
+${recordsHeld.line}`;
   if (withIssues.length === 0) {
-    const clean = cleanVerdict({ ...cleanEvidence, findings: 0 });
-    const text = (visibleSummaries.length === 0 ? "No files diagnosed yet this session.\n" : !clean ? "" : `No ${severity === "all" ? "" : severity + " "}issues across ${provenCount} file${provenCount === 1 ? "" : "s"} diagnosed this session. \u2713
+    const clean = cleanVerdict({
+      ...cleanEvidence,
+      findings: heldRecords.length
+    });
+    const text = (visibleSummaries.length === 0 ? recordsHeld.clean ? "No files diagnosed yet this session.\n" : "" : !clean ? "" : `No ${severity === "all" ? "" : severity + " "}issues across ${provenCount} file${provenCount === 1 ? "" : "s"} diagnosed this session. \u2713
+`) + (recordsHeld.clean ? "" : `${recordsHeld.line}
 `) + (uncheckedLine ? `${uncheckedLine}
 ` : "") + validationNote + staleNote + suppressedNote + pathsNote;
     return {
@@ -23611,7 +23968,7 @@ Summary (${visibleSummaries.length} files diagnosed this session):`,
     content: [
       {
         type: "text",
-        text: validationNote + lines.join("\n") + summary + uncheckedNote + staleNote + suppressedNote
+        text: validationNote + lines.join("\n") + summary + recordsHeldNote + uncheckedNote + staleNote + suppressedNote
       }
     ],
     details: {
@@ -23630,7 +23987,7 @@ Summary (${visibleSummaries.length} files diagnosed this session):`,
       // with the same proof as the line above.
       clean: cleanVerdict({
         ...cleanEvidence,
-        findings: totalBlocking + totalErrors + totalWarnings
+        findings: totalBlocking + totalErrors + totalWarnings + heldRecords.length
       }),
       ...proofDetails
     }
@@ -23788,7 +24145,7 @@ ${JSON.stringify(view)}`
 }
 
 // dist/tools/module-report.js
-import * as path40 from "node:path";
+import * as path41 from "node:path";
 function resolveFile(filePath, cwd) {
   return resolveHostToolPath(filePath, cwd || ".");
 }
@@ -23859,7 +24216,7 @@ function createModuleReportTool(getProjectRoot) {
           content: [
             {
               type: "text",
-              text: `Module report failed for ${path40.basename(absFile)}: ${errorMessage2(err)}`
+              text: `Module report failed for ${path41.basename(absFile)}: ${errorMessage2(err)}`
             }
           ],
           isError: true,
@@ -23947,7 +24304,7 @@ function createReadSymbolTool(getProjectRoot, recordSymbolRead) {
           content: [
             {
               type: "text",
-              text: `Read symbol failed for ${path40.basename(absFile)}: ${errorMessage2(err)}`
+              text: `Read symbol failed for ${path41.basename(absFile)}: ${errorMessage2(err)}`
             }
           ],
           isError: true,
@@ -23957,7 +24314,7 @@ function createReadSymbolTool(getProjectRoot, recordSymbolRead) {
       if (!result.found) {
         const warningSuffix = result.warnings?.length ? ` Warnings: ${result.warnings.join("; ")}` : "";
         const suggestionSuffix = result.suggestions?.length ? ` Did you mean: ${result.suggestions.join(", ")}?` : " Use module_report to list available symbols.";
-        const text = result.error ? `Could not inspect ${path40.basename(absFile)}: ${result.error}${warningSuffix}` : `Symbol "${params.symbol}" not found in ${path40.basename(absFile)}.${suggestionSuffix}${warningSuffix}`;
+        const text = result.error ? `Could not inspect ${path41.basename(absFile)}: ${result.error}${warningSuffix}` : `Symbol "${params.symbol}" not found in ${path41.basename(absFile)}.${suggestionSuffix}${warningSuffix}`;
         return {
           content: [{ type: "text", text }],
           isError: true,
@@ -23971,7 +24328,7 @@ function createReadSymbolTool(getProjectRoot, recordSymbolRead) {
       }
       const readRecorded = recordReadCoverage(recordSymbolRead, result, "read_symbol_guard_error", toolCallId, ctx);
       const ambiguityNote = result.ambiguous ? ` (${result.ambiguous.count} matches \u2014 returned the ${result.kind}; pass \`kind\` to disambiguate: ${result.ambiguous.kinds.join(", ")})` : "";
-      const header = `${result.kind} ${result.name}${ambiguityNote}  ${path40.basename(result.path)}:${result.startLine}-${result.endLine}`;
+      const header = `${result.kind} ${result.name}${ambiguityNote}  ${path41.basename(result.path)}:${result.startLine}-${result.endLine}`;
       const guardWarning = readRecorded ? "" : "\n\nWarning: read coverage recording failed; the returned body may not satisfy the edit guard.";
       return {
         content: [
@@ -24047,7 +24404,7 @@ function createReadEnclosingTool(getProjectRoot, recordSymbolRead) {
           content: [
             {
               type: "text",
-              text: `Read enclosing failed for ${path40.basename(absFile)}:${params.line}: ${errorMessage2(err)}`
+              text: `Read enclosing failed for ${path41.basename(absFile)}:${params.line}: ${errorMessage2(err)}`
             }
           ],
           isError: true,
@@ -24060,7 +24417,7 @@ function createReadEnclosingTool(getProjectRoot, recordSymbolRead) {
 
 Nested outline:
 ${JSON.stringify(result.outline)}` : "";
-        const text = result.error ? `Could not read enclosing range in ${path40.basename(absFile)}:${result.line}: ${result.error}${warningSuffix}${outlineSuffix}` : `No enclosing symbol/callback found in ${path40.basename(absFile)}:${result.line}.${warningSuffix}`;
+        const text = result.error ? `Could not read enclosing range in ${path41.basename(absFile)}:${result.line}: ${result.error}${warningSuffix}${outlineSuffix}` : `No enclosing symbol/callback found in ${path41.basename(absFile)}:${result.line}.${warningSuffix}`;
         return {
           content: [{ type: "text", text }],
           isError: true,
@@ -24082,7 +24439,7 @@ ${JSON.stringify(result.outline)}` : "";
       }
       const readRecorded = recordReadCoverage(recordSymbolRead, result, "read_enclosing_guard_error", toolCallId, ctx);
       const range = result.partial ? `${result.startLine}-${result.endLine} (partial of ${result.enclosingStartLine}-${result.enclosingEndLine})` : `${result.startLine}-${result.endLine}`;
-      const header = `${result.kind} ${result.name}  ${path40.basename(result.path)}:${range}`;
+      const header = `${result.kind} ${result.name}  ${path41.basename(result.path)}:${range}`;
       const guardWarning = readRecorded ? "" : "\n\nWarning: read coverage recording failed; the returned body may not satisfy the edit guard.";
       return {
         content: [
@@ -24217,7 +24574,7 @@ function createSymbolSearchTool(getProjectRoot) {
 
 // dist/tools/lsp-navigation.js
 import * as nodeFs4 from "node:fs";
-import * as path41 from "node:path";
+import * as path42 from "node:path";
 import { fileURLToPath as fileURLToPath2, pathToFileURL as pathToFileURL2 } from "node:url";
 
 // dist/tools/lsp-structured-output.js
@@ -25043,7 +25400,7 @@ function noServerAnsweredText(filePath) {
   const { disabledServerIds, fallbackServerIds } = disabledPrimaries(filePath);
   const cause = primaryUnavailableCause([...fallbackServerIds, ...disabledServerIds], disabledServerIds, fallbackServerIds);
   const who = disabledServerIds.length > 0 ? `Primary LSP (${disabledServerIds.join(", ")}) did not answer` : "no language server answered";
-  return `No LSP server available for ${path41.basename(filePath)}: ${who} (${PRIMARY_UNAVAILABLE_CAUSE[cause]}).`;
+  return `No LSP server available for ${path42.basename(filePath)}: ${who} (${PRIMARY_UNAVAILABLE_CAUSE[cause]}).`;
 }
 function emptyReasonForOperation(operation) {
   if (operation === "signatureHelp")
@@ -25392,7 +25749,7 @@ function collectSearchReadsForOperation(operation, result, callHierarchyItem) {
 }
 function formatCapabilities(snapshots, filePath) {
   if (snapshots.length === 0) {
-    return filePath ? `No active LSP server for ${path41.basename(filePath)}. Open/touch the file first or run another LSP operation to start the server.` : "No active LSP servers in this session.";
+    return filePath ? `No active LSP server for ${path42.basename(filePath)}. Open/touch the file first or run another LSP operation to start the server.` : "No active LSP servers in this session.";
   }
   const rows = [
     ["definition", (s) => !!s.operationSupport.definition],
@@ -25422,7 +25779,7 @@ function formatCapabilities(snapshots, filePath) {
   ];
   const lines = [];
   for (const snapshot of snapshots) {
-    const label = filePath ? `${snapshot.serverId} (${path41.basename(filePath)})` : `${snapshot.serverId} (${snapshot.root})`;
+    const label = filePath ? `${snapshot.serverId} (${path42.basename(filePath)})` : `${snapshot.serverId} (${snapshot.root})`;
     lines.push(label);
     for (const [name, supported, note] of rows) {
       const suffix = note ? ` (${note})` : "";
@@ -25782,7 +26139,7 @@ function createLspNavigationTool(getFlag, mutationDeps) {
               content: [
                 {
                   type: "text",
-                  text: `No LSP server available for ${path41.basename(filePath)}: ${NO_SERVER_REASON}.`
+                  text: `No LSP server available for ${path42.basename(filePath)}: ${NO_SERVER_REASON}.`
                 }
               ],
               isError: true
@@ -25872,7 +26229,7 @@ ${JSON.stringify(result3)}${timedOutNote}${unavailableNote}${suppressedNote}${wi
         const pythonCompileTargets = new Map(compileVerdictTargets.map((entry) => [entry.trackedFile, entry.target]));
         let snapshotSuppressed = 0;
         const snapshotWithheldEntries = [];
-        const result2 = Array.from(allDiagnostics.entries()).map(([trackedFile, { diags, ts }]) => {
+        const result2 = Array.from(allDiagnostics.entries()).map(([trackedFile, { diags, ts, closed }]) => {
           let kept = diags;
           if (diags.length > 0) {
             const policy = applyProbeFindingPolicy(trackedFile, diags, policyCwd, readFileContent(trackedFile), "all", "lsp_navigation", pythonCompileTargets.get(trackedFile));
@@ -25884,12 +26241,17 @@ ${JSON.stringify(result3)}${timedOutNote}${unavailableNote}${suppressedNote}${wi
             filePath: trackedFile,
             diagnostics: kept,
             count: kept.length,
-            lag: formatCacheAgeLabel(ts)
+            lag: formatCacheAgeLabel(ts),
+            // #5700: the open-document cap closed this file on its server,
+            // which no longer re-checks it; a touch opens it again.
+            ...closed && { closed: true }
           };
         });
         const snapshotSuppressedLine = dispositionSuppressedLine(snapshotSuppressed);
         const snapshotWithheld = mergeWithheld(snapshotWithheldEntries);
         const snapshotWithheldLine = withheldCompileNote(snapshotWithheld);
+        const closedRows = result2.reduce((count, row) => count + (row.closed ? 1 : 0), 0);
+        const snapshotClosedLine = closedRows > 0 ? `${closedRows} file(s) with closed: true were closed on their server by the open-document cap; their rows are the last findings, not a re-check. Provide path to check one again.` : void 0;
         const noteMap2 = {
           "push-only": "Note: push-only tracked diagnostics snapshot (not full workspace pull diagnostics).",
           pull: "Note: tracked diagnostics snapshot from active clients. Provide path to force file-level diagnostics collection"
@@ -25902,7 +26264,8 @@ ${JSON.stringify(result3)}${timedOutNote}${unavailableNote}${suppressedNote}${wi
               text: `${note}
 ${JSON.stringify(result2)}${snapshotSuppressedLine ? `
 Note: ${snapshotSuppressedLine}` : ""}${snapshotWithheldLine ? `
-Note: ${snapshotWithheldLine}` : ""}`
+Note: ${snapshotWithheldLine}` : ""}${snapshotClosedLine ? `
+Note: ${snapshotClosedLine}` : ""}`
             }
           ],
           details: {
@@ -25947,7 +26310,7 @@ Note: ${snapshotWithheldLine}` : ""}`
           content: [
             {
               type: "text",
-              text: disabledPrimaries(filePath).disabledServerIds.length > 0 ? noServerAnsweredText(filePath) : `No LSP server available for ${path41.basename(filePath)}: ${NO_SERVER_REASON}.`
+              text: disabledPrimaries(filePath).disabledServerIds.length > 0 ? noServerAnsweredText(filePath) : `No LSP server available for ${path42.basename(filePath)}: ${NO_SERVER_REASON}.`
             }
           ],
           isError: true
@@ -25967,7 +26330,7 @@ Note: ${snapshotWithheldLine}` : ""}`
             content: [
               {
                 type: "text",
-                text: `LSP server for ${path41.basename(filePath)} does not advertise support for ${operation}`
+                text: `LSP server for ${path42.basename(filePath)} does not advertise support for ${operation}`
               }
             ],
             isError: true,
@@ -26021,7 +26384,7 @@ Note: ${snapshotWithheldLine}` : ""}`
           const msg = err instanceof Error ? err.message : String(err);
           if (rawPath && /No Project/i.test(msg)) {
             await openFileBestEffort(lspService, filePath);
-            await new Promise((resolve33) => setTimeout(resolve33, 120));
+            await new Promise((resolve32) => setTimeout(resolve32, 120));
             const retryRaw = await lspService.workspaceSymbol(query ?? "", filePath);
             const retrySymbols = (Array.isArray(retryRaw) ? retryRaw : [retryRaw]).filter((s) => typeof s === "object" && s !== null);
             return dedupeWorkspaceSymbols(retrySymbols);
@@ -26276,7 +26639,7 @@ Note: ${snapshotWithheldLine}` : ""}`
           isError: true
         }, { operation, filePath, failureKind: "no_server", resultCount: 0 });
       }
-      const fileCtx = filePath ? " at " + path41.basename(filePath) : "";
+      const fileCtx = filePath ? " at " + path42.basename(filePath) : "";
       const lineCtx = line ? ":" + line + ":" + character : "";
       let output = isEmpty ? "No results for " + operation + fileCtx + lineCtx : JSON.stringify(result);
       if (isEmpty && operation === "workspaceSymbol" && !rawPath) {
@@ -26466,10 +26829,10 @@ Not run: ${reasons.join("; ")}.`
 }
 
 // dist/mcp/build-staleness.js
-import * as fs24 from "node:fs";
+import * as fs25 from "node:fs";
 var realStat = (targetPath) => {
   try {
-    return fs24.statSync(targetPath);
+    return fs25.statSync(targetPath);
   } catch {
     return void 0;
   }
@@ -26573,11 +26936,11 @@ function resolveDefaultCwd() {
   const fromArg = process.argv.find((arg) => arg.startsWith("--cwd="))?.slice("--cwd=".length);
   return fromArg ?? process.env.PI_LENS_MCP_CWD ?? process.cwd();
 }
-var DEFAULT_CWD = path42.resolve(resolveDefaultCwd());
+var DEFAULT_CWD = path43.resolve(resolveDefaultCwd());
 var lspReadyCwds = /* @__PURE__ */ new Set();
 var SERVER_FILE = fileURLToPath3(import.meta.url);
-var SERVER_DIR = path42.dirname(SERVER_FILE);
-var WORKER_PATH = path42.join(SERVER_DIR, "worker.js");
+var SERVER_DIR = path43.dirname(SERVER_FILE);
+var WORKER_PATH = path43.join(SERVER_DIR, "worker.js");
 var REBUILD_SCRIPT = resolveRebuildScript(SERVER_FILE);
 var STALENESS_STAT_PATH = process.env.PI_LENS_MCP_STALENESS_STAT_PATH ?? SERVER_FILE;
 var BUILD_STAMP = computeBuildStamp(STALENESS_STAT_PATH);
@@ -26598,21 +26961,21 @@ function isWarmBuildStale() {
 }
 function findRepoRoot(start) {
   for (const dir of walkUpDirs(start, { maxDepth: 6 })) {
-    const pkgPath = path42.join(dir, "package.json");
-    if (fs25.existsSync(pkgPath)) {
+    const pkgPath = path43.join(dir, "package.json");
+    if (fs26.existsSync(pkgPath)) {
       try {
-        const pkg = JSON.parse(fs25.readFileSync(pkgPath, "utf8"));
+        const pkg = JSON.parse(fs26.readFileSync(pkgPath, "utf8"));
         if (pkg.name === "pi-lens")
           return dir;
       } catch {
       }
     }
   }
-  return path42.resolve(start, "..", "..");
+  return path43.resolve(start, "..", "..");
 }
-var REPO_ROOT = process.env.PI_LENS_MCP_REPO_ROOT ? path42.resolve(process.env.PI_LENS_MCP_REPO_ROOT) : findRepoRoot(SERVER_DIR);
+var REPO_ROOT = process.env.PI_LENS_MCP_REPO_ROOT ? path43.resolve(process.env.PI_LENS_MCP_REPO_ROOT) : findRepoRoot(SERVER_DIR);
 async function ensureReady(cwd) {
-  const normalized = path42.resolve(cwd);
+  const normalized = path43.resolve(cwd);
   if (!shouldInitializeSessionRoot(normalized, lspReadyCwds)) {
     return;
   }
@@ -26658,12 +27021,12 @@ function getAutoSessionStatus() {
 }
 var IPC_PATH = ipcPathForCwd(DEFAULT_CWD);
 function rejectForeignTurnCwd(route, cwd) {
-  const message = `${route} cwd outside this server's workspace: ${path42.resolve(cwd)} not within ${DEFAULT_CWD}`;
+  const message = `${route} cwd outside this server's workspace: ${path43.resolve(cwd)} not within ${DEFAULT_CWD}`;
   console.error(`[pi-lens-mcp] rejected ${message}`);
   return message;
 }
 function isWithinServerWorkspace(cwd) {
-  return isUnderDir(path42.resolve(cwd), DEFAULT_CWD);
+  return isUnderDir(path43.resolve(cwd), DEFAULT_CWD);
 }
 function startIpcServer() {
   const bound = boundUnixSocketPath(IPC_PATH);
@@ -27021,7 +27384,7 @@ function enabledToolsForCwd(cwd) {
 function formatAnalyze(result, cwd, mode, servedBy) {
   const lspNote = result.lsp ? ` \xB7 lsp ${result.lsp.diagnosticCount} (${result.lsp.status}${result.lsp.failureKind ? `: ${result.lsp.failureKind}` : ""}, ${result.lsp.durationMs}ms)` : "";
   const notChecked = verdictUncheckedReason(result.verdict);
-  const summary = `${path42.relative(cwd, result.filePath) || result.filePath} [${mode}] \u2014 ${result.counts.blockers} blocking, ${result.counts.warnings} warning(s), ${result.counts.advisories} advisory(ies), ${result.counts.diagnostics} total` + // #5287: zero counts beside a check that never completed are not a clean
+  const summary = `${path43.relative(cwd, result.filePath) || result.filePath} [${mode}] \u2014 ${result.counts.blockers} blocking, ${result.counts.warnings} warning(s), ${result.counts.advisories} advisory(ies), ${result.counts.diagnostics} total` + // #5287: zero counts beside a check that never completed are not a clean
   // file, so the summary says so beside them.
   // A worker reply from an older build carries no verdict (the facade casts
   // it unvalidated), which the shared reader also treats as unchecked.
@@ -27162,7 +27525,7 @@ ${outcome.output}`, {
     }
     const { deduped, byRule, byFile } = summarizeScan(snapshot.diagnostics);
     const topRules = Object.entries(byRule).sort((a, b) => b[1] - a[1]);
-    const topFiles = Object.entries(byFile).sort((a, b) => b[1] - a[1]).slice(0, 15).map(([file, count]) => ({ file: path42.relative(cwd, file), count }));
+    const topFiles = Object.entries(byFile).sort((a, b) => b[1] - a[1]).slice(0, 15).map(([file, count]) => ({ file: path43.relative(cwd, file), count }));
     const summaryLines = [
       `Scanned ${snapshot.filesScanned} file(s) [${snapshot.runners.join(", ")}] \u2192 ${deduped.length} unique diagnostic(s)` + (snapshot.diagnostics.length !== deduped.length ? ` (${snapshot.diagnostics.length} raw, ${snapshot.diagnostics.length - deduped.length} duplicate)` : ""),
       ...topRules.slice(0, 12).map(([rule, count]) => `  ${count}\xD7 ${rule}`)
@@ -27298,7 +27661,7 @@ ${graphStaleness}` : rendered;
     const result = await readSymbol(file, symbol, cwd, { kind });
     if (!result.found && result.error) {
       return {
-        ...renderToolText(`Could not inspect ${path42.basename(file)}: ${result.error}`, {
+        ...renderToolText(`Could not inspect ${path43.basename(file)}: ${result.error}`, {
           found: false,
           error: result.error,
           ...result.warnings ? { warnings: result.warnings } : {}
@@ -27309,7 +27672,7 @@ ${graphStaleness}` : rendered;
     if (!result.found) {
       const suggestionSuffix = result.suggestions?.length ? ` Did you mean: ${result.suggestions.join(", ")}?` : " Use pilens_module_report to list symbols.";
       return {
-        ...renderToolText(`Symbol "${symbol}" not found in ${path42.basename(file)}.${suggestionSuffix}`, {
+        ...renderToolText(`Symbol "${symbol}" not found in ${path43.basename(file)}.${suggestionSuffix}`, {
           found: false,
           ...result.suggestions ? { suggestions: result.suggestions } : {},
           ...result.warnings ? { warnings: result.warnings } : {}
@@ -27319,7 +27682,7 @@ ${graphStaleness}` : rendered;
     }
     const sigSuffix = result.signature ? `  ${result.signature}` : "";
     const ambiguityNote = result.ambiguous ? ` (${result.ambiguous.count} matches \u2014 returned the ${result.kind}; pass \`kind\` to disambiguate: ${result.ambiguous.kinds.join(", ")})` : "";
-    const header = `${result.kind} ${result.name}${ambiguityNote}${sigSuffix}  ${path42.relative(cwd, result.path)}:${result.startLine}-${result.endLine}`;
+    const header = `${result.kind} ${result.name}${ambiguityNote}${sigSuffix}  ${path43.relative(cwd, result.path)}:${result.startLine}-${result.endLine}`;
     return {
       content: [
         {
@@ -27360,14 +27723,14 @@ ${result.source ?? ""}`
 
 Nested outline:
 ${JSON.stringify(result.outline)}` : "";
-      const text = result.error ? `Could not read enclosing range in ${path42.basename(file)}:${result.line}: ${result.error}${warningSuffix}${outlineSuffix}` : `No enclosing symbol/callback found in ${path42.basename(file)}:${result.line}.${warningSuffix}`;
+      const text = result.error ? `Could not read enclosing range in ${path43.basename(file)}:${result.line}: ${result.error}${warningSuffix}${outlineSuffix}` : `No enclosing symbol/callback found in ${path43.basename(file)}:${result.line}.${warningSuffix}`;
       return {
         ...renderToolText(text, { found: false, line: result.line }),
         isError: true
       };
     }
     const range = result.partial ? `${result.startLine}-${result.endLine} (partial of ${result.enclosingStartLine}-${result.enclosingEndLine})` : `${result.startLine}-${result.endLine}`;
-    const header = `${result.kind} ${result.name}  ${path42.relative(cwd, result.path)}:${range}`;
+    const header = `${result.kind} ${result.name}  ${path43.relative(cwd, result.path)}:${range}`;
     return {
       content: [
         {
@@ -27402,7 +27765,7 @@ ${result.source ?? ""}`
       ]),
       ...renderLspBrokenStatusLines(brokenServers),
       ...renderDegradationLines(degradations),
-      last ? `Last dispatch: ${path42.basename(last.filePath)} \u2014 ${last.totalDurationMs}ms, ${last.totalDiagnostics} diagnostic(s)` : "Last dispatch: none yet",
+      last ? `Last dispatch: ${path43.basename(last.filePath)} \u2014 ${last.totalDurationMs}ms, ${last.totalDiagnostics} diagnostic(s)` : "Last dispatch: none yet",
       `Diagnostics this session: ${stats.totalShown} shown \xB7 ${stats.totalAutoFixed} auto-fixed \xB7 ${stats.totalUnresolved} unresolved`,
       autoSession ? `Auto session_start: ${autoSession.succeeded ? "succeeded" : autoSession.error ? "FAILED" : autoSession.attempted ? "in progress" : "not yet attempted"}${autoSession.firedAt ? ` (fired ${autoSession.firedAt})` : ""}${autoSession.error ? ` \u2014 ${autoSession.error}` : ""}` : "Auto session_start: disabled (PI_LENS_MCP_AUTO_SESSION not set)",
       turnEnd ? `Stop-hook turn-end: ${turnEnd.ran} ran \xB7 ${turnEnd.skipped} skipped${turnEnd.lastRunAt ? ` (last ran ${turnEnd.lastRunAt})` : ""}${turnEnd.lastSkipReason ? ` \u2014 last skip: ${turnEnd.lastSkipReason}${turnEnd.lastSkipAt ? ` at ${turnEnd.lastSkipAt}` : ""}` : ""}` : "Stop-hook turn-end: no activity recorded (hook not installed, or no Stop yet)",
@@ -27471,7 +27834,7 @@ ${result.source ?? ""}`
     const limit = typeof args.limit === "number" && Number.isFinite(args.limit) ? Math.max(1, Math.floor(args.limit)) : 5;
     const fileFilter = typeof args.file === "string" ? args.file : void 0;
     const recent = recentLatency(limit, fileFilter);
-    const summary = recent.length === 0 ? "No dispatch latency reports yet." : recent.map((report) => `${path42.basename(report.filePath)}: ${report.totalDurationMs}ms (${report.totalDiagnostics} diag${report.stoppedEarly ? ", stopped early" : ""})`).join("\n");
+    const summary = recent.length === 0 ? "No dispatch latency reports yet." : recent.map((report) => `${path43.basename(report.filePath)}: ${report.totalDurationMs}ms (${report.totalDiagnostics} diag${report.stoppedEarly ? ", stopped early" : ""})`).join("\n");
     return renderToolText(summary, recent);
   }
   if (name === "pilens_session_start") {
@@ -27664,4 +28027,5 @@ process.stdin.on("end", () => {
   void flushExtensionLog().finally(() => process.exit(0));
 });
 startIpcServer();
+void sweepOrphans();
 console.error(`[pi-lens-mcp] ready (cwd=${DEFAULT_CWD})`);

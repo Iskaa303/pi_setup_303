@@ -272,6 +272,31 @@ instead of rebuilding the probe.
   `// flake-shape: <detector> — <reason>` header and `wallClockBudgetInclude`
   membership (#2547). A pinned file whose count falls below its pin needs its
   baseline tightened; a stale ceiling re-admits regrowth.
+- **Flake fixes, budget raises and flake closes.** On a PR that changes the
+  budget, wait, retry, skip or quarantine of a test that failed (a failing CI
+  run id or a linked flake issue names it), that raises the budget of an
+  existing test, or that closes or deletes a flaky test, read
+  `docs/pi-lens-fixer.md` "Flaky tests" and check each part. The fix names a
+  reproduction and the slow or racing step; a longer or scaled timeout carries a
+  measurement of that step on the failing host, and a budget raised on a test
+  that failed without one is a finding even when green (#5645 scaled a Windows
+  cell and #5802, its sibling, timed out next). A budget set on a new test is
+  not this finding: shape 85 governs a tree-walking test and any other gets
+  ordinary review. A budget raised on an existing test with no failure to name
+  is not a flake fix; ask for the measurement that motivated it. A fix close or
+  an accepted-gap record quotes p, the failures, runs and window behind it, and
+  the clean-run count against 3/p; a close on one green rerun, or a "fixed" with
+  a count below 3/p, is a finding. A deletion is the exception: it closes as not
+  planned, records p and the root-cause attempt, and quotes no clean-run count,
+  and a deletion that claims "fixed" is a finding.
+- **Self-judging gate.** CI runs the governance suite from the PR head, so a
+  diff that touches a ratchet baseline, a governance test, a shape scanner or a
+  gate script (`scripts/hooks/`, `scripts/governance-rules/`, a `scripts/check-*`
+  gate) can loosen the gate that judges it while staying green (#5753). Name
+  each such change in the review and judge whether it loosens the gate (a
+  raised ceiling, a new exemption, a narrowed scan, a removed row); a review
+  that does not name it is incomplete. Record the verdict in `gateChanges`
+  (`FINDINGS_<pr>.json`, below): one row per gate file the diff touches.
 - **Hot-path timing.** When the diff touches dispatch, `session_start`, LSP
   diagnostics, a cache lookup or turn-end, re-run the body's before/after
   timing on the real path, at a small and a large input (file size, file
@@ -390,13 +415,16 @@ never commit it. The orchestrator's validator reads it before routing the
 round. Shape:
 
 ```json
-{"pr": 4710, "head": "<40-hex sha reviewed>", "verdict": "merge-ready|needs changes|redesign|conflicted", "oneWayDoors": ["..."], "findings": [{"id": "F1", "severity": "<one of the five severity words>", "file": "path", "line": 1, "claim": "one sentence", "probe": "command or probe name whose output proves it", "remedy": "the prescribed change, or null", "addsMechanism": true, "class": "fold|accepted residual|file", "source": "reviewer|greptile|coderabbit|qodo|sourcery", "matched": ["<other sources>"], "status": "confirmed|refuted"}]}
+{"pr": 4710, "head": "<40-hex sha reviewed>", "verdict": "merge-ready|needs changes|redesign|conflicted", "oneWayDoors": ["..."], "gateChanges": [{"file": "<gate file the diff touches>", "verdict": "tightens|neutral|loosens-justified", "note": "one sentence"}], "findings": [{"id": "F1", "severity": "<one of the five severity words>", "file": "path", "line": 1, "claim": "one sentence", "probe": "command or probe name whose output proves it", "remedy": "the prescribed change, or null", "addsMechanism": true, "class": "fold|accepted residual|file", "source": "reviewer|greptile|coderabbit|qodo|sourcery", "matched": ["<other sources>"], "status": "confirmed|refuted"}]}
 ```
 
 Write one entry per finding, with the same ids as the prose. `remedy: null`
 means the fixer must design the change. `addsMechanism` is true when the
 remedy adds a guard, branch, state, record, or lifecycle step, rather than a
-fix to an existing line. `source` is `reviewer` for your blind pass, or the
+fix to an existing line. `gateChanges` carries one row per gate file the diff
+touches (see **Self-judging gate**), and `[]` when it touches none; the
+orchestrator's `land.sh` refuses a review artifact that changes a gate file
+without a row. `source` is `reviewer` for your blind pass, or the
 exact bot name (`greptile`, `coderabbit`, `qodo`, `sourcery`) for a row you
 added from a bot finding. The names stand for the GitHub logins
 `greptile-apps`, `coderabbitai`, `qodo-code-review` and `sourcery-ai`, in that

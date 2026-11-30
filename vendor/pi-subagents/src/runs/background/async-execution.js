@@ -4,7 +4,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as nodeModule from "node:module";
-import { discoverAgents, formatUnknownAgentError, unknownAgentDiagnosticContext } from "../../agents/agents.js";
+import { agentRunDescription, discoverAgents, formatUnknownAgentError, unknownAgentDiagnosticContext } from "../../agents/agents.js";
 import { createAtomicJsonWriter, writePrivateAtomicJson } from "../../shared/atomic-json.js";
 import { childCacheRetentionEnv } from "../../shared/child-cache-retention.js";
 import { buildEffectiveSystemPrompt } from "../shared/effective-system-prompt.js";
@@ -1551,6 +1551,7 @@ export function executeAsyncChain(id, params) {
                 completionOwnerId: ctx.completionOwnerId ?? currentCompletionOwnerId(),
                 mode: resultMode,
                 agent: firstAgents[0],
+                description: agentRunDescription(firstAgents[0], agents.find((candidate) => candidate.name === firstAgents[0])),
                 agents: flatAgents,
                 task: firstTask?.trim() ? PROMPT_REDACTED : undefined,
                 goal: workflowGoal?.trim() ? PROMPT_REDACTED : undefined,
@@ -2163,6 +2164,7 @@ export function executeAsyncSingle(id, params) {
                 mode: "single",
                 ...(params.toolCallId ? { toolCallId: params.toolCallId } : {}),
                 agent,
+                description: agentRunDescription(agent, agentConfig, params.label),
                 task: task?.trim() ? PROMPT_REDACTED : undefined,
                 goal: (params.goal ?? task).trim() ? PROMPT_REDACTED : undefined,
                 cwd: runnerCwd,

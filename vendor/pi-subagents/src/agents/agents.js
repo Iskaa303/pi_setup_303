@@ -98,6 +98,10 @@ export function formatAvailableAgentLines(agents) {
         lines.push(`+${sorted.length - MAX_LISTED_AGENTS} more; {action:"list", options:{search:"<term>"}}`);
     return lines.length ? lines : ["- (none)"];
 }
+/** What a run is called in lifecycle events: its launch label, else the agent's description, else the agent name. */
+export function agentRunDescription(agentName, agent, label) {
+    return label ?? (agent?.description?.trim() || agentName);
+}
 /** The closest agent name or alias when `name` looks like a typo of one. */
 export function suggestAgentName(name, agents) {
     return closestMatch(name.trim(), new Set(agents.flatMap((agent) => [agent.name, ...(agent.localName ? [agent.localName] : []), ...(agent.aliases ?? [])])));

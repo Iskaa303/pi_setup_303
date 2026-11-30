@@ -17,7 +17,7 @@
 
 import { spawn, type ChildProcess } from "node:child_process";
 import { existsSync } from "node:fs";
-import { mkdtemp, readFile } from "node:fs/promises";
+import { mkdtemp, readFile, appendFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { defineTool, type ExtensionAPI } from "@earendil-works/pi-coding-agent";
@@ -121,6 +121,7 @@ async function start(requested: Partial<Geometry> & { display?: string | number 
   const xvfb = spawn(BIN.xvfb(), xvfbArgs(display, geometry), { stdio: ["ignore", "pipe", "pipe"] });
   let startupLog = "";
   xvfb.stderr?.on("data", (chunk) => (startupLog += String(chunk)));
+  xvfb.on("error", (error) => (startupLog += String(error)));
   xvfb.on("exit", () => {
     if (session?.xvfb === xvfb) session = undefined;
   });
@@ -268,18 +269,27 @@ export default function virtualDisplay(pi: ExtensionAPI) {
               child.stdout?.on("data", capture);
               child.stderr?.on("data", capture);
               child.unref();
-              const { appendFile } = await import("node:fs/promises");
+              // Attached synchronously: Bun emits the missing-executable 'error'
+              // before the first await, and uncaught it takes pi down.
+              let spawnError = "";
+              let flush: ReturnType<typeof setInterval> | undefined;
+              child.on("error", (error) => {
+                spawnError = String(error);
+                if (flush) clearInterval(flush);
+                void appendFile(logPath, `${spawnError}\n`).catch(() => {});
+              });
+              child.on("exit", () => {
+                const pending = chunks.splice(0).join("");
+                if (flush) clearInterval(flush);
+                void appendFile(logPath, pending).catch(() => {});
+              });
               await appendFile(logPath, "");
-              const flush = setInterval(() => {
+              flush = setInterval(() => {
                 const pending = chunks.splice(0).join("");
                 if (pending) void appendFile(logPath, pending).catch(() => {});
               }, 500);
               flush.unref();
-              child.on("exit", () => {
-                const pending = chunks.splice(0).join("");
-                clearInterval(flush);
-                void appendFile(logPath, pending).catch(() => {});
-              });
+              if (child.pid === undefined) return failure(`${params.command} did not start: ${spawnError || "no pid"}`);
               return text(
                 `Started ${params.command} on ${current.display} as pid ${child.pid}.\nlog: ${logPath}\nGive a GUI a few seconds, then use action screenshot or windows.`,
                 { display: current.display, pid: child.pid, log: logPath },
@@ -318,6 +328,9 @@ export default function virtualDisplay(pi: ExtensionAPI) {
                 env: { ...process.env, DISPLAY: physical },
                 stdio: "ignore",
                 detached: true,
+              });
+              viewer.on("error", () => {
+                /* no viewer is survivable: x11vnc keeps serving on localhost */
               });
               viewer.unref();
               return text(

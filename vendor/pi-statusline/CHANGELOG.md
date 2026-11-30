@@ -1,5 +1,41 @@
 # @narumitw/pi-statusline
 
+## 0.51.6
+
+### Patch Changes
+
+- Updated dependencies [bb17df4]
+  - @narumitw/pi-tui-kit@0.75.0
+
+## 0.51.5
+
+### Patch Changes
+
+- Updated dependencies [802416f]
+  - @narumitw/pi-tui-kit@0.74.0
+
+## 0.51.4
+
+### Patch Changes
+
+- Updated dependencies [3cbbbc5]
+  - @narumitw/pi-tui-kit@0.73.0
+
+## 0.51.3
+
+### Patch Changes
+
+- Updated dependencies [1d22c5f]
+  - @narumitw/pi-tui-kit@0.72.0
+
+## 0.51.2
+
+### Patch Changes
+
+- 252dcc0: Skip session history calculations that the footer does not display, and reuse unchanged usage or branch data across redraws. Keep visible context-window usage current when Pi changes model routing.
+- Updated dependencies [1cbb470]
+  - @narumitw/pi-tui-kit@0.71.0
+
 ## 0.51.1
 
 ### Patch Changes

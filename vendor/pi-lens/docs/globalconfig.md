@@ -30,7 +30,7 @@ Each runtime toggle is settable from the CLI *and* from `config.json`. The two a
 | `--lens-guard` | `guard.enabled` | `false` |
 | `--lens-checkout-guard` | `guard.sharedCheckout` | `false` |
 | `--immediate-format` | `format.mode` (`"immediate"`) | `"deferred"` |
-| `--lens-retain-injections` | `contextInjection.retain` | `false` |
+| `--lens-retain-injections` | `contextInjection.retain` | `false` (on for `anthropic-messages` models when unset) |
 | `--lens-turn-summary` | `turnSummary.enabled` | `false` |
 | `--lens-actionable-warnings` | `actionableWarnings.enabled` | `false` |
 | `--lens-actionable-warning-actions` | `actionableWarnings.includeLspCodeActions` | `false` |
@@ -142,13 +142,29 @@ Hide the diagnostics widget by default, run formatting immediately after write/e
 
 `format.mode` can be `"deferred"` (default) or `"immediate"`. Set `format.enabled` to `false` to match `--no-autoformat`. `/lens-widget-toggle` still works as a session-only override.
 
+### Widget position and hiding
+
+`widget.position` (default `"belowEditor"`) sets where the diagnostics widget draws relative to the input editor. Use `"aboveEditor"` or `"belowEditor"`.
+
+`widget.hideWhenClean` (default `false`) hides the widget while the project is clean. The widget hides 5 seconds after it first shows `✓ clean`.
+
+Clean means no error, warning, or unchecked file, at least one completed check, no analysis running, no suppressed findings, and no language server still starting.
+
+The widget also stays hidden from session start until a first edit gives it something to show. A language server that is up, or a file no check can cover, does not draw a bare header.
+
+The widget returns on any finding, unchecked file, or starting server. It also returns on an edit whose analysis is running, so each edit shows the widget briefly. This feedback is by design.
+
+`/lens-widget-toggle` does not override the hide. A widget toggled visible can draw nothing while the project is clean. A resumed session whose restored state is clean shows `✓ clean` for 5 seconds, then hides.
+
+Both keys are global-only. Neither has a CLI flag, and a project `.pi-lens.json` cannot set them. The delay is not configurable.
+
 `autofix.enabled` (default `true`) is the global-config counterpart to the project `.pi-lens.json` `autofix.enabled` below — set it to `false` to match `--no-autofix` for every project that doesn't set its own `autofix.enabled`. As with `format.enabled` and `actionableWarnings.autoFix.enabled`, a project's own `.pi-lens.json` value overrides this global default in either direction (see "Mutation controls" below).
 
 `contextInjection.enabled` (default `true`) controls whether pi-lens prepends automatic findings — session-start guidance, turn-end findings, and test findings — into the next model turn. Set it to `false` (or use `--no-lens-context` / `PI_LENS_NO_CONTEXT_INJECTION=1` / `/lens-context-toggle`) to keep tools, LSP, read-guard, and formatting running while avoiding the prompt-cache invalidation that injected messages cause in long, cache-sensitive sessions. Findings are still cached, so `lens_diagnostics` and `/lens-health` keep working.
 
 While a 🔴 blocker the model was told about stays unresolved, the first request of each later prompt repeats it once, headed "Still unresolved (already reported on an earlier turn, not new)" and ending with a `lens_diagnostics` call that lists every blocker, because pi rebuilds that request from its transcript and a blocker from a nested write (a codemode script that drops the STOP note) is not in it. Requests inside one prompt, blockers the session has fixed or marked (whatever another session still holds), and the MCP host repeat nothing; `contextInjection.enabled: false` repeats nothing either.
 
-`contextInjection.retain` (default `false`, or `--lens-retain-injections`) keeps injection on and makes it cache-stable instead. An injection normally rides one provider request: pi rebuilds the next request from its own transcript, so that request no longer carries it, and an engine that caches by exact prefix (a local llama.cpp or Qwen server) re-processes everything after the point where it sat. With `retain` on, pi-lens re-sends each injection's bytes unchanged, at the same place, in every later request of the session, so each request is the previous one plus new content. Findings are still delivered once, and a repeat of a blocker a retained block already carries is skipped, so it spends none of the cap; each retained block ends with a snapshot label naming `lens_diagnostics` for the current state. A compaction, a `/tree` move, or a new, resumed, forked or reloaded session drops what was retained. A session holds at most 64 retained injections and 256 KiB; past either, a new injection reaches its one request only and one `context-injection-retain-declined` degradation row is recorded.
+`contextInjection.retain` (default `false`, or `--lens-retain-injections`) keeps injection on and makes it cache-stable instead. Unset, it is on for a request whose model uses the `anthropic-messages` API and off for every other API or an unknown one; the API is read at each request, so a mid-session model switch changes it, and the first request that took the API default writes one `context_injection_retain_default` latency row for the session. Setting `contextInjection.retain` to `false` or `true`, or passing `--lens-retain-injections`, decides alone on every API. An injection normally rides one provider request: pi rebuilds the next request from its own transcript, so that request no longer carries it, and an engine that caches by exact prefix (a local llama.cpp or Qwen server) re-processes everything after the point where it sat. With `retain` on, pi-lens re-sends each injection's bytes unchanged, at the same place, in every later request of the session, so each request is the previous one plus new content. Findings are still delivered once, and a repeat of a blocker a retained block already carries is skipped, so it spends none of the cap; each retained block ends with a snapshot label naming `lens_diagnostics` for the current state. A compaction, a `/tree` move, or a new, resumed, forked or reloaded session drops what was retained. A session holds at most 64 retained injections and 256 KiB, and 32 sessions are kept; past either session cap, a new injection reaches its one request only and one `context-injection-retain-declined` degradation row is recorded. `contextInjection.retainMaxEntries`, `contextInjection.retainMaxBytes` and `contextInjection.retainMaxSessions` set those three caps; each is a whole number, and `0` means no cap. A value that is not a whole number of 0 or more is ignored with a warning.
 
 `contextInjection.requirePreExistingFixes` (default `true`) controls whether the session-start orientation tells the agent to fix pre-existing blocking errors; set `false` to scope that demand to errors its own edits introduce.
 

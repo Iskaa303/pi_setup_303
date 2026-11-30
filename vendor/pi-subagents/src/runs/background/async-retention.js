@@ -7,7 +7,7 @@ import { Worker } from "node:worker_threads";
 import { writeAtomicJson } from "../../shared/atomic-json.js";
 import { readMissionBinding } from "../../missions/lifecycle.js";
 import { MissionNotFoundError, readMission } from "../../missions/store.js";
-import { REVIVAL_ORIGIN_FILE } from "../../workflows/workflow-revival.js";
+import { projectWorkflowKeyRevival, REVIVAL_LINK_FILE, REVIVAL_ORIGIN_FILE } from "../../workflows/workflow-revival.js";
 import { ACTIVE_RUN_INDEX_DIR } from "./active-run-index.js";
 import { encodeIndexSegment } from "./index-segment.js";
 import { reconcileAsyncRun } from "./stale-run-reconciler.js";
@@ -149,6 +149,50 @@ function missionReferenceBlocksReclaim(runDir, resultsDir, runId) {
         return !(error instanceof MissionNotFoundError);
     }
 }
+// A run is kept by its own state: live, waited on, recent, resumable, or unreadable. A missing run keeps nothing.
+function runKept(input, runId) {
+    const runDir = path.join(input.asyncDirRoot, runId);
+    if (!fs.existsSync(runDir))
+        return false;
+    const status = readStatus(runDir);
+    if (status?.runId !== runId || !TERMINAL_STATES.has(status.state))
+        return true;
+    if (input.protectedRunIds.has(runId) || input.waitRunIds.has(runId) || activeMarkerExists(input.asyncDirRoot, runId))
+        return true;
+    const timestamp = statusTimestamp(status, runDir);
+    return timestamp === undefined || timestamp > input.cutoff || (timestamp > input.resumableCutoff && hasResumableContract(runDir, status));
+}
+// A workflow, its children and their revivals are reclaimed together: each is kept while any of them is.
+function workflowTreeKept(input, workflow) {
+    return (workflow.steps ?? []).some((step) => {
+        if (!step.runId || !validRunId(step.runId))
+            return false;
+        const revived = step.workflowKey ? projectWorkflowKeyRevival(input.asyncDirRoot, workflow.runId, step.workflowKey, step.runId)?.revivedRunIds ?? [] : [];
+        const chain = [step.runId, ...revived];
+        // The chain ends at a link it could not follow when that link file is still there.
+        return fs.existsSync(path.join(input.asyncDirRoot, chain.at(-1), REVIVAL_LINK_FILE)) || chain.some((runId) => runKept(input, runId));
+    });
+}
+// Only the workflow checks its tree; its children wait for its folder to go, then are judged on their own.
+// An invalid workflow id names no folder to wait for, so it keeps them too.
+function workflowKeepsChildren(asyncDirRoot, workflowRunId) {
+    return !validRunId(workflowRunId) || fs.existsSync(path.join(asyncDirRoot, workflowRunId));
+}
+function workflowReferenceBlocksReclaim(input, runDir, status) {
+    if (status.mode === "workflow" && workflowTreeKept(input, status))
+        return true;
+    let workflowRunId = status.parentWorkflowRunId;
+    // A revived workflow child is a link in its key's revival chain and belongs to that workflow.
+    if (fs.existsSync(path.join(runDir, REVIVAL_ORIGIN_FILE))) {
+        const origin = readJson(path.join(runDir, REVIVAL_ORIGIN_FILE));
+        if (typeof origin?.workflowRunId !== "string")
+            return true;
+        workflowRunId = origin.workflowRunId;
+    }
+    if (workflowRunId === undefined)
+        return status.workflowKey !== undefined;
+    return workflowKeepsChildren(input.asyncDirRoot, workflowRunId);
+}
 function runTombstoneMarkerPath(maintenanceRoot, runId) {
     return path.join(maintenanceRoot, RUN_TOMBSTONE_MARKERS_DIR, `${encodeIndexSegment(runId)}.json`);
 }
@@ -234,10 +278,7 @@ function runSkipReason(input) {
         return "active-index";
     if (!TERMINAL_STATES.has(status.state))
         return "non-terminal";
-    if (status.mode === "workflow" || status.parentWorkflowRunId || status.workflowKey)
-        return "workflow-reference";
-    // A revived workflow child is a link in its key's revival chain; deleting it would cut off later revivals.
-    if (fs.existsSync(path.join(runDir, REVIVAL_ORIGIN_FILE)))
+    if (workflowReferenceBlocksReclaim(input, runDir, status))
         return "workflow-reference";
     if (hasNestedReferences(status))
         return "nested-reference";
@@ -450,11 +491,6 @@ function hasUnresolvedResultHandoff(data) {
     const manifestPath = data.parallelHandoff.path;
     return typeof manifestPath !== "string" || !manifestPath || unresolvedHandoff(manifestPath);
 }
-function completionMode(data) {
-    return data.completion && typeof data.completion === "object" && !Array.isArray(data.completion)
-        ? data.completion.mode
-        : undefined;
-}
 function resultSkipReason(input) {
     if (!input.data)
         return "invalid-result";
@@ -473,7 +509,8 @@ function resultSkipReason(input) {
         return "run-present";
     if (missionObserverIndexExists(input.resultsDir, runId))
         return "mission-reference";
-    if (input.data.mode === "workflow" || completionMode(input.data) === "workflow" || typeof input.data.parentWorkflowRunId === "string" || typeof input.data.workflowKey === "string")
+    // The run dir is gone here, so a workflow's own result is an orphan; a child's result waits for its workflow's folder.
+    if (typeof input.data.parentWorkflowRunId === "string" ? workflowKeepsChildren(input.asyncDirRoot, input.data.parentWorkflowRunId) : typeof input.data.workflowKey === "string")
         return "workflow-reference";
     if (hasUnresolvedResultHandoff(input.data))
         return "handoff-reference";
@@ -833,7 +870,6 @@ export async function cleanupAsyncRetention(options) {
                     continue;
                 }
                 fs.rmSync(tombstone, { recursive: true });
-                // Retention never deletes a workflow run, so this removes only a single run's recovery descriptor.
                 fs.rmSync(runLaunchDir(options.asyncDirRoot, status.runId), { recursive: true, force: true });
                 removeRunTombstoneMarker(maintenanceRoot, status.runId);
                 result.deletedRuns += 1;

@@ -5,12 +5,13 @@ import {
   LINE_BREAK_SEGMENT_NAME,
   completeStatuslineArguments,
   consumeStatuslineSettingsNotice,
+  createFooterUsageReader,
   loadStatuslineSettings,
   loadStatuslineSettingsForAgent,
   resolvePreset,
   settingsFilePath,
   summarizeFooterUsage
-} from "./chunks/chunk-HJJWE7KU.ts";
+} from "./chunks/chunk-CR25NS6P.ts";
 
 // src/statusline.ts
 import { homedir } from "node:os";
@@ -678,10 +679,12 @@ function samePath(left, right) {
 // src/render.ts
 var GITHUB_PR_KEY = "github-pr";
 var GITHUB_PR_STATUS_KEYS = /* @__PURE__ */ new Set([GITHUB_PR_KEY]);
-function renderStatusline(width, ctx, footerData, _theme, config, runtime, trueColor = true) {
+function renderStatusline(width, ctx, footerData, _theme, config, runtime, trueColor = true, readUsage = () => summarizeFooterUsage(ctx.sessionManager.getEntries())) {
   if (width <= 0) return "";
   const inlineStatuses = legacyInlineStatuses(footerData.getExtensionStatuses(), runtime);
-  const usageSummary = summarizeFooterUsage(ctx.sessionManager.getEntries());
+  const usageSummary = config.segments.some(
+    (segment2) => segment2 === "tokens" || segment2 === "cache" || segment2 === "cost"
+  ) ? readUsage() : void 0;
   const rows = [
     { configuredSegments: 0, segments: [] }
   ];
@@ -772,10 +775,12 @@ function buildSegment(name, ctx, footerData, config, runtime, usageSummary, inli
       );
     }
     case "tokens": {
+      if (!usageSummary) return void 0;
       const value = usageSummary.input === 0 && usageSummary.output === 0 ? "tok 0" : `\u2191${formatCount2(usageSummary.input)} \u2193${formatCount2(usageSummary.output)}`;
       return segment(name, value, config, "accent", "runtime");
     }
     case "cache": {
+      if (!usageSummary) return void 0;
       if (usageSummary.cacheRead === 0 && usageSummary.cacheWrite === 0) return void 0;
       const values = [];
       if (usageSummary.cacheRead > 0) values.push(`R${formatCount2(usageSummary.cacheRead)}`);
@@ -786,6 +791,7 @@ function buildSegment(name, ctx, footerData, config, runtime, usageSummary, inli
       return segment(name, values.join(" "), config, "accent", "runtime");
     }
     case "cost": {
+      if (!usageSummary) return void 0;
       const subscription = isSubscriptionBacked(ctx) ? " (sub)" : "";
       return segment(
         name,
@@ -950,7 +956,7 @@ var EMPTY_EXTENSION_STATUS_ICON_ALIASES2 = /* @__PURE__ */ new Map();
 var statuslineCommandsPromise;
 function loadStatuslineCommands() {
   if (!statuslineCommandsPromise) {
-    statuslineCommandsPromise = import("./chunks/commands-WV3JHCQ6.ts").catch((error) => {
+    statuslineCommandsPromise = import("./chunks/commands-6HPISELE.ts").catch((error) => {
       statuslineCommandsPromise = void 0;
       throw error;
     });
@@ -1067,6 +1073,7 @@ function statusline(pi) {
       }
       disposeFooter?.();
       activeGitStatusTarget = { cwd, generation };
+      let readUsage = createFooterUsageReader(sessionManager);
       let disposed = false;
       let branchUnsubscribe;
       let clock;
@@ -1075,6 +1082,7 @@ function statusline(pi) {
       const dispose = () => {
         if (disposed) return;
         disposed = true;
+        readUsage = void 0;
         try {
           metadata?.dispose();
         } finally {
@@ -1140,7 +1148,7 @@ function statusline(pi) {
           if (!isCurrentFooter() || !loaded) return [];
           const config = previewPalettePreset ? { ...loaded.config, palettePreset: previewPalettePreset } : loaded.config;
           const trueColor = getCapabilities().trueColor;
-          const mainLine = renderStatusline(width, ctx, footerData, theme, config, runtime, trueColor);
+          const mainLine = renderStatusline(width, ctx, footerData, theme, config, runtime, trueColor, readUsage);
           const lines = mainLine ? mainLine.split("\n") : [];
           lines.push(...renderExtensionStatusline(width, footerData, theme, config, runtime, mainLine, trueColor));
           return lines;

@@ -195,7 +195,7 @@ interface AsyncSingleParams {
     runFanoutBudget?: RunFanoutBudgetDescriptor;
     parentWorkflowRunId?: string;
     workflowKey?: string;
-    /** Workflow child label; names the child session and its status step. */
+    /** Launch or workflow child label; names the child session and its status step. */
     label?: string;
     lane?: WorkflowLaneMetadata;
     workflowAwaitAsync?: boolean;

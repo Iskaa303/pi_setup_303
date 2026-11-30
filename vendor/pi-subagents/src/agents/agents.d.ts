@@ -238,6 +238,8 @@ export declare function unknownAgentDiagnosticContext(discovered: Pick<AgentDisc
 export declare const MAX_LISTED_AGENTS = 30;
 /** One line per agent the caller can launch instead, so a wrong name needs no separate list call. */
 export declare function formatAvailableAgentLines(agents: readonly AgentConfig[]): string[];
+/** What a run is called in lifecycle events: its launch label, else the agent's description, else the agent name. */
+export declare function agentRunDescription<Name extends string | undefined>(agentName: Name, agent: AgentConfig | undefined, label?: string): string | Name;
 /** The closest agent name or alias when `name` looks like a typo of one. */
 export declare function suggestAgentName(name: string, agents: readonly AgentConfig[]): string | undefined;
 /** Render local discovery evidence without exposing filesystem error details. */

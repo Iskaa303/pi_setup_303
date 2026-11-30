@@ -2,31 +2,31 @@
 import { createRequire as __pilensCreateRequire } from "node:module"; const require = __pilensCreateRequire(import.meta.url);
 import {
   AUTOMATION_FRAMING
-} from "../chunk-Q4UQNTLB.js";
+} from "../chunk-VIWQKK5J.js";
 import {
   recordTurnEndOutcome,
   requestWarmAnalyze,
   requestWarmTurnEnd
-} from "../chunk-6MDWNZ7E.js";
+} from "../chunk-S52RCR54.js";
 import {
   verdictUncheckedReason
 } from "../chunk-2APSZHHI.js";
-import "../chunk-62PIU4TO.js";
+import "../chunk-JN5MSHJ3.js";
 import "../chunk-CIA7X2PZ.js";
 import {
   setProjectTrustState,
   withBudget
-} from "../chunk-EKQDQPX6.js";
+} from "../chunk-ERFG4EMH.js";
 import {
   flushExtensionLog,
   logExtension
-} from "../chunk-P7EV5ISR.js";
+} from "../chunk-YTQRWSZF.js";
 import "../chunk-S26LC76R.js";
 import {
   redactSecrets
-} from "../chunk-HUWW77QY.js";
+} from "../chunk-Y7RZIGUK.js";
 import "../chunk-LJDODBBZ.js";
-import "../chunk-6MWX2J5H.js";
+import "../chunk-MNZQVSCT.js";
 import "../chunk-NXL4FFQQ.js";
 
 // dist/mcp/analyze-cli.js
@@ -198,7 +198,7 @@ async function main() {
       process.exit(0);
     let result = await requestWarmAnalyze(cwd, file);
     if (!result) {
-      const { analyzeFile } = await import("../chunk-3UTDLQWO.js");
+      const { analyzeFile } = await import("../chunk-L46T2NP7.js");
       result = await analyzeFile(file, cwd, {
         flags: withLsp ? {} : { "no-lsp": true },
         record: false,

@@ -7,17 +7,17 @@ attribution. Each copy keeps its upstream `LICENSE` file in place.
 | Package | Upstream | Version | Commit | License |
 |---|---|---|---|---|
 | ponytail | https://github.com/DietrichGebert/ponytail | 5.3.3 | `npm` tarball `@dietrichgebert/ponytail`, sha256 from `nix/locks/` | MIT, © 2026 DietrichGebert |
-| pi-subagents | https://github.com/nicobailon/pi-subagents | 0.89.2 | `npm` tarball, sha256 from `nix/locks/pi-subagents.json` | MIT, © 2026 Nico Bailon |
-| billion-context | https://github.com/ranxianglei/billion-context | 0.1.216 | `npm` tarball, sha256 from `nix/locks/billion-context.json` | MIT, © 2026 ranxianglei |
-| anti-slop | https://github.com/miqdadbadjuber/anti-slop | 3.2.32 | `a8fc11a3d7d05f15a0d266ca4a3be9cb80954188` (`v3.2.32`) | MIT, © 2026 Miqdad Badjuber |
-| @juicesharp/rpiv-ask-user-question | https://github.com/juicesharp/rpiv-mono (`packages/rpiv-ask-user-question`) | 2.15.0 | `npm` tarball, sha256 from `nix/locks/rpiv-ask-user-question.json` | MIT, © 2026 juicesharp |
-| @juicesharp/rpiv-todo | https://github.com/juicesharp/rpiv-mono (`packages/rpiv-todo`) | 2.15.0 | `npm` tarball, sha256 from `nix/locks/rpiv-todo.json` | MIT, © 2026 juicesharp |
-| @juicesharp/rpiv-config | https://github.com/juicesharp/rpiv-mono (`packages/rpiv-config`) | 2.15.0 | `npm` tarball, sha256 from `nix/locks/` | MIT, © 2026 juicesharp |
-| @narumitw/pi-statusline | https://github.com/narumiruna/pi-extensions (`packages/pi-statusline`) | 0.51.1 | `npm` tarball, sha256 from `nix/locks/pi-statusline.json` | MIT, © 2026 narumiruna |
-| @plannotator/pi-extension | https://github.com/backnotprop/plannotator | 0.29.1 | `npm` tarball, sha256 from `nix/locks/plannotator-pi-extension.json` | MIT OR Apache-2.0, © 2026 backnotprop |
+| pi-subagents | https://github.com/nicobailon/pi-subagents | 0.90.0 | `npm` tarball, sha256 from `nix/locks/pi-subagents.json` | MIT, © 2026 Nico Bailon |
+| billion-context | https://github.com/ranxianglei/billion-context | 0.1.218 | `npm` tarball, sha256 from `nix/locks/billion-context.json` | MIT, © 2026 ranxianglei |
+| anti-slop | https://github.com/miqdadbadjuber/anti-slop | 4.0.1 | `6437589dbe16b664f2f4e09ec93d66ab3452b3b5` (`v4.0.1`) | MIT, © 2026 Miqdad Badjuber |
+| @juicesharp/rpiv-ask-user-question | https://github.com/juicesharp/rpiv-mono (`packages/rpiv-ask-user-question`) | 2.16.0 | `npm` tarball, sha256 from `nix/locks/rpiv-ask-user-question.json` | MIT, © 2026 juicesharp |
+| @juicesharp/rpiv-todo | https://github.com/juicesharp/rpiv-mono (`packages/rpiv-todo`) | 2.16.0 | `npm` tarball, sha256 from `nix/locks/rpiv-todo.json` | MIT, © 2026 juicesharp |
+| @juicesharp/rpiv-config | https://github.com/juicesharp/rpiv-mono (`packages/rpiv-config`) | 2.16.0 | `npm` tarball, sha256 from `nix/locks/` | MIT, © 2026 juicesharp |
+| @narumitw/pi-statusline | https://github.com/narumiruna/pi-extensions (`packages/pi-statusline`) | 0.51.6 | `npm` tarball, sha256 from `nix/locks/pi-statusline.json` | MIT, © 2026 narumiruna |
+| @plannotator/pi-extension | https://github.com/backnotprop/plannotator | 0.29.8 | `npm` tarball, sha256 from `nix/locks/plannotator-pi-extension.json` | MIT OR Apache-2.0, © 2026 backnotprop |
 | pi-simplify | https://github.com/MattDevy/pi-extensions | 0.2.3 | `npm` tarball, sha256 from `nix/locks/pi-simplify.json` | MIT, © 2026 Matt Devy |
 | openwiki | https://github.com/langchain-ai/openwiki | 0.9.0 | `npm` tarball, sha256 from `nix/locks/openwiki.json` | MIT, © LangChain |
-| pi-lens | https://github.com/apmantza/pi-lens | 4.5.1 | `npm` tarball, sha256 from `nix/locks/pi-lens.json` | MIT, © 2026 apmantza |
+| pi-lens | https://github.com/apmantza/pi-lens | 4.5.3 | `npm` tarball, sha256 from `nix/locks/pi-lens.json` | MIT, © 2026 apmantza |
 | @leo-alvarenga/pi-notify | https://github.com/leo-alvarenga/pi-mono (`npm:@leo-alvarenga/pi-notify`) | 0.2.11 | `npm` tarball, sha256 from `nix/locks/pi-notify.json` | MIT, © 2026 Leonardo A. Alvarenga |
 | @ff-labs/pi-fff | https://github.com/dmtrKovalenko/fff (`packages/pi-fff`) | 0.11.0 | `npm` tarball, sha256 from `nix/locks/pi-fff.json` | MIT, © 2026 ff-labs |
 
@@ -69,7 +69,7 @@ MIT-licensed projects. Full license texts are kept next to the code in
 | [playwright-core](https://github.com/microsoft/playwright) | automation protocol client pulled in by camoufox-js | Apache-2.0, © Microsoft |
 | [rea](https://github.com/morluto/rea) (`rea-agents`) | the `rea` CLI, its local MCP server, and the bundled `reverse-engineer-anything` skill; `packages.rea-agents` installs the npm release (its tarball already ships the compiled `dist/`), and `extensions/rea-mcp` registers the server | MIT, © 2026 morluto |
 | [Playwright MCP](https://github.com/microsoft/playwright-mcp) (`@playwright/mcp`) | the browser-automation MCP server; `packages.playwright-mcp-server` installs the npm release, and `extensions/playwright-mcp` registers it. Playwright's browser download is skipped at build time; the server is pointed at nixpkgs Chromium | Apache-2.0, © Microsoft |
-| [pi](https://github.com/earendil-works/pi) | the agent itself; `packages.pi` pins `v1.6.0` | MIT, © earendil-works |
+| [pi](https://github.com/earendil-works/pi) | the agent itself; `packages.pi` pins `v1.7.0` | MIT, © earendil-works |
 | [pi-flake](https://github.com/ChauDucToan/pi-flake) | declares the `programs.pi-coding-agent` options this flake fills in; `nix/pi.nix` is adapted from its `package.nix` | MIT, © ChauDucToan |
 
 License texts for the programs above are in [`licenses/tools/`](./licenses/tools),

@@ -248,8 +248,8 @@ function isCompleteUsageCounter(value) {
     return typeof value === "number" && Number.isFinite(value) && value >= 0;
 }
 const STOPPED_BEFORE_COMPLETION_ERROR = "Subagent stopped before completion.";
-const AFTER_COMPACTION_SETTLEMENT = Symbol("afterCompactionSettlement");
-const REMAINING_TIMEOUT_MS = Symbol("remainingTimeoutMs");
+// Kept off the result so the object returned in tool details stays plain JSON.
+const attemptRecoveryState = new WeakMap();
 async function runSingleAttempt(runtimeCwd, agent, task, model, options, shared) {
     const effectiveThinking = options.thinkingOverride ?? agent.thinking;
     const modelArg = applyThinkingSuffix(model, effectiveThinking, options.thinkingOverride !== undefined);
@@ -1480,9 +1480,7 @@ async function runSingleAttempt(runtimeCwd, agent, task, model, options, shared)
     result.exitCode = exitCode;
     result.providerDiagnostics = clearProviderRetry(result.providerDiagnostics);
     progress.providerDiagnostics = result.providerDiagnostics;
-    if (afterCompactionSettlement)
-        result[AFTER_COMPACTION_SETTLEMENT] = true;
-    result[REMAINING_TIMEOUT_MS] = remainingTimeoutMs;
+    attemptRecoveryState.set(result, { afterCompactionSettlement, remainingTimeoutMs });
     if (interruptedByControl) {
         result.exitCode = 0;
         result.interrupted = true;
@@ -1955,12 +1953,12 @@ async function runSyncCompletionInner(runtimeCwd, agents, agentName, task, optio
             structuredOutputFailed: attemptResult.structuredOutputFailed,
             acceptanceFailed: false,
             currentTool: attemptResult.progress?.currentTool,
-            afterCompactionSettlement: attemptResult[AFTER_COMPACTION_SETTLEMENT],
+            afterCompactionSettlement: attemptRecoveryState.get(attemptResult)?.afterCompactionSettlement,
         });
         if (recovery.action === "resume") {
             recoveryPrompt = recovery.prompt;
             // The retry gets the budget the first attempt left, so that attempt's supervisor waits stay uncounted.
-            const remainingMs = attemptResult[REMAINING_TIMEOUT_MS];
+            const remainingMs = attemptRecoveryState.get(attemptResult)?.remainingTimeoutMs;
             if (remainingMs !== undefined)
                 attemptOptions.deadlineAt = Date.now() + remainingMs;
             attemptNotes.push("[abort-recovery] compaction abort after useful progress; resuming the retained child session once on the same model.");

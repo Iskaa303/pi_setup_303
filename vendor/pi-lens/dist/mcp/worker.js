@@ -2,83 +2,84 @@
 import { createRequire as __pilensCreateRequire } from "node:module"; const require = __pilensCreateRequire(import.meta.url);
 import {
   analyzeFile
-} from "../chunk-ZVQUYCBU.js";
-import "../chunk-BKJ6WZKP.js";
-import "../chunk-2RQREVGO.js";
-import "../chunk-T7KHGEJ5.js";
-import "../chunk-7ORBRDFY.js";
-import "../chunk-W2YHHNY3.js";
-import "../chunk-OG3UCAHV.js";
-import "../chunk-FD4LJQ6Y.js";
-import "../chunk-HFIFEH46.js";
-import "../chunk-QQGZY2BR.js";
-import "../chunk-ALTHJUZO.js";
-import "../chunk-S247BOH2.js";
-import "../chunk-JGCBMCCS.js";
-import "../chunk-NNDZ7DOP.js";
-import "../chunk-Q32RJDYC.js";
-import "../chunk-2YQ5LI7R.js";
-import "../chunk-Y2LIOCA7.js";
-import "../chunk-IO6P3NBP.js";
-import "../chunk-W2JPGW7Q.js";
+} from "../chunk-HKFYIZ4O.js";
+import "../chunk-L6WNUDAZ.js";
+import "../chunk-RDAIYEHP.js";
+import "../chunk-UTV6BWYE.js";
+import "../chunk-HETVFG6I.js";
+import "../chunk-EAJWHARK.js";
+import "../chunk-IYNYWVMK.js";
+import "../chunk-E7TTPNRG.js";
+import "../chunk-IJ7FNMFP.js";
+import "../chunk-V4C4Q33F.js";
+import "../chunk-344B5DVS.js";
+import "../chunk-RLTTYWQN.js";
+import "../chunk-O7GSB5TT.js";
+import "../chunk-SRJUGMA6.js";
+import "../chunk-MMR6OKPH.js";
+import "../chunk-2PWZ7TYM.js";
+import "../chunk-PYFNMDMA.js";
+import "../chunk-L2YKUB2B.js";
 import "../chunk-3MED75HT.js";
 import "../chunk-PKLB2XJL.js";
-import "../chunk-EXHSWN3P.js";
-import "../chunk-35UJUF27.js";
+import "../chunk-EQ5NALIN.js";
+import "../chunk-3KE66V2T.js";
+import "../chunk-XFZZQLEZ.js";
 import "../chunk-XIMYZ3JA.js";
-import "../chunk-YIEHUKX2.js";
-import "../chunk-J7VNGHLN.js";
-import "../chunk-AB26NAHA.js";
-import "../chunk-5HVDD7IA.js";
-import "../chunk-B2QO7GHY.js";
+import {
+  initLSPConfig
+} from "../chunk-OJIZ64FD.js";
+import "../chunk-GUV42MXY.js";
+import "../chunk-5YQNMUHO.js";
 import "../chunk-5W3R6LFT.js";
-import "../chunk-S7KUDW73.js";
-import "../chunk-KSQJBGRO.js";
-import "../chunk-H6DNTQ4V.js";
-import "../chunk-4GLSO2EM.js";
+import "../chunk-I5D3QZCJ.js";
+import "../chunk-BHKPQ2ND.js";
+import "../chunk-4A2SGAXD.js";
+import "../chunk-OTLFVD4R.js";
 import "../chunk-Z54ZSOBZ.js";
-import "../chunk-2DWNYVUN.js";
+import "../chunk-JQOW35GN.js";
 import "../chunk-6HWVI6MI.js";
-import "../chunk-HMXWZUQW.js";
-import "../chunk-MET776XM.js";
-import "../chunk-BQ72NQQM.js";
-import "../chunk-BYIEU4E4.js";
-import "../chunk-NAACKIKT.js";
-import "../chunk-6MDWNZ7E.js";
+import "../chunk-GLIUVMXI.js";
+import "../chunk-6JUR6LMP.js";
+import "../chunk-AWY7VRWZ.js";
+import "../chunk-C35YUZM3.js";
+import "../chunk-T4Q2PZN6.js";
+import "../chunk-S52RCR54.js";
 import "../chunk-2APSZHHI.js";
-import "../chunk-62PIU4TO.js";
+import "../chunk-JN5MSHJ3.js";
+import "../chunk-CIA7X2PZ.js";
 import "../chunk-2BEMIWEW.js";
 import "../chunk-IJYGIDF4.js";
-import "../chunk-YOMLAKU6.js";
-import "../chunk-T2D2WWP6.js";
-import "../chunk-25CAONWT.js";
-import "../chunk-WWZLT6AM.js";
-import "../chunk-DKXIUGNA.js";
-import "../chunk-LDPY22FS.js";
-import "../chunk-HOWHAKXO.js";
-import "../chunk-WJ7GY5WJ.js";
-import "../chunk-WA6U2URH.js";
-import "../chunk-TABDCX35.js";
+import "../chunk-4DQA2IHL.js";
+import "../chunk-VOLD4JAH.js";
+import "../chunk-IORE4LYE.js";
+import "../chunk-Z2ENTKOI.js";
+import "../chunk-O7DDJSJ7.js";
+import "../chunk-2WJRTKUF.js";
+import "../chunk-AZ6PKBA7.js";
+import "../chunk-27ODEKUK.js";
+import "../chunk-X4K37U5L.js";
+import "../chunk-UKK4JQ53.js";
 import "../chunk-TQWRH25U.js";
-import "../chunk-UYXV5NIS.js";
-import "../chunk-M3QGXGY4.js";
-import "../chunk-GIK6VUCY.js";
+import {
+  settleRegistryWritesBeforeExit
+} from "../chunk-ORZ3NNEW.js";
+import "../chunk-JSJFQQEO.js";
 import "../chunk-QYF5S6P6.js";
-import "../chunk-N2U644ZW.js";
-import "../chunk-SL4G67AP.js";
-import "../chunk-DLGJYQML.js";
-import "../chunk-CIA7X2PZ.js";
+import "../chunk-KIXC64GU.js";
+import "../chunk-HZ3ZUZS5.js";
+import "../chunk-ZSIX3SVW.js";
 import {
   setProjectTrustState
-} from "../chunk-EKQDQPX6.js";
+} from "../chunk-ERFG4EMH.js";
 import {
   logExtension
-} from "../chunk-P7EV5ISR.js";
+} from "../chunk-YTQRWSZF.js";
 import "../chunk-S26LC76R.js";
-import "../chunk-HUWW77QY.js";
+import "../chunk-Y7RZIGUK.js";
 import "../chunk-LJDODBBZ.js";
-import "../chunk-NHHS5T52.js";
-import "../chunk-6MWX2J5H.js";
+import "../chunk-DZ6JBREH.js";
+import "../chunk-MNZQVSCT.js";
 import "../chunk-NXL4FFQQ.js";
 
 // dist/mcp/worker.js
@@ -110,7 +111,18 @@ async function main() {
       process.exit(2);
     }
   }
+  try {
+    await initLSPConfig(cwd);
+  } catch (err) {
+    logExtension({
+      subsystem: "lsp-config",
+      level: "warn",
+      message: `mcp-worker: initLSPConfig failed for ${cwd}: ${String(err)}`
+    });
+  }
   const result = await analyzeFile(file, cwd, { flags });
+  if (!await settleRegistryWritesBeforeExit())
+    process.stderr.write("worker: registry writes still pending at exit; this worker's instances.json entry may outlive it\n");
   process.stdout.write(JSON.stringify(result), () => process.exit(0));
 }
 main().catch((err) => {

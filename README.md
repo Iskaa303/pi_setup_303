@@ -48,7 +48,7 @@ devenv shell                   # dev environment
 ## pi version
 
 Pinned in `flake.nix` (`piVersion` / `piAssets`) to upstream's prebuilt release
-tarball, currently **1.6.0**. Updating your lock cannot move it; bumping is a
+tarball, currently **1.7.0**. Updating your lock cannot move it; bumping is a
 deliberate edit of those two attributes plus `nix build .#pi --refresh`.
 
 ## Currently vendored
@@ -56,7 +56,7 @@ deliberate edit of those two attributes plus `nix build .#pi --refresh`.
 | Package | What it does | License |
 |---|---|---|
 | [ponytail](https://github.com/DietrichGebert/ponytail) | lazy senior dev mode, forces the smallest solution that works | MIT |
-| [anti-slop](https://github.com/miqdadbadjuber/anti-slop) | six skills that filter generic UI, filler copy and AI-shaped code | MIT |
+| [anti-slop](https://github.com/miqdadbadjuber/anti-slop) | seven skills that filter generic UI, filler copy and AI-shaped code | MIT |
 | [pi-subagents](https://github.com/nicobailon/pi-subagents) | delegate work to focused child agents | MIT |
 | [billion-context](https://github.com/ranxianglei/billion-context) | context compression through a local proxy it boots itself | MIT |
 | [pi-simplify](https://github.com/MattDevy/pi-extensions) | reviews recently changed code for clarity and simplicity | MIT |
@@ -126,16 +126,18 @@ README and `licenses/`.
 
 `programs.pi-setup` writes the rules and the loop agents:
 
-- `~/.pi/agent/AGENTS.md` — always-on rules: read the project first, plan, ask
-  instead of guessing, todo breakdown, delegate, ponytail/antislop code, test on
-  the virtual display, check, document, explain simply. Git is forbidden unless
-  you ask for a specific operation, devenv is mandatory, timeouts stay short,
-  and no throwaway scripts are left in a project.
+- `~/.pi/agent/AGENTS.md` — always-on rules: read the project first, plan with
+  `planner` automatically, execute the plan through `coder`, tests, review and
+  docs in the same turn without asking to continue, decide unless a choice is
+  destructive or irreversible, todo breakdown, delegate, ponytail/antislop code,
+  test on the virtual display, check, document, explain simply. Git is forbidden
+  unless you ask for a specific operation, devenv is mandatory, timeouts stay
+  short, and no throwaway scripts are left in a project.
 - `~/.pi/agent/agents/{planner,coder,code-checker,doc-writer,researcher}.md` —
-  the loop: `planner` (GLM-5.3, plans and lists the questions for you), `coder`
-  (flash, smallest correct change), `code-checker` (GLM-5.3, audits the whole
-  change with pi-lens), `doc-writer` (openwiki pages, grounded in source),
-  `researcher` (web evidence, replaces the builtin).
+  the loop: `planner` (deepseek-v4-pro, plans and asks only about destructive
+  choices), `coder` (flash, smallest correct change), `code-checker` (flash,
+  audits the whole change with pi-lens), `doc-writer` (flash, openwiki pages
+  grounded in source), `researcher` (web evidence, replaces the builtin).
 
 Override or add agents with `programs.pi-setup.agents`; a project `AGENTS.md`
 written from [`nix/project-agents.md`](./nix/project-agents.md) holds project

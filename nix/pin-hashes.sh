@@ -11,7 +11,6 @@ cd "$root"
 
 for lock in nix/locks/*.json; do
   name="$(basename "$lock" .json)"
-  git add -A
   log=$(mktemp)
   # Drop only this package's hash, so the dependency phase reports its real one.
   DEP_NAME="$name" node -e '
@@ -42,6 +41,5 @@ for lock in nix/locks/*.json; do
     lines.splice(lock + 1, 0, `          depsHash = "${hash}";`);
     fs.writeFileSync("flake.nix", lines.join("\n"));
   '
-  git add flake.nix
   echo "$name -> $hash"
 done

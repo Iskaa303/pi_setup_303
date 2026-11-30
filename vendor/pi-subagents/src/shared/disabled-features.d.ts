@@ -62,6 +62,10 @@ export declare const SUBAGENT_FEATURES: {
         readonly actions: readonly [];
         readonly params: readonly ["machine"];
     };
+    readonly "session-sharing": {
+        readonly actions: readonly [];
+        readonly params: readonly ["share"];
+    };
     readonly "workflow-scripts": {
         readonly actions: readonly ["validate"];
         readonly params: readonly ["workflow", "args", "preflight", "globalConcurrencyLimit", "maxSubagentSpawnsPerRun"];

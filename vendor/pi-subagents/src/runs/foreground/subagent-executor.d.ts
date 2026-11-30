@@ -79,7 +79,7 @@ export interface SubagentParamsLike {
     /** Internal workflow ownership metadata; not part of the public schema. */
     workflowParentRunId?: string;
     workflowKey?: string;
-    /** Workflow child's `runs.run` label, trimmed; names the child's own session instead of a task excerpt. */
+    /** Top-level `label` or a workflow child's `runs.run` label; names the child's own session instead of a task excerpt. */
     label?: string;
     lane?: import("../../shared/types.ts").WorkflowLaneMetadata;
     /** Set by the scheduler so this run's completion can name the schedule that produced it. */

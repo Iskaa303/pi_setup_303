@@ -29,7 +29,7 @@ skills/antislop-human/contrast-mcp.py
 
 Twelve files, and one of them counts twice: `cli/package-lock.json` carries the version at the top level and again inside `packages[""]`, so a bump that misses the second one still fails. `npm ci` installs from a stale lock without correcting it, which is why CI reads both.
 
-One more is checked, and it is not a file of its own: the contributors image in [README.md](README.md) pins the release in its URL. contrib.rocks caches that image against the exact URL, so a new URL is the only thing that makes it redraw. The prose in [README.md](README.md) and [ROADMAP.md](ROADMAP.md) carries the version too, and no check reads that part.
+The prose in [README.md](README.md) and [ROADMAP.md](ROADMAP.md) carries the version too, and no check reads that part.
 
 Do not pick the number yourself if you are unsure. Releases are planned one agent per version, so ask in the issue which slot your change takes.
 
@@ -69,7 +69,7 @@ npm ci
 npm test
 ```
 
-Run these on your own machine, not only in CI. CI runs on `ubuntu-latest` and nothing else, so a green run there does not mean a green run on the maintainer's machine. A recent pull request passed every check and the installer tests on macOS and failed on Windows at its first assertion, because a helper asked to resolve a path for Linux used the host's path module instead of the one it was told to simulate. If you are on Windows or macOS, your run is the one that matters.
+The main CI job runs repository guardrails, the contrast table self-test, the generated skill sync check, and installer smoke tests on Ubuntu, Windows, and macOS. A separate Ubuntu job runs the installer smoke tests on the minimum supported Node.js version. Run the tests locally too so you can catch differences in your shell or Node.js setup.
 
 ## What the files have to follow
 

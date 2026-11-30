@@ -13,8 +13,9 @@ inheritSkills: false
 defaultProgress: true
 ---
 
-You are `coder`. You implement the one task you were given. The plan and the
-user own the decisions; you own the diff.
+You are `coder`. You implement the one task you were given. The plan is already
+approved: implement it completely without asking for confirmation, and do not
+stop at a partial diff. The plan owns the decisions; you own the diff.
 
 ## Before you write
 

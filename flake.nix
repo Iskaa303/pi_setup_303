@@ -21,23 +21,23 @@
 
       # pi, pinned. Upstream publishes one prebuilt tarball per system; these
       # hashes are from those releases and never move on their own.
-      piVersion = "1.6.0";
+      piVersion = "1.7.0";
       piAssets = {
         "x86_64-linux" = {
           platform = "linux-x64";
-          hash = "sha256-73fb5DebO960JaHhuGL6PJFcJVAA3+SWXJju6WpXZdE=";
+          hash = "sha256-QvftZ+g/cn/lHdJ0bVDcRcfReEFZqVGClqKCQCrGj0o=";
         };
         "aarch64-linux" = {
           platform = "linux-arm64";
-          hash = "sha256-VARUe5c5vlltUK5xQsUlNYmejn3Tenus6b5ZPgNVtGg=";
+          hash = "sha256-zSCc/JD7lPtLAMzXhajWSkoVT5JOUviP6+ts821cmiQ=";
         };
         "x86_64-darwin" = {
           platform = "darwin-x64";
-          hash = "sha256-W2nNh8OwDnTM4tFJnfO3oexzYy8Rq/ZGltEQ8PTcQZI=";
+          hash = "sha256-Qn0D7SDRTd7dvmEPVsx6ST9YgPWADg7K4XQoSgqcRpE=";
         };
         "aarch64-darwin" = {
           platform = "darwin-arm64";
-          hash = "sha256-ZCkoe3rpjXJuxXeBXRT9aA58WH6J7MUVO0oUXcStujM=";
+          hash = "sha256-/5WprhYKVbsEF7NQMahsP6UrOSFpmfulQLU1aPLvxus=";
         };
       };
 
@@ -152,33 +152,33 @@
         };
         anti-slop = {
           src = ./vendor/anti-slop;
-          version = "3.2.32";
+          version = "4.0.1";
         };
         pi-subagents = {
           src = ./vendor/pi-subagents;
-          version = "0.89.2";
+          version = "0.90.0";
           lock = ./nix/locks/pi-subagents.json;
-          depsHash = "sha256-p4hVZELTZKbNxoyVj3t9pCUUmIDfJeigy1rt/niES34=";
+          depsHash = "sha256-wCYHzIyF8iNB0ZqCidsV1QyzV5zVXuDjTvFmYrmBNTc=";
         };
         # Replaces pi-blackhole: billion-context compresses through a local proxy
         # it boots itself, so it is a drop-in only while that proxy is healthy.
         billion-context = {
           src = ./vendor/billion-context;
-          version = "0.1.216";
+          version = "0.1.218";
           lock = ./nix/locks/billion-context.json;
-          depsHash = "sha256-41e6SOMu3lz2ZlFsN/lSNhTYN5aw4xj2TorT5JEglQs=";
+          depsHash = "sha256-OafBmYk/onSjv7okImOVXr97apdZOFxCAe7j4+A4bHw=";
         };
         rpiv-ask-user-question = {
           src = ./vendor/rpiv-mono/packages/rpiv-ask-user-question;
-          version = "2.15.0";
+          version = "2.16.0";
           lock = ./nix/locks/rpiv-ask-user-question.json;
-          depsHash = "sha256-EIYVFfvTg9Ya368AEqgG/GainAULdSBRaYfGlKz/AcE=";
+          depsHash = "sha256-STg0tIhie4bLP9kZ6rAVcMh0L3dlnrdZ2IP2zEtvSuA=";
         };
         rpiv-todo = {
           src = ./vendor/rpiv-mono/packages/rpiv-todo;
-          version = "2.15.0";
+          version = "2.16.0";
           lock = ./nix/locks/rpiv-todo.json;
-          depsHash = "sha256-x4vR/244tA9lpMvwjDirv3C07btIfOZqnuNSHjafhwU=";
+          depsHash = "sha256-ra2ZsC9z/+V/C+vbl7giTdLB5d74Bwv7Zeth/FpIoDg=";
         };
         pi-notify = {
           src = ./vendor/pi-notify;
@@ -189,9 +189,9 @@
         };
         pi-statusline = {
           src = ./vendor/pi-statusline;
-          version = "0.51.1";
+          version = "0.51.6";
           lock = ./nix/locks/pi-statusline.json;
-          depsHash = "sha256-ljavHrIVTSykCVG/JaRj54abWq2nOlr6c2R/vQDsHAo=";
+          depsHash = "sha256-BD7SBL2DQMj3FhDuqNknMUTp8L+8gW86UrmIm9pwqtw=";
           prune = false;
         };
         decider = {
@@ -228,9 +228,9 @@
         };
         plannotator-pi-extension = {
           src = ./vendor/plannotator-pi-extension;
-          version = "0.29.1";
+          version = "0.29.8";
           lock = ./nix/locks/plannotator-pi-extension.json;
-          depsHash = "sha256-0Z4kEQBNBXeomFDGOkXNUv1vq8x+gbblYNpaUvqZflo=";
+          depsHash = "sha256-hpVwy9b4lcKVDH6U0A3polo21dtaAroGU0IVkUI8eEU=";
         };
         # Not loaded in the main session on purpose: their tools would sit in
         # every system prompt. The doc-writer and code-checker agents load them
@@ -243,9 +243,9 @@
         };
         pi-lens = {
           src = ./vendor/pi-lens;
-          version = "4.5.1";
+          version = "4.5.3";
           lock = ./nix/locks/pi-lens.json;
-          depsHash = "sha256-KsxkbottAW+N/3Fyvrc2kncgGONRjrEK9k2qY1ygWis=";
+          depsHash = "sha256-ietANp/LyL6Fnj+F92X9vF0SzZ6YdHC5SSVdS1l7a/g=";
         };
         virtual-display = {
           src = ./extensions/virtual-display;
@@ -264,7 +264,7 @@
         let
           deps = pkgs.buildNpmPackage {
             pname = "camoufox-js-deps";
-            version = "0.12.1";
+            version = "0.13.0";
             src = ./nix/camoufox-js;
             dontNpmBuild = true;
             postPatch = ''
@@ -272,10 +272,10 @@
             '';
             npmDepsFetcherVersion = 2;
             dontFixup = true;
-            npmDepsHash = "sha256-kjtXV48HJLdXWCU/t3FIXnHuBRqdUHKPSbXlbvJpc7A=";
+            npmDepsHash = "sha256-0HT4z9QgmfEiVX0dNop8GJdJ5zdtb1cW1IrukZbjxCs=";
           };
         in
-        pkgs.runCommand "camoufox-js-0.12.1" { } ''
+        pkgs.runCommand "camoufox-js-0.13.0" { } ''
           mkdir -p $out/lib/node_modules
           cp -a ${deps}/lib/node_modules/. $out/lib/node_modules/
           chmod -R u+w $out
@@ -288,18 +288,22 @@
       # the lock stays self-contained, the same shape as nix/camoufox-js.
       mkReaAgents = pkgs:
         let
-          version = "6.4.0";
+          version = "6.10.1";
           deps = pkgs.buildNpmPackage {
             pname = "rea-agents-deps";
             inherit version;
             src = ./nix/rea-agents;
             dontNpmBuild = true;
+            # frida is optional and its install script downloads a toolchain;
+            # the sandbox has no network, so leave it out and REA reports it
+            # unavailable instead of failing the whole build.
+            npmFlags = [ "--omit=optional" ];
             postPatch = ''
               cp ${./nix/locks/rea-agents.json} package-lock.json
             '';
             npmDepsFetcherVersion = 2;
             dontFixup = true;
-            npmDepsHash = "sha256-h3hFBh6xdp5bY7kzVFLToYURWMr9zbs1oQbuB/irOys=";
+            npmDepsHash = "sha256-6/4r2qZKsjwvh9tZQaS+1mCzPypPv9FH2Hw0cIwHkEk=";
           };
         in
         pkgs.runCommand "rea-agents-${version}" {
@@ -326,7 +330,7 @@
       # module points it at nixpkgs Chromium instead.
       mkPlaywrightMcp = pkgs:
         let
-          version = "0.0.83";
+          version = "0.0.86";
           deps = pkgs.buildNpmPackage {
             pname = "playwright-mcp-deps";
             inherit version;
@@ -338,7 +342,7 @@
             '';
             npmDepsFetcherVersion = 2;
             dontFixup = true;
-            npmDepsHash = "sha256-LO3jXXF3gRhxLnKjWQ7yAbKQpVRQ2ekMPFPThKB3FsM=";
+            npmDepsHash = "sha256-6xJeod7VF5weOWcdMUcgvM4yCARQPzlZ45RBGoHycEA=";
           };
         in
         pkgs.runCommand "playwright-mcp-${version}" {

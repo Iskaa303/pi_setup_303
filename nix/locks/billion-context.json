@@ -1,12 +1,12 @@
 {
   "name": "billion-context",
-  "version": "0.1.216",
+  "version": "0.1.218",
   "lockfileVersion": 3,
   "requires": true,
   "packages": {
     "": {
       "name": "billion-context",
-      "version": "0.1.216",
+      "version": "0.1.218",
       "license": "MIT",
       "dependencies": {
         "mysql2": "^3.15.3",
@@ -2556,6 +2556,13 @@
         "node": ">=18.0.0"
       }
     },
+    "node_modules/@isaacs/nonrecursive-glob-match": {
+      "version": "1.1.0",
+      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
+      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
+      "dev": true,
+      "license": "BlueOak-1.0.0"
+    },
     "node_modules/@jimp/core": {
       "version": "1.6.1",
       "resolved": "https://registry.npmjs.org/@jimp/core/-/core-1.6.1.tgz",
@@ -3248,9 +3255,9 @@
       "license": "MIT"
     },
     "node_modules/@rollup/rollup-android-arm-eabi": {
-      "version": "4.68.8",
-      "resolved": "https://registry.npmjs.org/@rollup/rollup-android-arm-eabi/-/rollup-android-arm-eabi-4.68.8.tgz",
-      "integrity": "sha512-7l9FdeCGjhmMTVePgndK4t9u5tLR+VuTTMoyc0PscqZDdYjS07ZsQ0vQYsWsODu/ZZYPG7WVJwbUZ77n1hVT+w==",
+      "version": "4.69.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-android-arm-eabi/-/rollup-android-arm-eabi-4.69.0.tgz",
+      "integrity": "sha512-LS/9cUA2Mta5bc6DznbN/drFwfcXwq6Qbdrm6AwTPtwybWcVHDleuguLlS9dVJU6r32JCX4nAHEuVj4N1BnARw==",
       "cpu": [
         "arm"
       ],
@@ -3262,9 +3269,9 @@
       ]
     },
     "node_modules/@rollup/rollup-android-arm64": {
-      "version": "4.68.8",
-      "resolved": "https://registry.npmjs.org/@rollup/rollup-android-arm64/-/rollup-android-arm64-4.68.8.tgz",
-      "integrity": "sha512-kXkkIiJujBjArHwEToz99BQqIqibn4xdV6SjsoaxuZzvLUCVEzoHQ1Lp62m7xOhpLRpWpCtxL2ZUy/ADKuz9/g==",
+      "version": "4.69.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-android-arm64/-/rollup-android-arm64-4.69.0.tgz",
+      "integrity": "sha512-L/4XomHpL50RpOngeXXzAb8SFWodQCJFvwoAFHwfAi3j35m2vIAUwLeJbV+0kn1mRD0/SPRLLf5E1S4bPYBCsQ==",
       "cpu": [
         "arm64"
       ],
@@ -3276,9 +3283,9 @@
       ]
     },
     "node_modules/@rollup/rollup-android-x64": {
-      "version": "4.68.8",
-      "resolved": "https://registry.npmjs.org/@rollup/rollup-android-x64/-/rollup-android-x64-4.68.8.tgz",
-      "integrity": "sha512-KYoBygnHs3zUOLR0z7SaqhMnUrSF9pbuTOJT/uHK3PrgCXdv/xaMubZD8jCpg6NTo46deasLgZRq38xFTyu8uw==",
+      "version": "4.69.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-android-x64/-/rollup-android-x64-4.69.0.tgz",
+      "integrity": "sha512-6l/H/6Plf1miy95hN1+XuwFf9D45RwR3J0bIypZYVTpJ4t7TeeGbjGoHdJsw6NYIn3CjbDljV8jciLUD0Kv66Q==",
       "cpu": [
         "x64"
       ],
@@ -3290,9 +3297,9 @@
       ]
     },
     "node_modules/@rollup/rollup-darwin-arm64": {
-      "version": "4.68.8",
-      "resolved": "https://registry.npmjs.org/@rollup/rollup-darwin-arm64/-/rollup-darwin-arm64-4.68.8.tgz",
-      "integrity": "sha512-YmBUNjgm5bsjOByO+H1TFbuGZe+ZnHcYtPXYj9+L1cwTu/BG8zjuUzO2PH9KwS85P0UH+WJDSb+mQ2hqjp5uBQ==",
+      "version": "4.69.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-darwin-arm64/-/rollup-darwin-arm64-4.69.0.tgz",
+      "integrity": "sha512-kWjfWswYf8Kytdw2lFfN4D6pSFNh7zSnYHN52f534Mnekn/6JyzTcf6htRqshVwE0BiCQmIF5f04fDJBiTOi8A==",
       "cpu": [
         "arm64"
       ],
@@ -3304,9 +3311,9 @@
       ]
     },
     "node_modules/@rollup/rollup-darwin-x64": {
-      "version": "4.68.8",
-      "resolved": "https://registry.npmjs.org/@rollup/rollup-darwin-x64/-/rollup-darwin-x64-4.68.8.tgz",
-      "integrity": "sha512-XMX5ybuOmkwiM13KJtsBxakZ69pyaR9thRYU2fMejhaB0VuzLMIkIc+9TBsu2rv34eEf6XaSMOaLOyEgHGWHTQ==",
+      "version": "4.69.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-darwin-x64/-/rollup-darwin-x64-4.69.0.tgz",
+      "integrity": "sha512-pnIgSStdhDkgslWZFoN9fuhZ7SOeGN11z/gPTYlqHu/gmOFG1b0goqEhwJQJIJdSCsxymUjwQrt83qkJriSFEg==",
       "cpu": [
         "x64"
       ],
@@ -3318,9 +3325,9 @@
       ]
     },
     "node_modules/@rollup/rollup-freebsd-arm64": {
-      "version": "4.68.8",
-      "resolved": "https://registry.npmjs.org/@rollup/rollup-freebsd-arm64/-/rollup-freebsd-arm64-4.68.8.tgz",
-      "integrity": "sha512-WuBXScWJDaqPJKwVrotUe1sM9DHWMN937C23RClt0MVHVt7A1rBy285ZfZTLccPEVMxmGJMt2jvdHMOI33lrKA==",
+      "version": "4.69.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-freebsd-arm64/-/rollup-freebsd-arm64-4.69.0.tgz",
+      "integrity": "sha512-fCRnvzz9pxrdSvGIdd6NUNbg6ib2u1cRjEQmVVRXvCWeW/ljqm5qEf+Zk7GpY23xuZhNu9AfgYRWEMJXnkUVEQ==",
       "cpu": [
         "arm64"
       ],
@@ -3332,9 +3339,9 @@
       ]
     },
     "node_modules/@rollup/rollup-freebsd-x64": {
-      "version": "4.68.8",
-      "resolved": "https://registry.npmjs.org/@rollup/rollup-freebsd-x64/-/rollup-freebsd-x64-4.68.8.tgz",
-      "integrity": "sha512-kegwGqP3rMenEMaKo8OzMBb5WvLW2h2jrQ3iKuYptTTF8C/yuxz+hinjBPrtYuIPLJDwxHc/hv2e4u5pmrqo9A==",
+      "version": "4.69.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-freebsd-x64/-/rollup-freebsd-x64-4.69.0.tgz",
+      "integrity": "sha512-uQQv6dfKNqeaWRoUjKhzLM9H/u41volv+SvHlmAgplzz5GV8P8AEnEoY9ALWnGzUVQw2d80PIelaBjHPaXfrlA==",
       "cpu": [
         "x64"
       ],
@@ -3346,9 +3353,9 @@
       ]
     },
     "node_modules/@rollup/rollup-linux-arm-gnueabihf": {
-      "version": "4.68.8",
-      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-arm-gnueabihf/-/rollup-linux-arm-gnueabihf-4.68.8.tgz",
-      "integrity": "sha512-Qct0oLM1zGNbvqs1udQnuchg+Q9uHbkMcQqCfs3M7foNn7HvEkUypfFn9o5fklimUI5OF3A2nMknd4/vrEyeVg==",
+      "version": "4.69.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-arm-gnueabihf/-/rollup-linux-arm-gnueabihf-4.69.0.tgz",
+      "integrity": "sha512-q+a/Qv4l7aYhIWktCepgXDwyOK8QA71AbvvtMYdzyvhCI39koTQWuZiDIzgtwVH5ynLz6N3pm/5ASXGYpF8YQw==",
       "cpu": [
         "arm"
       ],
@@ -3363,9 +3370,9 @@
       ]
     },
     "node_modules/@rollup/rollup-linux-arm-musleabihf": {
-      "version": "4.68.8",
-      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-arm-musleabihf/-/rollup-linux-arm-musleabihf-4.68.8.tgz",
-      "integrity": "sha512-xTH5vD+lW/5MU3kL/Op8RSSG/O9fxUQZuJcSBmmBeYem9uXYvCq6PDHx/oDSNeyLD/p4pGujG2PVI0R8MjAhSw==",
+      "version": "4.69.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-arm-musleabihf/-/rollup-linux-arm-musleabihf-4.69.0.tgz",
+      "integrity": "sha512-KhuX6eiqtiALUVv9UH50Aq/5L0orR4IxbNA3whhHJ+XCQfGKpJvBMESP2zP8kcHakEDg0cZuuoWn0SQVle+Z4g==",
       "cpu": [
         "arm"
       ],
@@ -3380,9 +3387,9 @@
       ]
     },
     "node_modules/@rollup/rollup-linux-arm64-gnu": {
-      "version": "4.68.8",
-      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-arm64-gnu/-/rollup-linux-arm64-gnu-4.68.8.tgz",
-      "integrity": "sha512-lPPStmynSHvwWpSrAsuemPFB+EWFObXjwz44EK4Hph47U6SBAk1Kehq5MkI7i8EYVjrXddaAV7YkJH8mX8QSZQ==",
+      "version": "4.69.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-arm64-gnu/-/rollup-linux-arm64-gnu-4.69.0.tgz",
+      "integrity": "sha512-Dsh+pONAwDmC5Xs44EPRPKdcPK/YvfGoEEyBnYOGHcvf0YZg1f+jg8yARYUY/7Ehqn4T99VIp4rZxG6ikAouQQ==",
       "cpu": [
         "arm64"
       ],
@@ -3397,9 +3404,9 @@
       ]
     },
     "node_modules/@rollup/rollup-linux-arm64-musl": {
-      "version": "4.68.8",
-      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-arm64-musl/-/rollup-linux-arm64-musl-4.68.8.tgz",
-      "integrity": "sha512-kZkvIYAihM6l6M+giSUHayDDf/JL+TYR5bYWiAX7/jUFWvMkMmysA4GV2F0HOsXQNEyctW3x1xLjww1GqW7Q1w==",
+      "version": "4.69.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-arm64-musl/-/rollup-linux-arm64-musl-4.69.0.tgz",
+      "integrity": "sha512-1Pg/gw3o3wIUzshideAc6W0kR4Drexp/VIww+Fal0LRmgvReN9aWF5VsDk8N5CDvwSAL/sRJmEehFvQJ++f0cA==",
       "cpu": [
         "arm64"
       ],
@@ -3414,9 +3421,9 @@
       ]
     },
     "node_modules/@rollup/rollup-linux-loong64-gnu": {
-      "version": "4.68.8",
-      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-loong64-gnu/-/rollup-linux-loong64-gnu-4.68.8.tgz",
-      "integrity": "sha512-XZKLEIY977OJr6zUtK6nlQcLXme34c8HqVp3+WmKQxKVN6Nj+b9qE3ZHWIDHXznHJsGl2AsaMOgB0GL0fkZGUg==",
+      "version": "4.69.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-loong64-gnu/-/rollup-linux-loong64-gnu-4.69.0.tgz",
+      "integrity": "sha512-aClGNdaCEkSn/0eF+xniOoLmv/8MKvXutMhyJjZmHt6e+9SUZJuZ4kENPIm/w6Vgzkm8+Q4Q54TxeQeE40lqQw==",
       "cpu": [
         "loong64"
       ],
@@ -3431,9 +3438,9 @@
       ]
     },
     "node_modules/@rollup/rollup-linux-loong64-musl": {
-      "version": "4.68.8",
-      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-loong64-musl/-/rollup-linux-loong64-musl-4.68.8.tgz",
-      "integrity": "sha512-+sN+Fj6F9suk8SkL6boIfXDmj9iJwSKPCTeCy8/pfTOHuzNX+duhTb9uyj6154oVK8Odl5zgL4DXRZzXjsRKcw==",
+      "version": "4.69.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-loong64-musl/-/rollup-linux-loong64-musl-4.69.0.tgz",
+      "integrity": "sha512-AOcqa4bSdNJacCC8nuOWF3Jl10nVFWnugp5fK6h9KT1n7ODXXOJJwLf5BIOXgd2J7nZTDkOM8FSQjjOYYOzpvw==",
       "cpu": [
         "loong64"
       ],
@@ -3448,9 +3455,9 @@
       ]
     },
     "node_modules/@rollup/rollup-linux-ppc64-gnu": {
-      "version": "4.68.8",
-      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-ppc64-gnu/-/rollup-linux-ppc64-gnu-4.68.8.tgz",
-      "integrity": "sha512-EBCu3uDFaGwSodUl+XR8yubvVFUkSo6QK9YAIOV1vljqntzTF2/mXLM6utgLaSGf/8oM+qEe8Ai0Jd4+tyMoIQ==",
+      "version": "4.69.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-ppc64-gnu/-/rollup-linux-ppc64-gnu-4.69.0.tgz",
+      "integrity": "sha512-mu7CnOikcPE6sb471PYnUTJi8lKkQDq8lCx56+nOpXj04HsNbzbOIbbdVv5ZWBmBRPBLgxarW1ZN+BfKpOeSMQ==",
       "cpu": [
         "ppc64"
       ],
@@ -3465,9 +3472,9 @@
       ]
     },
     "node_modules/@rollup/rollup-linux-ppc64-musl": {
-      "version": "4.68.8",
-      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-ppc64-musl/-/rollup-linux-ppc64-musl-4.68.8.tgz",
-      "integrity": "sha512-hRC0jWdsLBckCijx2wiUfk7zW1SqEW47yMsCNoDGmQfoqq0AjW+9UYZqxg3LTmG76PyHNdNGBSuspB3CqrhGIA==",
+      "version": "4.69.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-ppc64-musl/-/rollup-linux-ppc64-musl-4.69.0.tgz",
+      "integrity": "sha512-zQfVWkHGjzshZ9Vxhx29xaNwuqOwIj/q2DHDJaHGFMHwuuVJbW2XRCiZlpkOaAgCCOGpMHG8aB8ZBw7dzCMvAQ==",
       "cpu": [
         "ppc64"
       ],
@@ -3482,9 +3489,9 @@
       ]
     },
     "node_modules/@rollup/rollup-linux-riscv64-gnu": {
-      "version": "4.68.8",
-      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-riscv64-gnu/-/rollup-linux-riscv64-gnu-4.68.8.tgz",
-      "integrity": "sha512-OZKrTRWyGnLITUTipbeXDdtb2dxQPyFk/Fbw9qER8pIvd2Ja9hHELkY0Fv5p9yYYkimqtzVhApKKXGv0cWGQGw==",
+      "version": "4.69.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-riscv64-gnu/-/rollup-linux-riscv64-gnu-4.69.0.tgz",
+      "integrity": "sha512-aJV99mmNaFMKnoDbD8gGQrNoMl9oXERJ7m1D7GMZGfkql6C7Jgv9cr1aXudFvNXVsLz1fOP0dtX2YemaCpQUKw==",
       "cpu": [
         "riscv64"
       ],
@@ -3499,9 +3506,9 @@
       ]
     },
     "node_modules/@rollup/rollup-linux-riscv64-musl": {
-      "version": "4.68.8",
-      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-riscv64-musl/-/rollup-linux-riscv64-musl-4.68.8.tgz",
-      "integrity": "sha512-HmhSRSQ+dOeOntPfmYux4rCpOQLtsGbcGLQu4nm8ig3tuVqe/bKfDHorg36LKAqYq4X/nwFr79ImtaFHHsn4ug==",
+      "version": "4.69.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-riscv64-musl/-/rollup-linux-riscv64-musl-4.69.0.tgz",
+      "integrity": "sha512-8FA5xqZYZFo7fCCqP+sqdvrRhNAcRQaS0lhH/z0i/InJ+F10c63bZYdkahz/J4p4Y/Z5DrqtX1DlhPB2kS7EWg==",
       "cpu": [
         "riscv64"
       ],
@@ -3516,9 +3523,9 @@
       ]
     },
     "node_modules/@rollup/rollup-linux-s390x-gnu": {
-      "version": "4.68.8",
-      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-s390x-gnu/-/rollup-linux-s390x-gnu-4.68.8.tgz",
-      "integrity": "sha512-wk1Ci1hsMREaBELoKPSnzRAh1oUULI+8kfb2F5vVmTD2IcfR9AKMskCusizZhIAvojOtPZihPj4OdKy6ifZwhQ==",
+      "version": "4.69.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-s390x-gnu/-/rollup-linux-s390x-gnu-4.69.0.tgz",
+      "integrity": "sha512-ixLvYO2Th2Vj0cBYph8Z3I9SvMUFXpg68AHtanp2CmVQ4AsCxRggSH9ZDA13pRJ5dxOBrhzNOWEBixD7q2KQ1A==",
       "cpu": [
         "s390x"
       ],
@@ -3533,9 +3540,9 @@
       ]
     },
     "node_modules/@rollup/rollup-linux-x64-gnu": {
-      "version": "4.68.8",
-      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-x64-gnu/-/rollup-linux-x64-gnu-4.68.8.tgz",
-      "integrity": "sha512-mDufoUJ6fnKZnCyjV3sGEDvXQQkM6j1UmINHheGX4Emau3TZWJzX3sCVmbzkNB+W2G84BiFQdDCcF09lv0i0VA==",
+      "version": "4.69.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-x64-gnu/-/rollup-linux-x64-gnu-4.69.0.tgz",
+      "integrity": "sha512-Y1be0IFy5Bsr8wz66HxGfqe9gjnoy8/ha7a5KMBNlIWdrV8wLB+afVUgOQfEGPCIPuoCataDmBze7x+32Pkipg==",
       "cpu": [
         "x64"
       ],
@@ -3550,9 +3557,9 @@
       ]
     },
     "node_modules/@rollup/rollup-linux-x64-musl": {
-      "version": "4.68.8",
-      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-x64-musl/-/rollup-linux-x64-musl-4.68.8.tgz",
-      "integrity": "sha512-7EGVL9rYRYQZe3UC8JQzfBN9rxk484Rfs4u/yGWumTYKUdJt6tmdP+0Y3qHvAvzJCQ+JQM5rSqZbVyrJARlGpA==",
+      "version": "4.69.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-linux-x64-musl/-/rollup-linux-x64-musl-4.69.0.tgz",
+      "integrity": "sha512-OZvUPL9jw0IZL2+BKo7XFlc2x2IJ+tTRyUH4suMYLKa667o7LR3//67haU1r3pyNiZhyVhdLdHCW8RMYCAnuqA==",
       "cpu": [
         "x64"
       ],
@@ -3567,9 +3574,9 @@
       ]
     },
     "node_modules/@rollup/rollup-openbsd-x64": {
-      "version": "4.68.8",
-      "resolved": "https://registry.npmjs.org/@rollup/rollup-openbsd-x64/-/rollup-openbsd-x64-4.68.8.tgz",
-      "integrity": "sha512-Umklz+QSGwKWQVlVrsMJrwFx1oNRYHgrxSGiZM8pJCMpzWnMDMinDhPILf0BvRXfA1QOArsDcs+AE7Jd6dQxvA==",
+      "version": "4.69.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-openbsd-x64/-/rollup-openbsd-x64-4.69.0.tgz",
+      "integrity": "sha512-RrQ8J+DS+gmPzqNzVuz7v0jkeR7dBSaVd9Z3fIL7TUYJys8adGlsLRPn2tNRHr0lNNYLFa/DiIoMCpoIEufy/A==",
       "cpu": [
         "x64"
       ],
@@ -3581,9 +3588,9 @@
       ]
     },
     "node_modules/@rollup/rollup-openharmony-arm64": {
-      "version": "4.68.8",
-      "resolved": "https://registry.npmjs.org/@rollup/rollup-openharmony-arm64/-/rollup-openharmony-arm64-4.68.8.tgz",
-      "integrity": "sha512-BlRp6uzQDK5rczAdaXQ8dlSIRFRlkDRBqpb8GGtv8iwZxQdOjoigdFU5t5dcxpnpU0caMoT9mH27MyAl4dWwKw==",
+      "version": "4.69.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-openharmony-arm64/-/rollup-openharmony-arm64-4.69.0.tgz",
+      "integrity": "sha512-ZMta5nna7orn3QWUI9dP5l8QGUkLl738HlqLRbjOnr6CKwyn+yvV+7slATplAjiXKG1HOnq4201O5y3HviM5fQ==",
       "cpu": [
         "arm64"
       ],
@@ -3595,9 +3602,9 @@
       ]
     },
     "node_modules/@rollup/rollup-win32-arm64-msvc": {
-      "version": "4.68.8",
-      "resolved": "https://registry.npmjs.org/@rollup/rollup-win32-arm64-msvc/-/rollup-win32-arm64-msvc-4.68.8.tgz",
-      "integrity": "sha512-Sc8Mkf/fVfcV0hBJNDRIM82BjS4kJn2Of0jP8dgQ+TodquxtCZ/5D6FgSsY3uN5IBmNi8Zrb/OHd60IEYKaw+Q==",
+      "version": "4.69.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-win32-arm64-msvc/-/rollup-win32-arm64-msvc-4.69.0.tgz",
+      "integrity": "sha512-UW4lXCyt53+f0GcLdSlI3lWkDcC12TNA8TcEJWs3/tZt/Iaf4FGXuXSu3rMY+LJcMlg7SPTatF7ZGaqudSfBbA==",
       "cpu": [
         "arm64"
       ],
@@ -3609,9 +3616,9 @@
       ]
     },
     "node_modules/@rollup/rollup-win32-ia32-msvc": {
-      "version": "4.68.8",
-      "resolved": "https://registry.npmjs.org/@rollup/rollup-win32-ia32-msvc/-/rollup-win32-ia32-msvc-4.68.8.tgz",
-      "integrity": "sha512-XPTFXclN+I+Cfu3ONWDsw+uvgSZjTJa1B2u2EvtdKlSdgNU6mrOZdgeaMkvN+2T2KPTEXn6fnRY8IODlRg3/Tg==",
+      "version": "4.69.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-win32-ia32-msvc/-/rollup-win32-ia32-msvc-4.69.0.tgz",
+      "integrity": "sha512-6EsWWEUEocw7bsA1ktWlM5pfR4TGI/yKG3HORAbuKCvpY83+Bgbmvj4DAkmTs9Y9T97muOo42nTvTYxfPjz3Hg==",
       "cpu": [
         "ia32"
       ],
@@ -3623,9 +3630,9 @@
       ]
     },
     "node_modules/@rollup/rollup-win32-x64-gnu": {
-      "version": "4.68.8",
-      "resolved": "https://registry.npmjs.org/@rollup/rollup-win32-x64-gnu/-/rollup-win32-x64-gnu-4.68.8.tgz",
-      "integrity": "sha512-63dWiHgvpWcienfdr465lT3SIn4u3535vbDfaLKhSn0F2KJ06bbcUsewDGJZUPZCbJ67qESrPDhb85UnWdb5ew==",
+      "version": "4.69.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-win32-x64-gnu/-/rollup-win32-x64-gnu-4.69.0.tgz",
+      "integrity": "sha512-62EZHqPKiTWGcWATgZnFqQ90n1s6U7tHE789VQMMPeWuZGNZzT6q096XTJI1fmMdMHvr5SqHwpT9cL+3GhAg7g==",
       "cpu": [
         "x64"
       ],
@@ -3637,9 +3644,9 @@
       ]
     },
     "node_modules/@rollup/rollup-win32-x64-msvc": {
-      "version": "4.68.8",
-      "resolved": "https://registry.npmjs.org/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.68.8.tgz",
-      "integrity": "sha512-/W1LBsMeQAdiCuH3Z2gkRspl3mlxL+butknhq4vXjmxO45vuT08BqhehxDoE4YS+m6s9lhpq6M9/PjTEAg8PYw==",
+      "version": "4.69.0",
+      "resolved": "https://registry.npmjs.org/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-4.69.0.tgz",
+      "integrity": "sha512-abgfCvv47pWhokHJVs/2b8vsAsW9eqFh90jeSzCBV1XGNqI8FWXhi+uZgtnkImMdsFD/N9g5m/Ow9Yb65YeF/g==",
       "cpu": [
         "x64"
       ],
@@ -3703,9 +3710,9 @@
       "optional": true
     },
     "node_modules/@types/estree": {
-      "version": "1.0.10",
-      "resolved": "https://registry.npmjs.org/@types/estree/-/estree-1.0.10.tgz",
-      "integrity": "sha512-lTyOMnOcmRBzdCv6/4zUZCrEhV0xrqQiUZBZtVcbmLHBXKLnN8q89v/wKRF/Q0HbwVsqbIG3o5HDoFl9sduM+g==",
+      "version": "1.0.11",
+      "resolved": "https://registry.npmjs.org/@types/estree/-/estree-1.0.11.tgz",
+      "integrity": "sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==",
       "dev": true,
       "license": "MIT"
     },
@@ -3717,9 +3724,9 @@
       "license": "MIT"
     },
     "node_modules/@types/node": {
-      "version": "22.20.5",
-      "resolved": "https://registry.npmjs.org/@types/node/-/node-22.20.5.tgz",
-      "integrity": "sha512-U2+DNr+wSjpsTS/wZGYHq7GcwfuSmKiKvoPvK22zwTlRhU91yOniN4qRR5KhIjvif7ysw/dz/hKmfDH0Ris4aA==",
+      "version": "22.20.7",
+      "resolved": "https://registry.npmjs.org/@types/node/-/node-22.20.7.tgz",
+      "integrity": "sha512-F/Mcc4pD3YwXQCG50hb8BjB5RmrOere6hge7n2XHf0V8tpkZOVEjwYv9Ql7n0MpMn8Bv7+q12P9w6UHsBm0Sfw==",
       "license": "MIT",
       "dependencies": {
         "undici-types": "~6.21.0"
@@ -3753,19 +3760,19 @@
       }
     },
     "node_modules/@verdaccio/auth": {
-      "version": "8.1.7",
-      "resolved": "https://registry.npmjs.org/@verdaccio/auth/-/auth-8.1.7.tgz",
-      "integrity": "sha512-U7SXtuPOLj5nO5XmxYLkuVdP/9djxX2eM81irYv+78n6rzBmEdYEwUQGAB0Z/qyMAo0gbOi5AhXg79K5kOBbMw==",
+      "version": "8.1.8",
+      "resolved": "https://registry.npmjs.org/@verdaccio/auth/-/auth-8.1.8.tgz",
+      "integrity": "sha512-rLaJmf9ZrWXQ9FV7xPBf4g9oIiGznxsq0fFLGu0EHl+YgsA2lE2DdVkk4fwhyMZutkKfAROaRrtMIijYQo2IgA==",
       "dev": true,
       "license": "MIT",
       "dependencies": {
-        "@verdaccio/config": "8.4.0",
-        "@verdaccio/core": "8.4.0",
-        "@verdaccio/loaders": "8.1.7",
-        "@verdaccio/signature": "8.1.7",
+        "@verdaccio/config": "8.4.1",
+        "@verdaccio/core": "8.4.1",
+        "@verdaccio/loaders": "8.1.8",
+        "@verdaccio/signature": "8.1.8",
         "debug": "4.4.3",
         "lodash": "4.18.1",
-        "verdaccio-htpasswd": "13.1.7"
+        "verdaccio-htpasswd": "13.1.8"
       },
       "engines": {
         "node": ">=22"
@@ -3776,13 +3783,13 @@
       }
     },
     "node_modules/@verdaccio/config": {
-      "version": "8.4.0",
-      "resolved": "https://registry.npmjs.org/@verdaccio/config/-/config-8.4.0.tgz",
-      "integrity": "sha512-rF7IxJjoPLKpp+FWs/k4v4sOcIKuuAlEWW69+sZiQfEpjBXRqXoUuYw0FjSwcmNrRs8+U1KYiegcM0MHgl2+5A==",
+      "version": "8.4.1",
+      "resolved": "https://registry.npmjs.org/@verdaccio/config/-/config-8.4.1.tgz",
+      "integrity": "sha512-8bvSPUzEPP595sFIgOyt8D9vEHfdeQkFwYVBjQ7YFLhkIYmo6siSozh7bgSCOBYmr/lwmL0D4jzFrosz9hvYTQ==",
       "dev": true,
       "license": "MIT",
       "dependencies": {
-        "@verdaccio/core": "8.4.0",
+        "@verdaccio/core": "8.4.1",
         "debug": "4.4.3",
         "js-yaml": "5.5.0",
         "lodash": "4.18.1"
@@ -3796,9 +3803,9 @@
       }
     },
     "node_modules/@verdaccio/core": {
-      "version": "8.4.0",
-      "resolved": "https://registry.npmjs.org/@verdaccio/core/-/core-8.4.0.tgz",
-      "integrity": "sha512-+0Fug/ilB+LmTgh1oO4vum054ADtJM1gGgZtUUwz6nxbtvnCmRK/kKl8Wa3d2UtySYkTAQOtET1WJwlkzzQ4DA==",
+      "version": "8.4.1",
+      "resolved": "https://registry.npmjs.org/@verdaccio/core/-/core-8.4.1.tgz",
+      "integrity": "sha512-JdcoEhVrKx+/l7y5h8iDAg4CSDmkc9EpENCWyJZMJGQO1vKE9bNqI7ty4G5Pu5z8DZy3z2c46fXXOM9zGr17kg==",
       "dev": true,
       "license": "MIT",
       "dependencies": {
@@ -3806,9 +3813,9 @@
         "http-errors": "2.0.1",
         "http-status-codes": "2.3.0",
         "lodash": "4.18.1",
-        "minimatch": "10.2.6",
+        "minimatch": "11.0.9",
         "process-warning": "1.0.0",
-        "semver": "7.8.5"
+        "semver": "7.8.6"
       },
       "engines": {
         "node": ">=22"
@@ -3818,10 +3825,23 @@
         "url": "https://opencollective.com/verdaccio"
       }
     },
+    "node_modules/@verdaccio/core/node_modules/semver": {
+      "version": "7.8.6",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "dev": true,
+      "license": "ISC",
+      "bin": {
+        "semver": "bin/semver.js"
+      },
+      "engines": {
+        "node": ">=10"
+      }
+    },
     "node_modules/@verdaccio/file-locking": {
-      "version": "13.1.0",
-      "resolved": "https://registry.npmjs.org/@verdaccio/file-locking/-/file-locking-13.1.0.tgz",
-      "integrity": "sha512-rGFfdyCZdgpbkROJJfjOA01R5BFtzrnDAhNIkxxc/yWZ6Cir+MRHpEbN2weOEPAwYDke9Wms4JKhpsStu+iV8Q==",
+      "version": "13.1.1",
+      "resolved": "https://registry.npmjs.org/@verdaccio/file-locking/-/file-locking-13.1.1.tgz",
+      "integrity": "sha512-RCjaXkyyOLuPdKGs7uihVN8ON7FjOytsXZhoiuuJWlNGJ4VXRbdWvsTIoJexsmZCZXrmdeJpmw9Yonm2dpA8OQ==",
       "dev": true,
       "license": "MIT",
       "dependencies": {
@@ -3836,14 +3856,14 @@
       }
     },
     "node_modules/@verdaccio/hooks": {
-      "version": "8.1.8",
-      "resolved": "https://registry.npmjs.org/@verdaccio/hooks/-/hooks-8.1.8.tgz",
-      "integrity": "sha512-qRl/GWPjszIimYx9d9IM/Nk1LrlYPdjiL0EJDY8sys24f0BJ6lrZ0Z6DPYhONbZZ29aMaYdvT08VExi7W6gYTQ==",
+      "version": "8.1.9",
+      "resolved": "https://registry.npmjs.org/@verdaccio/hooks/-/hooks-8.1.9.tgz",
+      "integrity": "sha512-OrPEzHxjqKtCKV5JU/EDwWsreLS08Fy/csGEQzrb8f68sklSrg0fRMXvXo1h4j22fMVRfyaxMqCKj4KUTh/KAg==",
       "dev": true,
       "license": "MIT",
       "dependencies": {
-        "@verdaccio/core": "8.4.0",
-        "@verdaccio/logger": "8.1.7",
+        "@verdaccio/core": "8.4.1",
+        "@verdaccio/logger": "8.1.8",
         "debug": "4.4.3",
         "got": "15.1.0",
         "handlebars": "4.7.10"
@@ -3857,13 +3877,13 @@
       }
     },
     "node_modules/@verdaccio/loaders": {
-      "version": "8.1.7",
-      "resolved": "https://registry.npmjs.org/@verdaccio/loaders/-/loaders-8.1.7.tgz",
-      "integrity": "sha512-iYieWpHOlf9tp518iqlwJAyb3pI034OK301xjeLtSPUwXO0QwgWzloauljTo8hZolccpz/Q+8QLqOKzk9QkVAw==",
+      "version": "8.1.8",
+      "resolved": "https://registry.npmjs.org/@verdaccio/loaders/-/loaders-8.1.8.tgz",
+      "integrity": "sha512-aYyx9fhpQyN3D7xyaIUZY84ydSQdPmWRoqFMPWpD/1wVJG3J0FSg+pZ5L3s8bJoCJXogfDaHzCvxwDyuKDl2kg==",
       "dev": true,
       "license": "MIT",
       "dependencies": {
-        "@verdaccio/core": "8.4.0",
+        "@verdaccio/core": "8.4.1",
         "debug": "4.4.3",
         "lodash": "4.18.1"
       },
@@ -3876,15 +3896,15 @@
       }
     },
     "node_modules/@verdaccio/local-storage-legacy": {
-      "version": "11.4.7",
-      "resolved": "https://registry.npmjs.org/@verdaccio/local-storage-legacy/-/local-storage-legacy-11.4.7.tgz",
-      "integrity": "sha512-kx+MuVUPXWyOUxlTd1grsal9FwjENE1dK39eawpOcq62w0ISBhT/jjauW8lL7KgZjbF2dhTj9lYTnAF7bfHdiA==",
+      "version": "11.4.8",
+      "resolved": "https://registry.npmjs.org/@verdaccio/local-storage-legacy/-/local-storage-legacy-11.4.8.tgz",
+      "integrity": "sha512-pGzBt/aMvNwgsxjXZxvoeY9gfsKnozu33R9Vt5JP45BCuS47rv/pWygtkQ5akn0br/eMPa7MTnvo1jCqXl0Oug==",
       "dev": true,
       "license": "MIT",
       "dependencies": {
-        "@verdaccio/core": "8.4.0",
-        "@verdaccio/file-locking": "13.1.0",
-        "@verdaccio/streams": "10.3.0",
+        "@verdaccio/core": "8.4.1",
+        "@verdaccio/file-locking": "13.1.1",
+        "@verdaccio/streams": "10.3.1",
         "debug": "4.4.3",
         "globby": "11.1.0",
         "lodash": "4.18.1",
@@ -3901,13 +3921,13 @@
       }
     },
     "node_modules/@verdaccio/logger": {
-      "version": "8.1.7",
-      "resolved": "https://registry.npmjs.org/@verdaccio/logger/-/logger-8.1.7.tgz",
-      "integrity": "sha512-NU8dRB2/n9zf8a+vqw2Vp4T721soNALUyM4nMYg9Ep9/xmm5SGl3WPsYtngjq23mTVrlOhF6eyaDnW6t5cw6BQ==",
+      "version": "8.1.8",
+      "resolved": "https://registry.npmjs.org/@verdaccio/logger/-/logger-8.1.8.tgz",
+      "integrity": "sha512-+a0qx715YIfxPuZKlzHYaxqqxiODQ3CmKURc3dWxqH8s1hzQ6hoRS3l/ylP+hu8pVp92zoXmGr1XzlCrI+JDlg==",
       "dev": true,
       "license": "MIT",
       "dependencies": {
-        "@verdaccio/logger-commons": "8.1.7",
+        "@verdaccio/logger-commons": "8.1.8",
         "pino": "9.14.0"
       },
       "engines": {
@@ -3919,14 +3939,14 @@
       }
     },
     "node_modules/@verdaccio/logger-commons": {
-      "version": "8.1.7",
-      "resolved": "https://registry.npmjs.org/@verdaccio/logger-commons/-/logger-commons-8.1.7.tgz",
-      "integrity": "sha512-9+eAkZCKhqiGP/mOvt8QfOd7ReQgWBEZrWZdeNwAXUmNA3uEISQ4xKS3FT096vKjfk4HHOwodMx/enBPu61+Yg==",
+      "version": "8.1.8",
+      "resolved": "https://registry.npmjs.org/@verdaccio/logger-commons/-/logger-commons-8.1.8.tgz",
+      "integrity": "sha512-DJH+fCNJubrXhg44wGwXwcQF3YzNMIKygV1IC1culE2ptY7c6VTF2cI7uIVOMKfU0TWOTRVQzi33zKykAY6cfQ==",
       "dev": true,
       "license": "MIT",
       "dependencies": {
-        "@verdaccio/core": "8.4.0",
-        "@verdaccio/logger-prettify": "8.1.1",
+        "@verdaccio/core": "8.4.1",
+        "@verdaccio/logger-prettify": "8.1.2",
         "colorette": "2.0.20",
         "debug": "4.4.3"
       },
@@ -3939,9 +3959,9 @@
       }
     },
     "node_modules/@verdaccio/logger-prettify": {
-      "version": "8.1.1",
-      "resolved": "https://registry.npmjs.org/@verdaccio/logger-prettify/-/logger-prettify-8.1.1.tgz",
-      "integrity": "sha512-RYRnTFS+yZCpHKPvL5o6zoQD5mlbJpsCRwCxwfGJZBtBXl5yMfaCRpsHKlEh6JUvH/kT9JEfpI4n7mbMCAxE9A==",
+      "version": "8.1.2",
+      "resolved": "https://registry.npmjs.org/@verdaccio/logger-prettify/-/logger-prettify-8.1.2.tgz",
+      "integrity": "sha512-AfZuiIzimgWlZpFkrI9vwXjn8gPCRn6Kox5OuwQxXqaTI9qlr4PtyQefUELbmyTlfJdKkqJAuut0jxucvt83jg==",
       "dev": true,
       "license": "MIT",
       "dependencies": {
@@ -3961,15 +3981,15 @@
       }
     },
     "node_modules/@verdaccio/middleware": {
-      "version": "8.2.1",
-      "resolved": "https://registry.npmjs.org/@verdaccio/middleware/-/middleware-8.2.1.tgz",
-      "integrity": "sha512-CvrKS9NT+Xv7a+kdNyWehZkkkBkgkWZH5HEy6Ry4PmyQnKCqSbycZjCc0FRqV2chJUXXH+Fc7yqCu54KzmkkmA==",
+      "version": "8.2.2",
+      "resolved": "https://registry.npmjs.org/@verdaccio/middleware/-/middleware-8.2.2.tgz",
+      "integrity": "sha512-0DArPeqYoEMXWsa9G/Ijp78XA1JfptjVtQHdJib/Nsz8+PfOUsvCfRQzZVFOV9vXZ8Y5LJW8QpRB/tIRi2cG4w==",
       "dev": true,
       "license": "MIT",
       "dependencies": {
-        "@verdaccio/config": "8.4.0",
-        "@verdaccio/core": "8.4.0",
-        "@verdaccio/url": "13.1.7",
+        "@verdaccio/config": "8.4.1",
+        "@verdaccio/core": "8.4.1",
+        "@verdaccio/url": "13.1.8",
         "debug": "4.4.3",
         "express": "4.22.3",
         "express-rate-limit": "5.5.1",
@@ -3985,15 +4005,16 @@
       }
     },
     "node_modules/@verdaccio/package-filter": {
-      "version": "13.2.5",
-      "resolved": "https://registry.npmjs.org/@verdaccio/package-filter/-/package-filter-13.2.5.tgz",
-      "integrity": "sha512-sktc/mZrdbjFD5VZioQPHF8Xih95u2fVC8JXQWUC1JMCFc+NNM4BKtP4TIJRWXODHQrAv8rOreBFLlUl+Y/iIA==",
+      "version": "13.3.0",
+      "resolved": "https://registry.npmjs.org/@verdaccio/package-filter/-/package-filter-13.3.0.tgz",
+      "integrity": "sha512-wXzrxIO33EEtBppbEQGd2UXX9epoye8YajTlctthwVUfWP+ugsoouOhbUujxMyZF7vNdKP6IBOEddSeKESociA==",
       "dev": true,
       "license": "MIT",
       "dependencies": {
-        "@verdaccio/core": "8.4.0",
+        "@verdaccio/core": "8.4.1",
         "debug": "4.4.3",
-        "semver": "7.8.5"
+        "minimatch": "11.0.9",
+        "semver": "7.8.6"
       },
       "engines": {
         "node": ">=22"
@@ -4003,15 +4024,28 @@
         "url": "https://opencollective.com/verdaccio"
       }
     },
+    "node_modules/@verdaccio/package-filter/node_modules/semver": {
+      "version": "7.8.6",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "dev": true,
+      "license": "ISC",
+      "bin": {
+        "semver": "bin/semver.js"
+      },
+      "engines": {
+        "node": ">=10"
+      }
+    },
     "node_modules/@verdaccio/search-indexer": {
-      "version": "8.1.0",
-      "resolved": "https://registry.npmjs.org/@verdaccio/search-indexer/-/search-indexer-8.1.0.tgz",
-      "integrity": "sha512-N0vHWnSCZVEU3ffvbH/g4cRvGkXO+FJQcNggdY1wxT8LP7K6NJ0F6aq7jSF3ebW5IokdQMJuqWTNx18h8dgrsg==",
+      "version": "8.1.1",
+      "resolved": "https://registry.npmjs.org/@verdaccio/search-indexer/-/search-indexer-8.1.1.tgz",
+      "integrity": "sha512-s7qWoiqjspRwKrpuOKF/A/YTF1RabGvwecwI7BnOifLVGzpZCJU1dC5u89RPLzmvrJYMsSbd2p5e7L+O7fKagw==",
       "dev": true,
       "license": "MIT",
       "dependencies": {
         "debug": "4.4.3",
-        "fuse.js": "7.3.0"
+        "fuse.js": "7.5.0"
       },
       "engines": {
         "node": ">=22"
@@ -4022,14 +4056,14 @@
       }
     },
     "node_modules/@verdaccio/signature": {
-      "version": "8.1.7",
-      "resolved": "https://registry.npmjs.org/@verdaccio/signature/-/signature-8.1.7.tgz",
-      "integrity": "sha512-rxCafllF7u1Wi8lwemP5aOOJfBShozqQf83uaeYYS6OOe9V6mpNb6Qup55KUcUn5niCat2M686ulk9aBIYk0Pw==",
+      "version": "8.1.8",
+      "resolved": "https://registry.npmjs.org/@verdaccio/signature/-/signature-8.1.8.tgz",
+      "integrity": "sha512-ATUKpa4Vx5EJtHJ7w3ijX1xqDKkouL1zNRiRRFJYs9tG3prsVjbkMqQO2NWxvriREO6C7cLFcJ48BJfIyp2b8Q==",
       "dev": true,
       "license": "MIT",
       "dependencies": {
-        "@verdaccio/config": "8.4.0",
-        "@verdaccio/core": "8.4.0",
+        "@verdaccio/config": "8.4.1",
+        "@verdaccio/core": "8.4.1",
         "debug": "4.4.3",
         "jsonwebtoken": "9.0.3"
       },
@@ -4042,9 +4076,9 @@
       }
     },
     "node_modules/@verdaccio/streams": {
-      "version": "10.3.0",
-      "resolved": "https://registry.npmjs.org/@verdaccio/streams/-/streams-10.3.0.tgz",
-      "integrity": "sha512-MARQAzAgS42GIawkrBVMTV81vRf2yqZmwonnQb9FWeGj+tsMcgpT/f2fWMQm/UubLpWxBBH6oCkmhFd29R2xGA==",
+      "version": "10.3.1",
+      "resolved": "https://registry.npmjs.org/@verdaccio/streams/-/streams-10.3.1.tgz",
+      "integrity": "sha512-A1cTtPicMLsGA9ACC42UKZwynqHSOIvm27kSdjwlBsDryFlxtDvDYmIuALgCrgiXpH2d5Cl1GSBIBvDp47UEGQ==",
       "dev": true,
       "license": "MIT",
       "engines": {
@@ -4057,14 +4091,14 @@
       }
     },
     "node_modules/@verdaccio/tarball": {
-      "version": "13.1.7",
-      "resolved": "https://registry.npmjs.org/@verdaccio/tarball/-/tarball-13.1.7.tgz",
-      "integrity": "sha512-q8GaRaqZpMUQZ81D88pI4ZlMZoBgLxCZT+9o5ieSUVm5pCT2i4wo3xMBxlYLIkhez6daG6aS2NoGJ1tuNZcxNw==",
+      "version": "13.1.8",
+      "resolved": "https://registry.npmjs.org/@verdaccio/tarball/-/tarball-13.1.8.tgz",
+      "integrity": "sha512-QzWRddlox4qtbvXo7ncFvLY+8yFQKVBg3eKc7RjfNwCdZ77bx69f0fbpMMfhI/Gla6mKaFlNnqanB/4jFuQNfQ==",
       "dev": true,
       "license": "MIT",
       "dependencies": {
-        "@verdaccio/core": "8.4.0",
-        "@verdaccio/url": "13.1.7",
+        "@verdaccio/core": "8.4.1",
+        "@verdaccio/url": "13.1.8",
         "debug": "4.4.3",
         "gunzip-maybe": "1.4.2",
         "tar-stream": "3.2.2"
@@ -4078,9 +4112,9 @@
       }
     },
     "node_modules/@verdaccio/ui-theme": {
-      "version": "9.0.0-next-9.46",
-      "resolved": "https://registry.npmjs.org/@verdaccio/ui-theme/-/ui-theme-9.0.0-next-9.46.tgz",
-      "integrity": "sha512-hGKvreQeFjU7JhzrFI7pimhiSQcOnydEMSwNQO7YhFfceUIIpw1shaL7rykS/lqxoqOFO1CJN2gzsHA/6C61qw==",
+      "version": "9.0.0-next-9.47",
+      "resolved": "https://registry.npmjs.org/@verdaccio/ui-theme/-/ui-theme-9.0.0-next-9.47.tgz",
+      "integrity": "sha512-8+r7eDhvIr07MoW8FoQ1aAxnAgpH5mwFOE78K7ffTvBTldUWZ1Z1xKbt6e/vyv/wRPwofmStodyohjaBancJJQ==",
       "dev": true,
       "license": "MIT",
       "dependencies": {
@@ -4088,13 +4122,13 @@
       }
     },
     "node_modules/@verdaccio/url": {
-      "version": "13.1.7",
-      "resolved": "https://registry.npmjs.org/@verdaccio/url/-/url-13.1.7.tgz",
-      "integrity": "sha512-a93xon0PXP8zXEsZyR+XCox1nllCYVq0HNEics3vTxkTXN/d5RrOix6/rVoCUc8+IF+iy+mYk/u7L+GdxT197g==",
+      "version": "13.1.8",
+      "resolved": "https://registry.npmjs.org/@verdaccio/url/-/url-13.1.8.tgz",
+      "integrity": "sha512-2JmqWujz7VE3FRMnVI/QhIyC08tHEzB1I1NnMCFzkElYnSM4HkAdJYDl1s8kpg8kdq7Wy4KaR7a55mgnJKUIRw==",
       "dev": true,
       "license": "MIT",
       "dependencies": {
-        "@verdaccio/core": "8.4.0",
+        "@verdaccio/core": "8.4.1",
         "debug": "4.4.3",
         "validator": "13.15.35"
       },
@@ -4389,9 +4423,9 @@
       }
     },
     "node_modules/bare-fs": {
-      "version": "4.8.5",
-      "resolved": "https://registry.npmjs.org/bare-fs/-/bare-fs-4.8.5.tgz",
-      "integrity": "sha512-5gborbd4IEFpnyqAiwD0tl6sH9fvPvIaK2hdM8DXU+xAMxSB7B3D3D04CD21k4T5C6u5Oxw3iajkBQhNLxINKg==",
+      "version": "4.8.7",
+      "resolved": "https://registry.npmjs.org/bare-fs/-/bare-fs-4.8.7.tgz",
+      "integrity": "sha512-bNBjq+x9Wezp3risJs7TaPH3jjVnyFmmSSxfpES8tp9xjvL4t6Bk9v2nC+xm5lfxJeDzChK7NBryK+JciM/pfQ==",
       "dev": true,
       "license": "Apache-2.0",
       "dependencies": {
@@ -4502,9 +4536,9 @@
       "link": true
     },
     "node_modules/bmp-ts": {
-      "version": "1.0.9",
-      "resolved": "https://registry.npmjs.org/bmp-ts/-/bmp-ts-1.0.9.tgz",
-      "integrity": "sha512-cTEHk2jLrPyi+12M3dhpEbnnPOsaZuq7C45ylbbQIiWgDFZq4UVYPEY5mlqjvsj/6gJv9qX5sa+ebDzLXT28Vw==",
+      "version": "1.2.0",
+      "resolved": "https://registry.npmjs.org/bmp-ts/-/bmp-ts-1.2.0.tgz",
+      "integrity": "sha512-+4SpFsTOqmFCmfhyDRVp1p9B6TTKmMXalz3HQDI8KZnK5EK0C1HqxLyHcTL/AMivqy0jrd74JLQ1sTbsl4cwIA==",
       "license": "MIT",
       "optional": true
     },
@@ -4581,9 +4615,9 @@
       }
     },
     "node_modules/brace-expansion": {
-      "version": "5.0.13",
-      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.0.13.tgz",
-      "integrity": "sha512-Vh3dmFbc4wZeox7M9I/0L9GfFd83Su4+yCck/OF9Gi/P/dAHn0RT7X4K9R7gMNMhDck3DvhR6QXsnQdjjgwNvQ==",
+      "version": "5.1.0",
+      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.0.tgz",
+      "integrity": "sha512-aa11Dv491GKnYqxaul3aRJ0szew7yMJMfZPnqD44NjGrZXoj62l41OEDDpdpC4eE2P88vBFfLuSyRhpG91NUvg==",
       "dev": true,
       "license": "MIT",
       "dependencies": {
@@ -5668,9 +5702,9 @@
       }
     },
     "node_modules/fuse.js": {
-      "version": "7.3.0",
-      "resolved": "https://registry.npmjs.org/fuse.js/-/fuse.js-7.3.0.tgz",
-      "integrity": "sha512-plz8RVjfcDedTGfVngWH1jmJvBvAwi1v2jecfDerbEnMcmOYUEEwKFTHbNoCiYyzaK2Ws8lABkTCcRSqCY1q4w==",
+      "version": "7.5.0",
+      "resolved": "https://registry.npmjs.org/fuse.js/-/fuse.js-7.5.0.tgz",
+      "integrity": "sha512-sQtrEfA+ez/3G0cCZecF70oqpCRttCexYUG4mUrtWL49ULUzUyxokt5kyqwtKzj1270RaKih+hcP3qLcumccow==",
       "dev": true,
       "license": "Apache-2.0",
       "engines": {
@@ -6746,16 +6780,17 @@
       }
     },
     "node_modules/minimatch": {
-      "version": "10.2.6",
-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
-      "integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
+      "version": "11.0.9",
+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.9.tgz",
+      "integrity": "sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==",
       "dev": true,
       "license": "BlueOak-1.0.0",
       "dependencies": {
-        "brace-expansion": "^5.0.8"
+        "@isaacs/nonrecursive-glob-match": "^1.1.0",
+        "brace-expansion": "^5.0.12"
       },
       "engines": {
-        "node": "18 || 20 || >=22"
+        "node": "20 || >=22"
       },
       "funding": {
         "url": "https://github.com/sponsors/isaacs"
@@ -6828,18 +6863,17 @@
       "license": "MIT"
     },
     "node_modules/mysql2": {
-      "version": "3.24.6",
-      "resolved": "https://registry.npmjs.org/mysql2/-/mysql2-3.24.6.tgz",
-      "integrity": "sha512-enu73KhbAua2L3dIxjc6qg6ZJ7H3pt1BImZASWNWY5xSsmJ1ZuUPULTDGXgmJbI61vb+nJAG19IZclIq19UidQ==",
+      "version": "3.25.0",
+      "resolved": "https://registry.npmjs.org/mysql2/-/mysql2-3.25.0.tgz",
+      "integrity": "sha512-uImBgrg4QjhwsTPT345hT0hBV55/QVX14AaO9J2H9qpVck6OCJ6w/j4tARZLdR0O0K91qtoE1C8YfTqg/I3j+A==",
       "license": "MIT",
       "dependencies": {
         "aws-ssl-profiles": "^1.1.2",
         "generate-function": "^2.3.1",
         "iconv-lite": "^0.7.3",
         "long": "^5.3.2",
-        "lru.min": "^1.1.4",
-        "named-placeholders": "^1.1.6",
-        "sql-escaper": "^1.5.1"
+        "lru.min": "^1.1.5",
+        "sql-escaper": "^1.10.0"
       },
       "engines": {
         "node": ">= 8.0"
@@ -6858,18 +6892,6 @@
         "any-promise": "^1.0.0",
         "object-assign": "^4.0.1",
         "thenify-all": "^1.0.0"
-      }
-    },
-    "node_modules/named-placeholders": {
-      "version": "1.1.6",
-      "resolved": "https://registry.npmjs.org/named-placeholders/-/named-placeholders-1.1.6.tgz",
-      "integrity": "sha512-Tz09sEL2EEuv5fFowm419c1+a/jSMiBjI9gHxVLrVdbUkkNUUfjsVYs9pVZu5oCon/kmRh9TfLEObFtkVxmY0w==",
-      "license": "MIT",
-      "dependencies": {
-        "lru.min": "^1.1.0"
-      },
-      "engines": {
-        "node": ">=8.0.0"
       }
     },
     "node_modules/negotiator": {
@@ -6911,9 +6933,9 @@
       }
     },
     "node_modules/node-forge": {
-      "version": "1.4.3",
-      "resolved": "https://registry.npmjs.org/node-forge/-/node-forge-1.4.3.tgz",
-      "integrity": "sha512-P6wzfh6t70avmV8FrVEAd/36sOPJQ+hkaJVX1Laap9J/77m7M0eyozDvc8SwnDf4P7MP94gwbAAo0rg3YVXT+g==",
+      "version": "1.4.4",
+      "resolved": "https://registry.npmjs.org/node-forge/-/node-forge-1.4.4.tgz",
+      "integrity": "sha512-T6VRRpF3+czIGcXW/LOeoD7Ej28d8CF1UMEAbJyJRUtYMvyXAgxUPW2kbUibumvV9LiUQAznJOFyeYclzSJMMg==",
       "dev": true,
       "license": "(BSD-3-Clause OR GPL-2.0)",
       "engines": {
@@ -7177,9 +7199,9 @@
       }
     },
     "node_modules/pino-abstract-transport/node_modules/string_decoder": {
-      "version": "1.3.0",
-      "resolved": "https://registry.npmjs.org/string_decoder/-/string_decoder-1.3.0.tgz",
-      "integrity": "sha512-hkRX8U1WjJFd8LsDJ2yQ/wWWxaopEsABU1XfkM8A+j0+85JAGppt16cr1Whg6KIbb4okU6Mql6BOj+uup/wKeA==",
+      "version": "1.4.0",
+      "resolved": "https://registry.npmjs.org/string_decoder/-/string_decoder-1.4.0.tgz",
+      "integrity": "sha512-r8azg21Y67ckRmeG0hHol5CeDXMs4ZFkFT6eXMO39hX7khvJcopBcYTCeWZ0rQXkMoPh8lVdbjmsOMGL8krxRQ==",
       "dev": true,
       "license": "MIT",
       "dependencies": {
@@ -7621,9 +7643,9 @@
       }
     },
     "node_modules/rollup": {
-      "version": "4.68.8",
-      "resolved": "https://registry.npmjs.org/rollup/-/rollup-4.68.8.tgz",
-      "integrity": "sha512-IHx4DeeTGhoAPke6p1Wlg0JEQFyQoZQQjEe1iD+nhEERk7eoeHK9zyOpVJiGc54Z1MCgI96rN1tD7Ttub8XyPA==",
+      "version": "4.69.0",
+      "resolved": "https://registry.npmjs.org/rollup/-/rollup-4.69.0.tgz",
+      "integrity": "sha512-EPuUg13X8CVxepomdqiQd4jepJXcXIoAqt3dJhJKzZwr6mI0MmWaK69GytKERYd/p719ZSTeMgDuQkixdyka3w==",
       "dev": true,
       "license": "MIT",
       "dependencies": {
@@ -7637,32 +7659,32 @@
         "npm": ">=8.0.0"
       },
       "optionalDependencies": {
-        "@rollup/rollup-android-arm-eabi": "4.68.8",
-        "@rollup/rollup-android-arm64": "4.68.8",
-        "@rollup/rollup-android-x64": "4.68.8",
-        "@rollup/rollup-darwin-arm64": "4.68.8",
-        "@rollup/rollup-darwin-x64": "4.68.8",
-        "@rollup/rollup-freebsd-arm64": "4.68.8",
-        "@rollup/rollup-freebsd-x64": "4.68.8",
-        "@rollup/rollup-linux-arm-gnueabihf": "4.68.8",
-        "@rollup/rollup-linux-arm-musleabihf": "4.68.8",
-        "@rollup/rollup-linux-arm64-gnu": "4.68.8",
-        "@rollup/rollup-linux-arm64-musl": "4.68.8",
-        "@rollup/rollup-linux-loong64-gnu": "4.68.8",
-        "@rollup/rollup-linux-loong64-musl": "4.68.8",
-        "@rollup/rollup-linux-ppc64-gnu": "4.68.8",
-        "@rollup/rollup-linux-ppc64-musl": "4.68.8",
-        "@rollup/rollup-linux-riscv64-gnu": "4.68.8",
-        "@rollup/rollup-linux-riscv64-musl": "4.68.8",
-        "@rollup/rollup-linux-s390x-gnu": "4.68.8",
-        "@rollup/rollup-linux-x64-gnu": "4.68.8",
-        "@rollup/rollup-linux-x64-musl": "4.68.8",
-        "@rollup/rollup-openbsd-x64": "4.68.8",
-        "@rollup/rollup-openharmony-arm64": "4.68.8",
-        "@rollup/rollup-win32-arm64-msvc": "4.68.8",
-        "@rollup/rollup-win32-ia32-msvc": "4.68.8",
-        "@rollup/rollup-win32-x64-gnu": "4.68.8",
-        "@rollup/rollup-win32-x64-msvc": "4.68.8",
+        "@rollup/rollup-android-arm-eabi": "4.69.0",
+        "@rollup/rollup-android-arm64": "4.69.0",
+        "@rollup/rollup-android-x64": "4.69.0",
+        "@rollup/rollup-darwin-arm64": "4.69.0",
+        "@rollup/rollup-darwin-x64": "4.69.0",
+        "@rollup/rollup-freebsd-arm64": "4.69.0",
+        "@rollup/rollup-freebsd-x64": "4.69.0",
+        "@rollup/rollup-linux-arm-gnueabihf": "4.69.0",
+        "@rollup/rollup-linux-arm-musleabihf": "4.69.0",
+        "@rollup/rollup-linux-arm64-gnu": "4.69.0",
+        "@rollup/rollup-linux-arm64-musl": "4.69.0",
+        "@rollup/rollup-linux-loong64-gnu": "4.69.0",
+        "@rollup/rollup-linux-loong64-musl": "4.69.0",
+        "@rollup/rollup-linux-ppc64-gnu": "4.69.0",
+        "@rollup/rollup-linux-ppc64-musl": "4.69.0",
+        "@rollup/rollup-linux-riscv64-gnu": "4.69.0",
+        "@rollup/rollup-linux-riscv64-musl": "4.69.0",
+        "@rollup/rollup-linux-s390x-gnu": "4.69.0",
+        "@rollup/rollup-linux-x64-gnu": "4.69.0",
+        "@rollup/rollup-linux-x64-musl": "4.69.0",
+        "@rollup/rollup-openbsd-x64": "4.69.0",
+        "@rollup/rollup-openharmony-arm64": "4.69.0",
+        "@rollup/rollup-win32-arm64-msvc": "4.69.0",
+        "@rollup/rollup-win32-ia32-msvc": "4.69.0",
+        "@rollup/rollup-win32-x64-gnu": "4.69.0",
+        "@rollup/rollup-win32-x64-msvc": "4.69.0",
         "fsevents": "~2.3.2"
       }
     },
@@ -7972,9 +7994,9 @@
       }
     },
     "node_modules/sql-escaper": {
-      "version": "1.9.1",
-      "resolved": "https://registry.npmjs.org/sql-escaper/-/sql-escaper-1.9.1.tgz",
-      "integrity": "sha512-4p522TVYaJXTbMlYgAwacjyg3EJyYe9KYWYlYJVwZG1YjtzxU5m5iSzsZoGI69Po7j3i/2tKlpZQi7uvhTL+WA==",
+      "version": "1.10.0",
+      "resolved": "https://registry.npmjs.org/sql-escaper/-/sql-escaper-1.10.0.tgz",
+      "integrity": "sha512-VUdatKvOeFF4AWButQ2W0PhQ0qM2Umd30K4FojOsl/7NpW0Wu0NhRbzIQGoP+/4tjgjuXeGei+WZ6mvCTajcvw==",
       "license": "MIT",
       "engines": {
         "bun": ">=1.0.0",
@@ -8122,9 +8144,9 @@
       }
     },
     "node_modules/tar": {
-      "version": "7.5.23",
-      "resolved": "https://registry.npmjs.org/tar/-/tar-7.5.23.tgz",
-      "integrity": "sha512-lkukzdoGngZHJZXxW4S/E4Fp9ghTDlyZXrQGRNoJ/LXvDKcXUTq2sg5yQe74po7Voea6n/IN09+wE/QvJMiifA==",
+      "version": "7.5.24",
+      "resolved": "https://registry.npmjs.org/tar/-/tar-7.5.24.tgz",
+      "integrity": "sha512-to/OxuCk5DeVONcjjODT7aeoRq5NIPPlfPc0tNML+wLlnf6u5BcJz97Uukv3pT3jzorkFhUevylkAiBr+ZmV2w==",
       "dev": true,
       "license": "BlueOak-1.0.0",
       "dependencies": {
@@ -9128,28 +9150,28 @@
       }
     },
     "node_modules/verdaccio": {
-      "version": "6.11.3",
-      "resolved": "https://registry.npmjs.org/verdaccio/-/verdaccio-6.11.3.tgz",
-      "integrity": "sha512-nCeCWBAZ9ab/Ux2Okyci5kMzfMG06oYIdd2q8xF1gch44tQDm80oNJv7jbYH404kCQZvtVGtHyjC7VBXAtniog==",
+      "version": "6.11.4",
+      "resolved": "https://registry.npmjs.org/verdaccio/-/verdaccio-6.11.4.tgz",
+      "integrity": "sha512-pL3egQcK1fBn0LrjASyjMZyK5IythLbTsIKfXz9m4IF0lN0sDs59izpE0h+q7mP1YoE0SntYejL6tWWqIAxJTQ==",
       "dev": true,
       "license": "MIT",
       "dependencies": {
         "@cypress/request": "4.0.1",
-        "@verdaccio/auth": "8.1.7",
-        "@verdaccio/config": "8.4.0",
-        "@verdaccio/core": "8.4.0",
-        "@verdaccio/hooks": "8.1.8",
-        "@verdaccio/loaders": "8.1.7",
-        "@verdaccio/local-storage-legacy": "11.4.7",
-        "@verdaccio/logger": "8.1.7",
-        "@verdaccio/middleware": "8.2.1",
-        "@verdaccio/package-filter": "13.2.5",
-        "@verdaccio/search-indexer": "8.1.0",
-        "@verdaccio/signature": "8.1.7",
-        "@verdaccio/streams": "10.3.0",
-        "@verdaccio/tarball": "13.1.7",
-        "@verdaccio/ui-theme": "9.0.0-next-9.46",
-        "@verdaccio/url": "13.1.7",
+        "@verdaccio/auth": "8.1.8",
+        "@verdaccio/config": "8.4.1",
+        "@verdaccio/core": "8.4.1",
+        "@verdaccio/hooks": "8.1.9",
+        "@verdaccio/loaders": "8.1.8",
+        "@verdaccio/local-storage-legacy": "11.4.8",
+        "@verdaccio/logger": "8.1.8",
+        "@verdaccio/middleware": "8.2.2",
+        "@verdaccio/package-filter": "13.3.0",
+        "@verdaccio/search-indexer": "8.1.1",
+        "@verdaccio/signature": "8.1.8",
+        "@verdaccio/streams": "10.3.1",
+        "@verdaccio/tarball": "13.1.8",
+        "@verdaccio/ui-theme": "9.0.0-next-9.47",
+        "@verdaccio/url": "13.1.8",
         "async": "3.2.6",
         "clipanion": "4.0.0-rc.4",
         "compression": "1.8.2",
@@ -9161,9 +9183,9 @@
         "lodash": "4.18.1",
         "lru-cache": "7.18.3",
         "mime": "3.0.0",
-        "semver": "7.8.5",
-        "verdaccio-audit": "13.1.8",
-        "verdaccio-htpasswd": "13.1.7"
+        "semver": "7.8.6",
+        "verdaccio-audit": "13.1.9",
+        "verdaccio-htpasswd": "13.1.8"
       },
       "bin": {
         "verdaccio": "bin/verdaccio"
@@ -9177,14 +9199,14 @@
       }
     },
     "node_modules/verdaccio-audit": {
-      "version": "13.1.8",
-      "resolved": "https://registry.npmjs.org/verdaccio-audit/-/verdaccio-audit-13.1.8.tgz",
-      "integrity": "sha512-Q4B2NrbbsuFG3qHRHYtqhb9z+tFVnR1P1ahkJ6ROksMmdLe7J95d/5YrCLB/VRBfzNEXUadVuEx3BIr23XZYOg==",
+      "version": "13.1.9",
+      "resolved": "https://registry.npmjs.org/verdaccio-audit/-/verdaccio-audit-13.1.9.tgz",
+      "integrity": "sha512-8A2z6kRWYw6/ZCKFN6TNP9c7wSfXp/cr0wqTORjUMdaNL4yQXps6BEUwd8jXknemAjHrmtTJs/TstJuSptXjtA==",
       "dev": true,
       "license": "MIT",
       "dependencies": {
-        "@verdaccio/config": "8.4.0",
-        "@verdaccio/core": "8.4.0",
+        "@verdaccio/config": "8.4.1",
+        "@verdaccio/core": "8.4.1",
         "express": "4.22.3",
         "https-proxy-agent": "5.0.1",
         "node-fetch": "cjs"
@@ -9198,14 +9220,14 @@
       }
     },
     "node_modules/verdaccio-htpasswd": {
-      "version": "13.1.7",
-      "resolved": "https://registry.npmjs.org/verdaccio-htpasswd/-/verdaccio-htpasswd-13.1.7.tgz",
-      "integrity": "sha512-7GHeRBfCLG8nC7eXN8RGHcUWJR63yjzZui7+gE8L3gYf458DCMAMe5rsIcofXx431DkeYYsRV7AdCWYXeGNhSQ==",
+      "version": "13.1.8",
+      "resolved": "https://registry.npmjs.org/verdaccio-htpasswd/-/verdaccio-htpasswd-13.1.8.tgz",
+      "integrity": "sha512-QhOKNXD/ljW1ue/67DrAmIv8BoodWWYx5OVuNXQqTJTjgNajRmFTQYAlamKXFeGuhX4tkgMfRTi3v28Z8Ux0hg==",
       "dev": true,
       "license": "MIT",
       "dependencies": {
-        "@verdaccio/core": "8.4.0",
-        "@verdaccio/file-locking": "13.1.0",
+        "@verdaccio/core": "8.4.1",
+        "@verdaccio/file-locking": "13.1.1",
         "apache-md5": "1.1.8",
         "bcryptjs": "2.4.3",
         "debug": "4.4.3",
@@ -9218,6 +9240,19 @@
       "funding": {
         "type": "opencollective",
         "url": "https://opencollective.com/verdaccio"
+      }
+    },
+    "node_modules/verdaccio/node_modules/semver": {
+      "version": "7.8.6",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "dev": true,
+      "license": "ISC",
+      "bin": {
+        "semver": "bin/semver.js"
+      },
+      "engines": {
+        "node": ">=10"
       }
     },
     "node_modules/verror": {
