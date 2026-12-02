@@ -80,6 +80,23 @@ nix build .#playwright-mcp-server   # Playwright MCP server
 nix flake check                     # runs every extension's unit tests
 ```
 
+## stderr is not the terminal
+
+Interactively, `nix/pi.nix` sends pi's stderr to
+`${XDG_STATE_HOME:-~/.local/state}/pi/stderr.log` (mode 0600) instead of the
+tty. The TUI owns that pty, so an extension writing to stderr —
+billion-context's inline engine logs to it — scribbles raw log lines over the
+interface. `-p`/`--print`, `--mode json|rpc`, `--export`, `--help`,
+`--version`, the `pi install`/`list`/`auth`/`mcp`/… commands, and any run
+without a tty keep their stderr. `--mode text` is still the TUI, so it is
+redirected too.
+
+The wrapper is `$out/lib/pi/pi`, not `$out/bin/pi`: pi-flake's own wrapper
+execs `<package>/lib/pi/pi` directly and would skip anything at `bin/`. `bin/pi`
+is a symlink to it, and the real binary sits at `bin/.pi-real` because pi looks
+for its package dir at `<binary>/../lib/pi`. The log is appended to, so a long
+session with a chatty extension keeps growing it; `: >` the file to reset it.
+
 ## Development
 
 [devenv](https://devenv.sh) drives this repo; `devenv.nix` reuses the packages
