@@ -80,23 +80,6 @@ nix build .#playwright-mcp-server   # Playwright MCP server
 nix flake check                     # runs every extension's unit tests
 ```
 
-## stderr is not the terminal
-
-Interactively, `nix/pi.nix` sends pi's stderr to
-`${XDG_STATE_HOME:-~/.local/state}/pi/stderr.log` (mode 0600) instead of the
-tty. The TUI owns that pty, so an extension writing to stderr —
-billion-context's inline engine logs to it — scribbles raw log lines over the
-interface. `-p`/`--print`, `--mode json|rpc`, `--export`, `--help`,
-`--version`, the `pi install`/`list`/`auth`/`mcp`/… commands, and any run
-without a tty keep their stderr. `--mode text` is still the TUI, so it is
-redirected too.
-
-The wrapper is `$out/lib/pi/pi`, not `$out/bin/pi`: pi-flake's own wrapper
-execs `<package>/lib/pi/pi` directly and would skip anything at `bin/`. `bin/pi`
-is a symlink to it, and the real binary sits at `bin/.pi-real` because pi looks
-for its package dir at `<binary>/../lib/pi`. The log is appended to, so a long
-session with a chatty extension keeps growing it; `: >` the file to reset it.
-
 ## Development
 
 [devenv](https://devenv.sh) drives this repo; `devenv.nix` reuses the packages
@@ -255,6 +238,18 @@ To wire up a new extension the same way:
 3. If its prompts name providers `ketch-web-access` lacks, add an alias to
    `PROVIDER_ALIASES` in the web extension so the value resolves instead of
    being rejected.
+
+## billion-context's log must not reach the terminal
+
+billion-context writes every engine line to
+`$XDG_STATE_HOME/billion-context/bili.log` (default
+`~/.local/state/billion-context/bili.log`) **and** to `process.stderr` unless
+its own mute is on — and that mute only exists inside the in-process engine.
+pi's stderr is the tty the TUI draws on, so any other bili process (a spawned
+proxy, an adopted instance, a child) paints raw timestamped lines over the
+interface. `flake.nix` patches the logger to skip stderr while it is a
+terminal: the log file still gets every line, and a pipe or a file still gets
+them too, so `pi 2>&1`, `pi -p` and scripts keep the diagnostics.
 
 ## Changing dependencies
 

@@ -60,6 +60,7 @@
           build ? null,
           prune ? true,
           dropDeps ? [ ],
+          patch ? "",
         }:
         let
           # buildNpmPackage installs into $out/lib/node_modules/<name>; `pi
@@ -139,6 +140,7 @@
           cp -a "$source/." $out/
           chmod -R u+w $out
           ${fixPeerDeps}
+          ${patch}
         '';
 
       # Every extension in this repo, as a nix package.
@@ -167,6 +169,15 @@
           version = "0.1.218";
           lock = ./nix/locks/billion-context.json;
           depsHash = "sha256-OafBmYk/onSjv7okImOVXr97apdZOFxCAe7j4+A4bHw=";
+          # Its inline engine logs through a logger that writes to stderr, and
+          # the TUI owns that tty: raw timestamped lines land on top of the
+          # interface. Keep stderr whenever it is a pipe or file (so
+          # `pi 2>&1`, `-p` and scripts still see the diagnostics) and stay off
+          # it when it is a terminal. The log file keeps every line either way.
+          patch = ''
+            substituteInPlace $out/dist/agent/pi-native.js \
+              --replace-fail 'if(!stderrDead&&!stderrMuted){' 'if(!stderrDead&&!stderrMuted&&!process.stderr.isTTY){'
+          '';
         };
         rpiv-ask-user-question = {
           src = ./vendor/rpiv-mono/packages/rpiv-ask-user-question;
