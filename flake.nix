@@ -174,9 +174,19 @@
           # interface. Keep stderr whenever it is a pipe or file (so
           # `pi 2>&1`, `-p` and scripts still see the diagnostics) and stay off
           # it when it is a terminal. The log file keeps every line either way.
+          # 0.1.218 ships one copy of the logger per adapter bundle (16 files),
+          # so patch every copy and fail the build if one is left behind.
           patch = ''
-            substituteInPlace $out/dist/agent/pi-native.js \
-              --replace-fail 'if(!stderrDead&&!stderrMuted){' 'if(!stderrDead&&!stderrMuted&&!process.stderr.isTTY){'
+            for f in $(grep -rl 'if(!stderrDead&&!stderrMuted){' $out/dist); do
+              substituteInPlace "$f" \
+                --replace-fail 'if(!stderrDead&&!stderrMuted){' \
+                'if(!stderrDead&&!stderrMuted&&!process.stderr.isTTY){'
+            done
+            left=$(grep -rl 'if(!stderrDead&&!stderrMuted){' $out/dist || true)
+            if [ -n "$left" ]; then
+              echo "billion-context: logger guard left unpatched in: $left" >&2
+              exit 1
+            fi
           '';
         };
         rpiv-ask-user-question = {

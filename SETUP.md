@@ -249,7 +249,13 @@ pi's stderr is the tty the TUI draws on, so any other bili process (a spawned
 proxy, an adopted instance, a child) paints raw timestamped lines over the
 interface. `flake.nix` patches the logger to skip stderr while it is a
 terminal: the log file still gets every line, and a pipe or a file still gets
-them too, so `pi 2>&1`, `pi -p` and scripts keep the diagnostics.
+them too, so `pi 2>&1`, `pi -p` and scripts keep the diagnostics. 0.1.218
+ships one copy of the logger per adapter bundle, so the patch rewrites all of
+them and fails the build if a copy is left behind after a bump.
+
+On an impermanence host `~/.local/state` is on the tmpfs root, so point the
+log at persistent storage with `ACP_LOG_FILE` (this machine: `/etc/nixos`
+sets it to `/var/log/billion-context/bili.log`).
 
 ## Changing dependencies
 
